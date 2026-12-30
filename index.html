@@ -3,8 +3,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Yicheng Lu · 个人作品集</title>
-<meta name="description" content="卢怡丞的个人产品作品集。探索 StoreLens、NutFlow 和造型间，从零售巡检、坚果外贸到假发委托。">
+<title>卢怡丞 · AI Builder 作品集 | Yicheng Lu</title>
+<meta name="author" content="卢怡丞 Yicheng Lu">
+<meta name="description" content="我设计并上线了 StoreLens 零售巡检工具、NutFlow 外贸报价工具和造型间委托平台。三个项目均可在线体验。">
+<link rel="canonical" href="https://gladiia8221.github.io/">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Yicheng Lu">
+<meta property="og:url" content="https://gladiia8221.github.io/">
+<meta property="og:title" content="卢怡丞 · AI Builder 作品集">
+<meta property="og:description" content="我设计并上线了 StoreLens 零售巡检工具、NutFlow 外贸报价工具和造型间委托平台。三个项目均可在线体验。">
+<meta property="og:image" content="https://gladiia8221.github.io/portfolio-cover.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1332">
+<meta property="og:image:height" content="700">
+<meta property="og:image:alt" content="Yicheng Lu 作品集首页，白色纸鹤飞越月球和星球光环">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="卢怡丞 · AI Builder 作品集">
+<meta name="twitter:description" content="零售巡检、外贸报价与创作委托，三款产品均可在线体验。">
+<meta name="twitter:image" content="https://gladiia8221.github.io/portfolio-cover.jpg">
 <meta name="theme-color" content="#0b0b0b">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHBhdGggZmlsbD0iI2U3MzIxOCIgZD0iTTAgMGg0OHY0OEgweiIvPjxwYXRoIGZpbGw9IiNmZmY5ZWQiIGQ9Ik0zIDdsMjEgMjdMNDQgMTggMjQgMjh6Ii8+PHBhdGggZmlsbD0iI2ZmZDFiNyIgZD0iTTEwIDEybDExIDE2IDMgNi00LTE0eiIvPjwvc3ZnPgo=">
 <style>
@@ -1081,6 +1098,7 @@ resize();toggle();document.documentElement.classList.add('orbit-active')
 </script>
 <script>
 const $=s=>document.querySelector(s),all=(s,el=document)=>[...el.querySelectorAll(s)];
+const portfolioTitle=document.title;
 const projects=[
  {slug:'storelens',name:'StoreLens',sector:'RETAIL INTELLIGENCE',title:'AI 零售经营工作台',short:'货架视觉识别 · 经营决策助手',url:'https://storelens-retail-ai-v20.biyyl108.chatgpt.site/demo.html',button:'体验零售工作台',source:'https://github.com/Gladiia8221/StoreLens',
   question:'货架上看不到商品，\n就代表缺货吗？',
@@ -1451,7 +1469,7 @@ function navigate(immediate=false){
   delete document.body.dataset.project;
   const target=['work','about','experiments'].includes(id)?$('#'+id):$('#home');
   target.scrollIntoView({block:'start',behavior:oldPage>=0||immediate||document.body.classList.contains('still')?'instant':'smooth'});
-  document.title='Yicheng Lu · 个人作品集';
+  document.title=portfolioTitle;
  }
  oldPage=detail;checkScroll()
 }
