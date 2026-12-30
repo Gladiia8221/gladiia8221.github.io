@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>卢怡丞 · AI 产品演示｜StoreLens、NutFlow、造型间</title>
+<meta name="description" content="2 分 36 秒看三个 AI 辅助开发项目。重点演示 StoreLens 如何从货架识别走到人工复核和门店补货。">
+<meta property="og:title" content="卢怡丞 · AI 产品作品集｜2 分 36 秒">
+<meta property="og:image" content="https://gladiia8221.github.io/video/cover.jpg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#121726;font:16px/1.55 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}main{width:min(94%,1100px,121vh);margin:auto;padding:clamp(16px,3.2vh,42px) 0}header,footer{display:flex;align-items:center;justify-content:space-between;gap:8px}header{margin-bottom:16px}h1{font-size:clamp(18px,2.4vw,26px);letter-spacing:-.03em;line-height:1.35;margin:0}h1:before{content:"";display:inline-block;width:.48em;height:.48em;background:#193dea;vertical-align:.1em;margin-right:.5em}small,footer{color:#545e73;font-size:14px}.stage{position:relative;background:#090b11;overflow:hidden;border-radius:10px;aspect-ratio:16/9}video{width:100%;height:100%;display:block}button{border:0;cursor:pointer;background:none;font:inherit;color:inherit;padding:0}button:focus-visible,a:focus-visible{outline:3px solid #244afa;outline-offset:2px}#play{position:absolute;inset:0;width:100%;height:100%;display:grid;place-items:center}#play[hidden]{display:none}#play:before{content:"";border-top:12px solid transparent;border-bottom:12px solid transparent;border-left:19px solid white;margin-left:5px;z-index:1}#play:after{position:absolute;content:"";background:#1c40e7;width:clamp(56px,8vw,78px);aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 1px #ffffff90,0 4px 20px #0004}#play:hover:after{background:#1233cc}#play:focus-visible{outline-offset:-4px}nav{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:22px 0 16px}nav button{text-align:left;border-top:2px solid #dfe3eb;padding:11px 0;display:grid;gap:4px}nav button:is(:hover,[aria-current]){border-color:#193dea;color:#193dea}time{font:14px ui-monospace,monospace;letter-spacing:.015em}strong{font-size:17px}footer{border-top:1px solid #e4e7ee;padding:12px 0}a{color:#173fd6;text-underline-offset:4px}#status{color:#913315}
+@media(max-width:760px){main{width:92%}header{flex-wrap:wrap;margin-bottom:14px}nav{display:block;margin:16px 0}nav button{width:100%;grid-template-columns:52px 1fr auto;align-items:center;padding:16px 0;border-top-width:1px}strong{font-size:16px}nav small{font-size:13px}header small,footer{font-size:13px}.stage{border-radius:6px}}
+@media(max-width:370px){nav button{grid-template-columns:48px 1fr}nav small{grid-column:2}header small{display:none}}
+</style>
+<main>
+<header><h1>卢怡丞 · AI 产品演示</h1><small>中文字幕　02:36</small></header>
+<div class="stage">
+<video src="demo.mp4" controls playsinline webkit-playsinline x5-playsinline preload="metadata" poster="cover.jpg" aria-label="卢怡丞的三款产品演示，含内嵌中文字幕"></video>
+<button id="play" aria-label="播放作品集" hidden></button>
+</div>
+<div id="status" role="status"></div>
+<nav aria-label="选择视频章节" hidden>
+<button data-t="0" aria-current="true"><time>00:00</time><strong>项目概览</strong><small>三款产品与我的工作</small></button>
+<button data-t="22"><time>00:22</time><strong>StoreLens</strong><small>AI 巡店与补货决策</small></button>
+<button data-t="123"><time>02:03</time><strong>NutFlow</strong><small>外贸询盘与履约协作</small></button>
+<button data-t="140"><time>02:20</time><strong>造型间</strong><small>假发定制与接单平台</small></button>
+</nav>
+<footer><span>Yicheng Lu　/　AI Builder · FDE</span><a href="demo.mp4">直接打开 MP4</a></footer>
+</main>
+<script>
+const v=document.querySelector('video'),cover=document.querySelector('#play'),statusBox=document.querySelector('#status'),sections=[...document.querySelectorAll('nav button')];
+document.querySelector('nav').hidden=false;
+function failed(){cover.hidden=true;v.controls=true;statusBox.textContent='若无法播放，请点击下方的「直接打开 MP4」，或复制链接到系统浏览器打开。'}
+function start(at){
+cover.hidden=true;v.controls=true;statusBox.textContent='';
+if(at!==undefined)v.currentTime=at;
+const p=v.play();if(p)p.catch(e=>{if(e.name!=='AbortError')failed()});
+}
+cover.hidden=false;v.controls=false;
+cover.onclick=()=>start();
+for(const b of sections)b.onclick=()=>start(+b.dataset.t);
+v.addEventListener("timeupdate",()=>{const current=sections.filter(b=>+b.dataset.t<=v.currentTime).pop();for(const b of sections)if(b===current)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});
+v.addEventListener('playing',()=>{statusBox.textContent='';cover.hidden=true;v.controls=true});
+v.addEventListener('error',failed);if(v.error)failed();
+</script>
+</html>
