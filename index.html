@@ -652,14 +652,14 @@ footer{border-color:var(--rule)}
    <div id="tip" role="status" aria-live="polite"></div>
   </div>
   <div class="strip">
-    <nav aria-label="精选项目" id="quick"><a href="https://storelens-retail-ai-v20.biyyl108.chatgpt.site/demo.html"><span>01</span>StoreLens</a><a href="https://nutflow-inquiry.pages.dev/#quick"><span>02</span>NutFlow</a><a href="https://wig-studio-commission.biyyl108.chatgpt.site/"><span>03</span>造型间</a></nav>
+    <nav aria-label="精选项目" id="quick"><a href="./demo/storelens/"><span>01</span>StoreLens</a><a href="./demo/nutflow/#quick"><span>02</span>NutFlow</a><a href="./demo/studio/"><span>03</span>造型间</a></nav>
     <a class="down" aria-label="下滑至作品目录" href="#work"><span class="scrollmark"></span><span id="indexno">01 / 03</span></a>
   </div>
  </section></div>
  <section id="work" class="wrap page-section">
     <div class="work-copy"><div class="section-title"><span>SELECTED WORK</span><span>2026</span></div>
     <div class="headline"><h2>精选项目</h2><span>零售　/　外贸　/　创作者平台</span></div>
-    <div id="catalog"><a class="work-row" href="https://storelens-retail-ai-v20.biyyl108.chatgpt.site/demo.html"><span class="seq">01</span><b>StoreLens</b><span class="intro">AI 零售经营工作台</span></a><a class="work-row" href="https://nutflow-inquiry.pages.dev/#quick"><span class="seq">02</span><b>NutFlow</b><span class="intro">坚果外贸工作台</span></a><a class="work-row" href="https://wig-studio-commission.biyyl108.chatgpt.site/"><span class="seq">03</span><b>造型间</b><span class="intro">Cosplay 假发委托平台</span></a></div>
+    <div id="catalog"><a class="work-row" href="./demo/storelens/"><span class="seq">01</span><b>StoreLens</b><span class="intro">AI 零售经营工作台</span></a><a class="work-row" href="./demo/nutflow/#quick"><span class="seq">02</span><b>NutFlow</b><span class="intro">坚果外贸工作台</span></a><a class="work-row" href="./demo/studio/"><span class="seq">03</span><b>造型间</b><span class="intro">Cosplay 假发委托平台</span></a></div>
  </div>
     <div class="atlas" aria-label="作品轨道" role="group">
  <div class="atlas-map">
@@ -1100,7 +1100,7 @@ resize();toggle();document.documentElement.classList.add('orbit-active')
 const $=s=>document.querySelector(s),all=(s,el=document)=>[...el.querySelectorAll(s)];
 const portfolioTitle=document.title;
 const projects=[
- {slug:'storelens',name:'StoreLens',sector:'RETAIL INTELLIGENCE',title:'AI 零售经营工作台',short:'货架视觉识别 · 经营决策助手',url:'https://storelens-retail-ai-v20.biyyl108.chatgpt.site/demo.html',button:'体验零售工作台',source:'https://github.com/Gladiia8221/StoreLens',
+ {slug:'storelens',name:'StoreLens',sector:'RETAIL INTELLIGENCE',title:'AI 零售经营工作台',short:'货架视觉识别 · 经营决策助手',url:'./demo/storelens/',button:'体验零售工作台',source:'https://github.com/Gladiia8221/StoreLens',
   question:'货架上看不到商品，\n就代表缺货吗？',
   text:'反光、遮挡或包装改版，都可能让模型认不出商品。我把“无法识别”和“确认缺货”分开处理，让巡店人员先核实照片，再决定是否派发整改任务。',
   tech:'Dify · Python · FastAPI · SQLite · JavaScript',
@@ -1111,7 +1111,7 @@ const projects=[
    ['渠道与促销','核对可用库存和活动预算','把订单预留、出库、签收与活动验收放进同一条业务链。经销商库存和门店陈列分别记录，防止将两个环节的数量混用。'],
    ['经营助手','每个结论都能回到原始记录','经营助手调用 8 个只读工具，从订单、活动和制度中找证据。业务指标由程序计算，发货和审批留给有权限的人操作。']
   ]},
- {slug:'nutflow',name:'NutFlow',sector:'EXPORT OPERATIONS',title:'坚果外贸工作台',short:'询盘解析 · 多品项报价与履约',url:'https://nutflow-inquiry.pages.dev/#quick',button:'体验快速报价',
+ {slug:'nutflow',name:'NutFlow',sector:'EXPORT OPERATIONS',title:'坚果外贸工作台',short:'询盘解析 · 多品项报价与履约',url:'./demo/nutflow/#quick',button:'体验快速报价',
   question:'一封询盘还差哪些信息，\n才能给客户报价？',
   text:'采购方可能写了数量，却没写等级、包装或目的港。NutFlow 把邮件和 WhatsApp 消息整理成可修改的字段，先找出缺项，再交给业务员确认单价和交期。',
   tech:'本地规则解析 · 单位换算 · 报价版本管理',
@@ -1122,11 +1122,11 @@ const projects=[
    ['柜量与船期','把目标到货日往前推','统一公斤、磅和公吨等计量单位，按柜型估算装载范围。根据运输时长倒推出运、质检、备货和单证节点。'],
    ['履约跟进','追溯当时发给客户的版本','保存已发送的报价版本。订单进入跟进或履约阶段后，用过期提醒、临近交期和待办清单安排下一步。']
   ]},
- {slug:'studio',name:'造型间',sector:'CREATOR MARKETPLACE',title:'Cosplay 假发委托平台',short:'双向匹配 · 报价、档期与交付',url:'https://wig-studio-commission.biyyl108.chatgpt.site/',button:'浏览造型间',
+ {slug:'studio',name:'造型间',sector:'CREATOR MARKETPLACE',title:'Cosplay 假发委托平台',short:'双向匹配 · 报价、档期与交付',url:'./demo/studio/',button:'浏览造型间',
   question:'这顶假发，\n能赶上我的漫展吗？',
   text:'顾客按漫展日期找造型，造型师按周安排接单。我把这两种时间放进同一个流程，让双方在确认委托前看见档期、工期和物流预留。',
   tech:'JavaScript · Cloudflare Workers · D1 · R2',
-  setup:'试点页面可浏览作品和征集，部分图片为 AI 示意。付款和运费由双方另行确认。',
+  setup:'示例作品为 AI 示意，预约仅在当前页面生效。',
   flow:[
    ['找作品','按最晚到手日筛选','顾客可以搜索工作室或作品，查看正面、侧面和背面，按现货、定制和到手日期筛选。也可以主动发布征集。'],
    ['提交询价','把灵感拆成可报价的需求','用参考图、预算和最晚到手日说明需求。造型师反馈价格、开工周和预计寄出日，顾客通过专属链接查看。'],
@@ -1289,7 +1289,7 @@ const icons={
 };
 function icon(n){return '<svg aria-hidden="true" class="ico" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75">'+icons[n]+'</svg>'}
 function liveLink(p,cls='',label='在线体验'){
- return '<a class="live '+cls+'" href="'+p.url+'" target="_blank" rel="noopener noreferrer" aria-label="'+label+' '+p.name+'，新窗口打开">'+icon('play')+'<span>'+label+'</span></a>'
+ return '<a class="live '+cls+'" href="'+p.url+'" aria-label="'+label+' '+p.name+'">'+icon('play')+'<span>'+label+'</span></a>'
 }
 const summaries=[
  '巡店员上传货架照片，AI 标出需要核实的货位。区域经理可以回看原图、确认问题，再把整改任务派给门店。',
@@ -1305,7 +1305,7 @@ function openCase(i){
  '<div class="topic">'+icon(['scan','box','studio'][i])+p.sector+'</div>'+
  '<h1 class="'+(i===2?'chinese':'')+'">'+p.name+'</h1><h2>'+p.title+'</h2>'+
  '<p>'+summaries[i]+'</p><div class="main-actions">'+liveLink(p)+secondary+'</div>'+
- '<p class="availability">'+['公开演示使用模拟数据与识别回放。','使用内置询盘样例，记录仅存于本机浏览器。','可浏览试点作品，付款及运费由双方另行确认。'][i]+'</p></div>'+
+ '<p class="availability">'+['公开演示使用模拟数据与识别回放。','使用内置询盘样例，记录仅存于本机浏览器。','用示例作品查档期、模拟报价与确认委托，不会提交真实订单。'][i]+'</p></div>'+
  '<div class="study-art"><canvas tabindex="0" role="img" aria-label="'+p.name+' 动态图形，拖动或按方向键旋转，按 Home 复位"></canvas><div class="view-tools"><span class="rotate-note"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor"><ellipse cx="10" cy="10" rx="9" ry="3.7"/><ellipse cx="10" cy="10" rx="3.7" ry="9"/></svg>拖动旋转</span><div class="view-modes">'+buttons(['线框','粒子'])+'</div><button class="reset" title="重置视角" aria-label="重置视角"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"><path d="M3 10a9 9 0 1 1 1 7M3 4v6h6"/></svg></button></div></div></section>'+
  '<section class="decision"><div><div class="eyebrow">设计取舍</div><h2>'+p.question.replace(/\n/g,'<br>')+'</h2></div><p>'+p.text+'</p></section>'+
  '<section class="flow-area"><div class="chapter-label"><h2>业务流程</h2><span>'+p.tech+'</span></div><div class="flow-steps">'+buttons(p.flow.map((a,j)=>'<small>'+num(j)+'</small>'+a[0]))+'</div>'+
