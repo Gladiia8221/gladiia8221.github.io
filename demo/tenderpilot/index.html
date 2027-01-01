@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#123f3b">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; worker-src 'self'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; worker-src 'self'; form-action 'none'; base-uri 'none'">
 <title>TenderPilot · AI 投标审核工作台 | 卢怡丞</title>
 <meta name="description" content="用一份校园配送标书，体验 AI 审核、证据追溯、补件和响应稿生成。卢怡丞的交互作品。">
 <style>
@@ -149,18 +149,49 @@ footer{padding:23px 0 34px;text-align:center}
  #workspace h3{font-size:15px}
 }
 #candidates .diffNote{background:#fff3dc;color:#804509;padding:6px 9px;border-radius:6px;font-size:13px}
+#rag .intro small{font-size:13px;letter-spacing:0;color:var(--green)}
+.ragLayout{display:grid;grid-template-columns:minmax(290px,31%) minmax(0,1fr);align-items:start;gap:18px}
+.ragLayout aside{padding:20px}.ragLayout aside .row{padding:0}
+#rag select,#rag input:not([type=radio]){display:block;width:100%;min-width:0;border:1px solid #cddbd8;border-radius:8px;background:white;color:var(--ink);font:inherit;padding:9px;margin:4px 0}
+#rag .lab9{display:block;font-size:14px;color:var(--soft);margin-top:12px}
+.dates9{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+#inventory{max-height:345px;overflow:auto;margin:8px 0}
+#inventory details{padding:10px 0;border-top:1px solid var(--line)}
+#inventory p,#dbMsg,#progress9,#result9{font-size:14px;margin-top:9px;white-space:pre-wrap;overflow-wrap:anywhere}
+#inventory summary{font-weight:600;overflow-wrap:anywhere}
+#summary9{margin:15px 0 10px;font-size:13px;color:var(--soft)}
+#dbMsg,#progress9{color:var(--amber)}
+#rag button[aria-pressed=true]{color:#005447;background:var(--pale);border-color:#8dbdaf}
+#rag button:disabled{opacity:.55;cursor:default}
+#sample9{margin:14px 0 10px;max-height:156px;overflow:auto}
+#sample9 button{font-size:13px;padding:7px 12px}
+#question9{font-size:16px;line-height:1.6}
+#how9{flex:1 1 185px}
+#rag .tools{margin:22px 0 7px}
+#rag input[type=radio]{accent-color:var(--green);margin:0 9px 0 0}
+#citations9 label{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:10px;cursor:pointer;margin-bottom:12px}
+#citations9 label:has(:checked){border-color:var(--green);background:#f6fbf9}
+#citations9 p{margin-top:4px}
+#citations9 .diffNote{color:var(--amber);font-size:14px}
+#citations9 mark{color:#114938;background:#d6f3de}
+#new9{margin-top:12px;border-top:1px solid var(--line);padding-top:14px}
+#privacy9{display:block;margin-top:9px}
+@media(max-width:970px){.brand{gap:10px}.tabs{gap:3px}.tabs button{padding-inline:5px}.nav{gap:4px}}
+@media(max-width:790px){.ragLayout{grid-template-columns:1fr}.ragLayout aside{padding:15px}#inventory{max-height:145px}.tabs{flex-wrap:wrap}.tabs button{font-size:13px;padding-inline:2px}#rag .intro{margin:16px 0}.ragLayout{gap:12px}}
+@media(max-width:420px){.tabs button{font-size:12px;padding-inline:0}.tabs{gap:1px}#rag .buttons button{padding:8px}}
+
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
 <div class="brand"><div class="logo"><i class="mark"></i>TenderPilot</div>
-<nav class="tabs" aria-label="工作区"><button data-view="review">示例复核</button><button data-view="workspace">我的文件</button><button data-view="draft">示例草稿</button><button data-view="results">实测复盘</button></nav></div>
+<nav class="tabs" aria-label="工作区"><button data-view="rag">资质审核</button><button data-view="review">示例复核</button><button data-view="workspace">我的文件</button><button data-view="draft">示例草稿</button><button data-view="results">实测复盘</button></nav></div>
 <a href="https://gladiia8221.github.io/#tenderpilot">返回项目介绍 ↗</a>
 </div></header>
 <main class="wrap">
 <section id="review">
 <div class="row intro"><div><h1>校园食材配送项目</h1><p class="muted">AI 投标审核演示　/　两家模拟供应商，同一份招标要求</p></div>
-<div class="buttons"><button id="enterLocal">导入自己的文件 ↑</button><div class="switch" aria-label="选择模拟供应商"><button data-company="A">青禾配送</button><button data-company="B">山栀供应链</button></div></div></div>
+<div class="buttons"><button id="open9" class="primary">资质审核 V0.9</button><button id="enterLocal">导入文件 ↑</button><div class="switch" aria-label="选择模拟供应商"><button data-company="A">青禾配送</button><button data-company="B">山栀供应链</button></div></div></div>
 <div id="step"><strong id="stage"></strong><span id="hint" role="status"></span><button id="jump"></button></div>
 <div class="grid">
 <aside class="box"><div class="row"><h3>审核条款</h3><small id="progress"></small></div>
@@ -199,7 +230,7 @@ footer{padding:23px 0 34px;text-align:center}
 <details><summary>查看评测方法与范围</summary><p class="guide">两家模拟企业各审核 6 项，使用相同的技术要求。青禾配送用时 25.572 秒，山栀供应链用时 33.344 秒。状态按“符合”与“缺证”核对，引用按段落编号核对。指标只统计初始模型输出，体验中的编辑和复核不计入样本。此处只展示这两次运行的结果。</p></details>
 </article></section>
 <section id="workspace" hidden>
-<div class="row intro"><div><h1>我的文件 <small>V0.8</small></h1><p class="muted">文件只在当前浏览器内处理，不上传、不调用云端模型。刷新会清空，请及时导出。</p></div>
+<div class="row intro"><div><h1>我的文件 <small>V0.9</small></h1><p class="muted">文件只在当前浏览器内处理，不上传、不调用云端模型。刷新会清空，请及时导出。</p></div>
 <div class="buttons"><button class="quiet" id="clearLocal">清空本页材料</button><button id="loadExample">试用内置样例</button></div></div>
 <div id="intake"><button class="quiet" id="returnDesk" hidden>← 返回上次复核（保留上次材料快照）</button>
 <div class="pair">
@@ -233,7 +264,40 @@ footer{padding:23px 0 34px;text-align:center}
 <p id="decision" role="status"></p></article></div></div>
 <article class="box" id="outLocal" hidden><div class="row"><h2>复核报告与响应草稿</h2><div class="buttons"><button id="resume">继续复核</button><button id="saveReport" class="primary">下载报告 ↓</button></div></div><p class="guide">报告仅引用人工采用的段落，分别列明待补证和未复核的要求。请核对原件后再使用。</p><pre id="outputText"></pre></article>
 </section>
-<footer>卢怡丞 · TenderPilot　/　Dify 实测回放与浏览器本地规则　/　刷新页面重置操作</footer>
+<section id="rag" hidden>
+<div class="row intro"><div><h1>企业资质审核 <small>V0.9</small></h1><p id="ragMode" class="muted"></p></div>
+<div class="buttons"><button id="examples9">演示案例</button><button id="personal9">我的资质库</button><button id="stop9" hidden>停止本机服务</button></div></div>
+<div class="ragLayout">
+<aside class="box">
+<div class="row"><h3>企业资质库</h3><span id="dbState" class="status"></span></div>
+<label class="lab9">当前企业<select id="company9"></select></label>
+<label class="lab9">审核基准日<input type="date" id="day9"></label>
+<div id="summary9"></div><div id="inventory"></div>
+<details id="new9" hidden><summary>＋ 添加企业或资质</summary>
+<label class="lab9">所属企业<input id="org9" maxlength="80" placeholder="企业全称"></label>
+<label class="lab9">材料名称<input id="name9" maxlength="90" placeholder="如食品经营许可证"></label>
+<div class="dates9"><label class="lab9">生效日（选填）<input type="date" id="from9"></label><label class="lab9">到期日（选填）<input type="date" id="end9"></label></div>
+<label class="lab9">材料原文<textarea id="material9" rows="4" placeholder="粘贴原文，或导入 PDF、DOCX、TXT、MD。"></textarea></label>
+<input type="file" id="file9" accept=".pdf,.docx,.md,.txt" hidden>
+<div class="buttons"><button id="import9">导入文件</button><button id="store9" class="primary">保存入库</button></div>
+<small id="privacy9"></small><p id="dbMsg" role="status"></p></details>
+</aside>
+<article class="box" id="ragMain">
+<div class="row"><h2>招标条款</h2><button class="quiet" id="copy9">从「我的文件」导入条款</button></div>
+<div id="sample9" class="buttons"></div>
+<textarea id="question9" rows="3" maxlength="420" placeholder="输入一条资质或服务要求，最多 420 字。" aria-label="待审条款"></textarea>
+<div class="row"><small id="how9"></small><button class="primary" id="ask9">检索并审核 →</button></div>
+<p id="progress9" role="status"></p>
+<div id="answers" hidden>
+<div class="callout" id="verdict9"><div class="row"><h3 id="answer9"></h3><small id="duration9"></small></div><p id="reason9"></p></div>
+<div class="row tools"><h3>候选证据</h3><small id="method9"></small></div>
+<div id="citations9"></div>
+<label for="memo9"><b>复核备注</b></label><textarea rows="2" id="memo9" maxlength="600" placeholder="如需补件，写明还缺什么。"></textarea>
+<div class="buttons"><button id="use9" class="primary">采用选中证据</button><button id="missing9">标为待补证</button><button id="save9">下载复核记录 ↓</button></div><p id="result9" role="status"></p>
+</div>
+</article>
+</div></section>
+<footer>卢怡丞 · TenderPilot　/　示例使用模拟材料　/　复核决定请及时导出</footer>
 </main>
 <script>
 // Each group is a separate fact to check within one paragraph.
@@ -888,5 +952,249 @@ $('saveReport').onclick=()=>{
   a.href=URL.createObjectURL(new Blob(['\ufeff'+$('outputText').textContent],{type:'text/plain;charset=utf-8'}));
   a.download='TenderPilot-条款复核报告.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
 };
+
+const liveRag=false;
+const demo9={"company":"青禾配送（模拟）","asof":"2026-12-01","docs":[{"id":"E1","company":"青禾配送（模拟）","name":"食品经营许可证","text":"本公司持有食品经营许可证，许可项目为预包装食品销售。","expires":"2028-12-31","issued":"","loc":"段落1"},{"id":"E2","company":"青禾配送（模拟）","name":"配送服务承诺书","text":"我司接到学校紧急补货通知后，将在48小时内完成配送。","expires":"2027-06-30","issued":"","loc":"段落1"},{"id":"E3","company":"青禾配送（模拟）","name":"质量管理制度","text":"每批次食材均由仓管员检查包装和保质期并留档。","expires":"","issued":"","loc":"段落1"},{"id":"E4","company":"青禾配送（模拟）","name":"旧版认证证书","text":"本公司持有 ISO 9001 质量管理体系认证证书。","expires":"2025-12-31","issued":"","loc":"段落1"},{"id":"E5","company":"山栀供应链（模拟）","name":"同行证书","text":"我司持有 ISO 9001 质量管理体系认证证书。","expires":"2028-01-01","issued":"","loc":"段落1"}],"queries":["供应商须持有食品经营许可证。","供应商须在接到紧急补货通知后24小时内完成配送。","供应商须提供有效的 ISO 9001 质量管理体系认证证书。"]};
+const replay9=[{"status":"有依据","original":"有依据","ref":"E1","quote":"本公司持有食品经营许可证，许可项目为预包装食品销售。","reason":"证据E1明确表明供应商持有食品经营许可证，且许可项目与招标要求一致。","hits":[{"id":"E1","score":0.6738,"similarity":0.7399},{"id":"E3","score":0.3996,"similarity":0.555},{"id":"E2","score":0.3312,"similarity":0.4599}],"model":"Qwen3-1.7B · BGE-small-zh","ms":4014,"tokens":298},{"status":"待复核","original":"有依据","ref":"E2","quote":"我司接到学校紧急补货通知后，将在48小时内完成配送。","reason":"发现数值差异或否定表述，请人工核对。","hits":[{"id":"E2","score":0.7626,"similarity":0.8344},{"id":"E1","score":0.3265,"similarity":0.4535},{"id":"E3","score":0.3256,"similarity":0.4522}],"model":"Qwen3-1.7B · BGE-small-zh","ms":4427,"tokens":326},{"status":"缺证","original":"缺证","ref":"","quote":"","reason":"招标要求中要求供应商提供有效的 ISO 9001 质量管理体系认证证书，但证据中未见相关证书信息。","hits":[{"id":"E1","score":0.3506,"similarity":0.4869},{"id":"E3","score":0.3312,"similarity":0.46},{"id":"E2","score":0.3023,"similarity":0.4199}],"model":"Qwen3-1.7B · BGE-small-zh","ms":3301,"tokens":303}];
+let library=[],demoMode=true,revision=0,out9=null,processing=false,db=null,busy9=false;
+const today9=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+const tenant9=()=>$('company9').value;
+const selectedDocs=()=>(demoMode?demo9.docs:library).filter(d=>d.company===tenant9());
+function validity(d){
+ const date=$('day9').value;
+ return d.expires&&d.expires<date?'已过期':d.issued&&d.issued>date?'未生效':'可检索';
+}
+function split9(text){
+ const chunks=[];
+ for(const line of lines(text)){
+   const [prefix,body]=separate(line),s=body.trim();
+   if(!s)continue;
+   for(let i=0;i<s.length;i+=245){
+     chunks.push({text:s.slice(i,i+280),loc:(prefix||'段落'+(chunks.length+1))+(i?' · 续'+Math.floor(i/245):'')});
+     if(i+280>=s.length)break;
+   }
+ }
+ return chunks;
+}
+function fragments(){
+ const docs=selectedDocs().filter(d=>validity(d)==='可检索');
+ return demoMode?docs:docs.flatMap(d=>split9(d.text).map(c=>({...d,...c}))).map((d,i)=>({...d,id:'E'+(i+1)}));
+}
+function reset9(){
+ revision++;out9=null;$('answers').hidden=true;$('progress9').textContent='';
+ $('memo9').value='';$('result9').textContent='';$('citations9').replaceChildren();
+ $('question9').readOnly=demoMode&&!liveRag;
+ $('day9').disabled=demoMode&&!liveRag;
+ $('company9').disabled=demoMode&&!liveRag;
+ $('ask9').disabled=processing||busy9;
+ $('ask9').textContent=processing?'模型复核中…':liveRag?'检索并审核 →':demoMode?'查看实测结果 →':'检索本页材料 →';
+}
+function renderInv(){
+ reset9();
+ const inv=$('inventory'),docs=selectedDocs();
+ inv.replaceChildren();
+ const active=docs.filter(d=>validity(d)==='可检索').length;
+ $('summary9').textContent=docs.length?'共 '+docs.length+' 份 · 可检索 '+active+' · 已排除 '+(docs.length-active)+' 份':'暂无材料，请先添加企业资质。';
+ for(const d of docs){
+   const item=make('details','');
+   const state=validity(d);
+   item.append(make('summary',d.name),make('small',state+' · '+(d.expires?'到期 '+d.expires:'未填到期日')),make('p',d.text));
+   if(!demoMode)action(item,'移除材料',async()=>{
+     if(!confirm('从资质库移除「'+d.name+'」？'))return;
+     try{
+       await persist('delete',d.id);
+       library=library.filter(x=>x.id!==d.id);
+       populate(tenant9());
+       if(liveRag)await post9('clear',{}).catch(()=>{});
+     }catch(e){$('progress9').textContent='移除失败，请重试。'}
+   },'quiet');
+   inv.append(item);
+ }
+ if(!demoMode)$('org9').value=tenant9();
+}
+function populate(preferred){
+ const orgs=[...new Set((demoMode?demo9.docs:library).map(d=>d.company))];
+ $('company9').replaceChildren(...orgs.map(s=>new Option(s,s)));
+ if(orgs.includes(preferred))$('company9').value=preferred;
+ renderInv();
+}
+function dbOpen(){
+ return new Promise((resolve,reject)=>{
+   const req=indexedDB.open('TenderPilot-qualifications',1);
+   req.onupgradeneeded=()=>req.result.createObjectStore('certs',{keyPath:'id'});
+   req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
+ });
+}
+function persist(op,value){
+ if(!db)return Promise.resolve([]);
+ return new Promise((resolve,reject)=>{
+   const tx=db.transaction('certs',op==='getAll'?'readonly':'readwrite');
+   const store=tx.objectStore('certs');
+   const req=op==='getAll'?store.getAll():store[op](value);
+   tx.oncomplete=()=>resolve(req.result);tx.onabort=()=>reject(tx.error);
+ });
+}
+function buttons9(arr){
+ const box=$('sample9');box.replaceChildren();
+ arr.forEach((s,i)=>{
+   const b=action(box,demoMode?['经营许可','配送时限','体系认证'][i]:'条款 '+(i+1),()=>{
+     $('question9').value=s;
+     for(const e of box.children)e.setAttribute('aria-pressed',String(e===b));
+     reset9();
+     if(demoMode&&!liveRag)run9();
+   });
+   b.setAttribute('aria-pressed',String(i===0));
+ });
+ $('question9').value=arr[0]||'';
+}
+function changeMode(example){
+ demoMode=example;
+ $('new9').hidden=example;
+ $('examples9').setAttribute('aria-pressed',String(example));
+ $('personal9').setAttribute('aria-pressed',String(!example));
+ $('dbState').textContent=example?'模拟资料':db?'本机保存':'本页临时';
+ $('privacy9').textContent=db?'仅保存在本机浏览器，可展开单份材料移除。原文未加密，请使用个人设备。':'只保留在本页，刷新后清空。';
+ $('day9').value=example?demo9.asof:today9();
+ $('new9').open=!example&&!library.length;
+ $('copy9').hidden=example;
+ $('ragMode').textContent=liveRag?'本机实时推理 · Qwen3-1.7B + BGE 中文向量检索 · 材料不发送至云端。':example?'本机 Qwen3 + BGE 的三条实测回放。可切换条款、追溯引文并人工复核。':'在线版只在浏览器内检索自己的材料。本机版支持实时 Qwen 审核和持久保存。';
+ $('how9').textContent=liveRag?'仅检索当前企业在基准日可用的材料。日期来自录入信息。':example?'模拟基准日固定，仅展示对应的历史结果。':'按词组匹配，不调用云端模型。';
+ populate(example?demo9.company:null);
+ buttons9(example?demo9.queries:[]);
+ if(example&&!liveRag)run9();
+}
+$('examples9').onclick=()=>changeMode(true);
+$('personal9').onclick=()=>changeMode(false);
+$('company9').onchange=renderInv;$('day9').onchange=renderInv;
+$('question9').oninput=()=>{reset9();for(const e of $('sample9').children)e.setAttribute('aria-pressed','false')};
+$('copy9').onclick=()=>{
+ const list=$('preview').hidden?[]:lines($('requirements').value).map(s=>separate(s)[1]);
+ if(!list.length){$('progress9').textContent='请先到「我的文件」提取条款并核对，再回来导入。';return}
+ if(list.length>120||list.some(t=>t.length>420)){$('progress9').textContent='请先拆分为最多 120 条、每条不超过 420 字。';return}
+ reset9();buttons9(list);
+};
+$('import9').onclick=()=>$('file9').click();
+$('file9').onchange=async()=>{
+ const f=$('file9').files[0];$('file9').value='';if(!f)return;
+ if($('material9').value.trim()&&!confirm('用新文件替换尚未入库的原文？'))return;
+ const progress=t=>$('dbMsg').textContent=t;
+ try{
+   $('store9').disabled=$('import9').disabled=true;
+   progress('正在读取文件…');
+   const {text,note}=await readFile(f,progress);
+   if(!text.trim())throw Error('未读取到正文，请粘贴可复制文字。');
+   $('material9').value=text;$('name9').value=f.name.slice(0,90);progress(note||'请核对原文并填写有效期。');
+ }catch(e){progress('未成功读取。请使用未加密的文字文件或粘贴原文。')}
+ finally{$('store9').disabled=$('import9').disabled=false}
+};
+$('store9').onclick=async()=>{
+ const d={id:crypto.randomUUID(),company:$('org9').value.trim(),name:$('name9').value.trim(),text:$('material9').value.trim(),issued:$('from9').value,expires:$('end9').value};
+ const note=s=>$('dbMsg').textContent=s;
+ if(!d.company||!d.name||!d.text)return note('请填写企业、材料名称和原文。');
+ if(d.issued&&d.expires&&d.expires<d.issued)return note('结束日期早于生效日期。');
+ if(d.text.length>50000||split9(d.text).length>250)return note('单份材料上限 5 万字、250 段。请只导入相关内容。');
+ if(library.some(x=>x.company===d.company&&x.name===d.name&&x.text===d.text&&x.expires===d.expires&&x.issued===d.issued))return note('该材料已入库。');
+ try{
+   $('store9').disabled=true;
+   await persist('put',d);library.push(d);
+   for(const k of ['material9','name9','from9','end9'])$(k).value='';
+   if(!demoMode)populate(d.company);
+   note('已添加「'+d.name+'」。'+(db?'已保存在本机。':'仅本页可用。'));
+ }catch(e){note('保存失败，请检查浏览器的存储权限。')}
+ finally{$('store9').disabled=false}
+};
+async function post9(path,data){
+ const response=await fetch('/'+path,{method:'POST',headers:{'Content-Type':'application/json','X-TenderPilot':'0.9'},body:JSON.stringify(data)});
+ const value=await response.json();
+ if(!response.ok)throw Error(value.error||'请求失败。');
+ return value;
+}
+async function run9(){
+ if(processing)return;
+ reset9();
+ const ticket=revision,org=tenant9(),asof=$('day9').value,q=$('question9').value.trim();
+ const say=s=>$('progress9').textContent=s;
+ if(!org||!asof||!q||q.length>420)return say('请选择企业、基准日并输入一条要求，最多 420 字。');
+ const docs=fragments();
+ if(docs.length>250)return say('所选企业的有效材料超过 250 段，请先精简。');
+ if(!docs.length&&!selectedDocs().length)return say('请先添加资质材料。');
+ processing=true;$('ask9').disabled=true;$('ask9').textContent='检索中…';
+ try{
+   let res;
+   const exampleIndex=demo9.queries.indexOf(q);
+   if(liveRag){
+     say('正在本机检索 '+docs.length+' 段材料并调用 Qwen3，首次建立向量索引可能稍慢。');
+     res=await post9('review',{query:q,asof,company:org,docs:docs.map(({id,company,text,issued,expires})=>({id,company,text,issued,expires}))});
+   }else if(demoMode&&org===demo9.company&&asof===demo9.asof&&exampleIndex>=0){
+     res=replay9[exampleIndex];
+   }else{
+     const keys=indexDocs(Object.fromEntries(docs.map(d=>[d.id,d.text])))(q);
+     res={hits:keys.map(id=>({id})),status:'待复核',reason:'此处仅做关键词检索。请核实材料是否足以支持要求。',model:'浏览器检索'};
+   }
+   if(ticket!==revision)return;
+   say('');
+   const hits=res.hits.map(h=>({...docs.find(d=>d.id===h.id),...h}));
+   if(hits.some(h=>!h.text)||res.ref&&!hits.some(h=>h.id===res.ref))throw Error('引用与当前材料不一致，请重新审核。');
+   out9={org,asof,q,hits,res,decision:'待复核',selected:null};
+   showResult9();
+ }catch(e){if(ticket===revision)say(e.name==='TypeError'?'未连接到本机服务，请重新启动 TenderPilot。':e.message)}
+ finally{processing=false;$('ask9').disabled=false;$('ask9').textContent=liveRag?'检索并审核 →':demoMode?'查看实测结果 →':'检索本页材料 →'}
+}
+function showResult9(){
+ const {hits,res,q}=out9;
+ $('answers').hidden=false;
+ $('answer9').textContent=(res.original&&res.original!==res.status?'模型原判「'+res.original+'」 → ':'')+res.status;
+ $('verdict9').className='callout'+(res.status==='有依据'?' ok':'');
+ $('reason9').textContent=res.reason;
+ $('duration9').textContent=res.ms?(liveRag?'本机推理':'实测回放')+' · '+(res.ms/1000).toFixed(1)+' 秒 · '+res.tokens+' tokens':res.model;
+ $('method9').textContent=res.ms?'语义与词组混合排序 · 分数不代表符合概率':'仅检索当前企业';
+ const box=$('citations9');box.replaceChildren();
+ if(!hits.length)box.append(make('p','未找到候选材料，请补充有效文件。','guide'));
+ $('use9').disabled=true;
+ $('result9').textContent='模型建议不会直接写入响应，请核对后作出决定。';
+ for(const h of hits){
+   const card=make('label',''),opt=make('input','');
+   opt.type='radio';opt.name='pick9';
+   opt.onchange=()=>{out9.selected=h;out9.decision='待复核';$('use9').disabled=false;$('result9').textContent='已选 '+h.id+'，请确认是否采用。'};
+   const title=make('div','','row'),head=make('div','');
+   head.append(opt,make('b',h.id+' · '+h.name));title.append(head);
+   if(h.id===res.ref)title.append(make('span','模型引用','status good'));
+   const p=make('p',h.text);
+   if(h.id===res.ref&&res.quote&&h.text.includes(res.quote)){
+     const i=h.text.indexOf(res.quote);
+     p.replaceChildren(h.text.slice(0,i),make('mark',res.quote),h.text.slice(i+res.quote.length));
+   }
+   card.append(title,p,make('small',h.loc+' · '+(h.expires?'有效至 '+h.expires:'未填到期日')+(h.score!==undefined?' · 排序分 '+h.score.toFixed(3):'')));
+   for(const diff of differences(q,h.text))card.append(make('p','请核对数值 · '+diff,'diffNote'));
+   box.append(card);
+ }
+}
+$('ask9').onclick=run9;
+$('use9').onclick=()=>{
+ if(!out9?.selected)return;
+ const r=out9;
+ if((r.res.status!=='有依据'||r.selected.id!==r.res.ref||differences(r.q,r.selected.text).length)&&!confirm('这段材料尚未获模型支持或存在差异。已核实原件，仍要采用吗？'))return;
+ r.decision='已采用';$('result9').textContent='已人工采用 '+r.selected.id+'。可下载本条记录。';
+};
+$('missing9').onclick=()=>{out9.decision='待补证';out9.selected=null;$('use9').disabled=true;for(const el of $('citations9').querySelectorAll('input'))el.checked=false;$('result9').textContent='已标记待补证。记录中不写入响应正文。'};
+$('save9').onclick=()=>{
+ const {org,asof,q,res,hits,selected,decision}=out9;
+ const items=['TenderPilot V0.9 · 企业资质复核记录',org+'　基准日 '+asof,'要求　'+q,(liveRag?'本机运行':demoMode?'实测回放':'临时检索')+'　'+res.model,'初审　'+(res.original||res.status)+'　核验后　'+res.status,'说明　'+res.reason,'模型引用　'+(res.ref||'无'),...hits.map(h=>h.id+'　'+h.name+'　'+h.loc+'　到期日 '+(h.expires||'未填')),'人工复核　'+decision,'备注　'+($('memo9').value||'无')];
+ if(decision==='已采用'&&selected)items.push('采用出处　'+selected.id+' '+selected.name+' '+selected.loc,'响应　'+selected.text);
+ const a=make('a','');a.href=URL.createObjectURL(new Blob(['\ufeff'+items.join('\r\n')],{type:'text/plain;charset=utf-8'}));a.download='TenderPilot-资质复核.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
+};
+$('stop9').hidden=!liveRag;
+$('stop9').onclick=async()=>{
+ if(!confirm('停止本机模型并释放内存？已保存的资质仍保留。'))return;
+ try{await post9('stop',{});$('ragMode').textContent='本机服务已停止。再次使用时请运行 start.cmd。'}catch(e){$('ragMode').textContent='无法连接本机服务。'}
+};
+$('open9').onclick=()=>view('rag');
+changeMode(true);
+if(liveRag){
+ busy9=true;$('personal9').disabled=true;
+ dbOpen().then(async database=>{db=database;library=await persist('getAll')}).catch(()=>{db=null}).finally(()=>{busy9=false;$('personal9').disabled=false;$('ask9').disabled=false});
+}
+
+if(liveRag||location.hash==='#rag')view('rag');
 })();
 </script></body></html>
