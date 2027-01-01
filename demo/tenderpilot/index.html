@@ -81,19 +81,50 @@ footer{padding:23px 0 34px;text-align:center}
  .stats{gap:6px;margin:14px 0}.stats div{padding:10px;font-size:12px}.stats b{font-size:21px}
  footer{font-size:12px}.intro p{font-size:13px}.buttons button{padding:8px 10px}
 }
+#step strong{display:inline-flex;align-items:center;font-size:13px;letter-spacing:.02em;gap:8px}
+#step strong:before{content:"";display:block;width:8px;height:8px;background:var(--green);border-radius:50%}
+#step button,#seeResults{background:#fff;border-color:#bbd7cc;color:var(--green);padding:7px 14px;font-size:13px}
+#step button:hover,#seeResults:hover{background:#f5fffb;border-color:#72a99f}
+#hint{flex:1}
+.compare-bar{margin:12px 0 5px;gap:5px;font-size:13px;color:var(--soft)}
+#guide{font-weight:600;text-decoration:underline;text-underline-offset:4px}
+#sources{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+#sources.split{grid-template-columns:repeat(2,minmax(0,1fr))}
+#sources .source{margin:0}
+#other{background:#f5f8f7;border-style:dashed}
+#otherQuote{margin:7px 0;font-size:15px;line-height:1.8}
+#sources .row{gap:6px}
+#sources h3{font-size:15px}
+#sources mark{border-radius:3px;background:#dbf2e6;color:#015747;padding:1px 2px}
+#sources mark.mismatch{background:var(--gold);color:#814509}
+#signals{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+#check{margin:8px 0 13px}
+#outcome{background:var(--pale);color:#195748;padding:14px 18px;border-radius:12px;margin-bottom:15px;font-size:14px}
+#outcome p{flex:1;min-width:min(100%,220px)}
+#draftBody .section.current{border-left:3px solid var(--green);padding-left:14px;background:#f6fbf9}
+@media(max-width:980px){#sources.split{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:741px) and (max-width:920px){#sources .source{padding:12px}}
+@media(max-width:740px){
+ #step{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 10px}
+ #step strong{grid-area:1/1}
+ #step #hint{grid-area:2/1}
+ #step button{grid-area:1/2/3/3;padding:8px}
+ #sources .source{padding:12px}
+ #signals .status{padding:3px 6px}
+}
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
 <div class="brand"><div class="logo"><i class="mark"></i>TenderPilot</div>
 <nav class="tabs" aria-label="工作区"><button data-view="review">投标复核</button><button data-view="draft">响应草稿</button><button data-view="results">实测复盘</button></nav></div>
-<a href="https://gladiia8221.github.io/">卢怡丞的作品集 ↗</a>
+<a href="https://gladiia8221.github.io/#tenderpilot">返回项目介绍 ↗</a>
 </div></header>
 <main class="wrap">
 <section id="review">
 <div class="row intro"><div><h1>校园食材配送项目</h1><p class="muted">AI 投标审核演示　/　两家模拟供应商，同一份招标要求</p></div>
 <div class="switch" aria-label="选择模拟供应商"><button data-company="A">青禾配送</button><button data-company="B">山栀供应链</button></div></div>
-<div id="step"><strong>试一试</strong><span id="hint"></span><button class="quiet" id="guide"></button></div>
+<div id="step"><strong id="stage"></strong><span id="hint" role="status"></span><button id="jump"></button></div>
 <div class="grid">
 <aside class="box"><div class="row"><h3>审核条款</h3><small id="progress"></small></div>
 <meter min="0" max="6" value="0" id="meter" aria-label="已处理条款"></meter>
@@ -103,12 +134,16 @@ footer{padding:23px 0 34px;text-align:center}
 <div class="crumb" id="category"></div>
 <div class="row"><h2 id="title"></h2><span id="state" class="status"></span></div>
 <p id="requirement"></p>
+<div class="row compare-bar"><span id="owner"></span><button class="quiet" id="guide" aria-controls="other" aria-expanded="false"></button></div>
+<div id="sources">
 <div class="source"><div class="row"><h3 id="sourceTitle"></h3><small id="location"></small></div><p id="evidence"></p></div>
+<div class="source" id="other" hidden><div class="row"><h3 id="otherTitle"></h3><span class="status" id="otherState"></span></div><p id="otherQuote"></p><small id="otherRef"></small></div>
+</div>
 <div class="callout" id="notice"><h3 id="noticeTitle"></h3><p id="reason"></p></div>
 <div id="edit" hidden>
 <div class="row"><label for="input"><b>模拟补件</b></label><button class="quiet" id="fill">填入示例</button></div>
 <textarea id="input" maxlength="600" rows="3" placeholder="可修改示例，体验规则如何检查补件"></textarea>
-<div id="check" aria-live="polite"></div>
+<div id="signals"></div><div id="check" aria-live="polite"></div>
 <div class="row"><small>仅在本页按规则检查</small><div class="buttons"><button id="cancel">取消</button><button id="apply" class="primary">核对补件</button></div></div>
 </div>
 <div class="row action" id="actions"><span id="response" role="status"></span><div id="buttons" class="buttons"></div></div>
@@ -117,6 +152,7 @@ footer{padding:23px 0 34px;text-align:center}
 </div></section>
 <section id="draft" hidden>
 <div class="row intro"><div><h1>技术响应草稿</h1><p class="muted" id="draftLabel"></p></div><div class="buttons"><button id="back">继续复核</button><button class="primary" id="export">下载草稿 ↓</button></div></div>
+<div class="row" id="outcome" hidden><p id="achieved"></p><button id="seeResults">查看实测复盘 →</button></div>
 <article class="box" id="draftBody"></article></section>
 <section id="results" hidden>
 <div class="intro"><h1>判断正确，引用也可靠吗？</h1><p class="guide">两次 Dify 工作流实测，逐条对照预先标注的支持材料。</p></div>
@@ -145,7 +181,7 @@ const checks = {
       ["具体责任", /承担.{0,12}(费用|损失|运费|责任金|成本)|赔偿.{0,10}(损失|费用)|支付.{0,8}违约金|负担.{0,8}费用|运费.{0,8}自理/],
       ["供应方承担责任", /(我方|本公司|供应商|乙方|承运方|供方)[^。；]{0,20}(承担|赔偿|支付|负担|自理)/]
     ],
-    example: "因我方配送延误产生的补送费用，由我方承担全部费用。"
+    example: "因我方原因延迟送达，由我方承担补送费用。"
   },
   R3: {
     groups: [
@@ -188,7 +224,7 @@ function checkPassage(id, raw, rule) {
     else gaps.push(name);
   }
   const uncertain = /不予|无需|无须|尚未|不承担|不支付|不负责|不赔偿|不提供|不安排|暂不|不予以|另议|待定|不执行|不[再会做]|不(换货|退货|查验|抽检|封存|通知|补送|停供)|未制定|是否|[?？]|仅供参考|拟定|另行协商|待协商|应当提供|请说明|须说明/.test(text);
-  const conflict = /无法|不能|未能|不可用|正在维修|仅负责登记|(?:甲方|采购方|买方|学校|校方).{0,5}(承担|负担|支付|自理)/.test(text);
+  const conflict = /不(?:愿意|愿|会|能|可|再|必|用|予|承诺|负责)?(?:承担|赔偿|支付|负担|自理)|拒绝|免于|无法|不能|未能|不可用|正在维修|仅负责登记|(?:甲方|采购方|买方|学校|校方).{0,5}(承担|负担|支付|自理)/.test(text);
   return {id, raw, hits, gaps, uncertain: uncertain || conflict};
 }
 
@@ -216,7 +252,45 @@ const explanations={
   B:{R1:'B4 提到了车辆和驾驶员，缺少配送路线、发车时间和到校时间。'}
 };
 const session={A:{},B:{}};
-let company='A',index=1;
+let company='A',index=1,comparing=false;
+const anchors={
+ A3:['验收异常','同品替换'], B1:['延迟送达','我方承担补送费用'], A5:['准时交付'], B4:['驾驶员','配送车辆']
+};
+function quoteInto(el,ref,passage,missing){
+  el.replaceChildren();
+  let rest=passage;
+  for(const phrase of anchors[ref]||[]){
+    const at=rest.indexOf(phrase);
+    if(at<0)continue;
+    el.append(rest.slice(0,at),make('mark',phrase,missing?'mismatch':''));
+    rest=rest.slice(at+phrase.length);
+  }
+  el.append(rest);
+}
+function compareEvidence(){
+  const other=company==='A'?'B':'A';
+  const id=data.clauses[index][0];
+  const [decision,ref]=data.runs[other][id];
+  $('owner').textContent=names[company]+' · 当前复核';
+  $('guide').textContent=comparing?'收起对照 ↑':'对比'+names[other]+'原文';
+  $('guide').setAttribute('aria-expanded',String(comparing));
+  $('other').hidden=!comparing;
+  $('sources').classList.toggle('split',comparing);
+  if(!comparing)return;
+  $('otherTitle').textContent=names[other]+' · 原始引用';
+  $('otherState').className='status '+(decision==='符合'?'good':'warn');
+  $('otherState').textContent=decision;
+  const [origin,quote]=ref?data.docs[other][ref].split('｜'):['','模型未引用支持材料。'];
+  quoteInto($('otherQuote'),ref,quote,decision==='缺证');
+  $('otherRef').textContent=(ref?ref+' · '+origin+'　':'')+'仅作对照，不写入本企业草稿';
+}
+$('guide').onclick=()=>{comparing=!comparing;compareEvidence()};
+function step(stage,hint,label,go){
+  $('stage').textContent=stage;
+  $('hint').textContent=hint;
+  $('jump').textContent=label;
+  $('jump').onclick=go;
+}
 function entry(){
   const id=data.clauses[index][0];
   return session[company][id]??={};
@@ -285,10 +359,11 @@ function render(){
   const [origin,passage]=ref?data.docs[company][ref].split('｜'):['',''];
   $('sourceTitle').textContent=state.extra?'补充材料 · '+id:ref?'模型引用 · '+ref:'未引用材料';
   $('location').textContent=state.extra?'本次模拟补件':origin;
-  $('evidence').textContent=state.extra||passage||'当前企业资料中缺少这项证明。';
+  quoteInto($('evidence'),state.extra?'':ref,state.extra||passage||'当前企业资料中缺少这项证明。',missing);
+  compareEvidence();
   $('notice').className='callout'+(state.extra||!missing?' ok':'');
-  $('noticeTitle').textContent=state.extra?'本地检查 · 已匹配关键要点':'Dify 初审 · '+decision;
-  $('reason').textContent=state.extra?'请核对文字含义，确认后再写入响应稿。原始模型结果仍可在下方材料中查看。':explanations[company][id]||reason+(missing?' '+advice:'');
+  $('noticeTitle').textContent=state.confirmed?'复核完成 · 已采用':state.extra?'本地检查 · 已匹配关键要点':'Dify 初审 · '+decision;
+  $('reason').textContent=state.confirmed?'已保留这条响应的出处。可以查看草稿，或撤回采用后重新复核。':state.extra?'请核对文字含义，确认后再写入响应稿。原始模型结果仍可在下方材料中查看。':explanations[company][id]||reason+(missing?' '+advice:'');
   const actions=$('buttons');
   actions.replaceChildren();
   const showDraft=()=>view('draft');
@@ -310,10 +385,16 @@ function render(){
     else action(actions,state.requested?'撤销补证':'要求补证',()=>{state.requested=!state.requested;render();});
     action(actions,'确认采用',confirm,'primary');
   }
-  const compare=company==='A'?'B':'A';
-  $('hint').textContent=state.confirmed?'这条响应已采用，可查看草稿或继续处理其他条款。':state.extra?'检查补件原文，点击“确认采用”写入响应草稿。':missing?'点击“补充模拟材料”，核对后把这条响应写进草稿。':'阅读引用原文，再决定是否采用。';
-  $('guide').textContent='对比'+names[compare]+' →';
-  $('guide').onclick=()=>{company=compare;render();};
+  if(state.confirmed){
+    step('✓ 已采用','已将“'+title+'”和出处写入'+names[company]+'的草稿。','查看草稿 →',showDraft);
+  }else if(state.extra){
+    step('3 / 3　确认采用','核对补件的实际含义。只有你确认后，内容才会写入草稿。','查看补件 ↓',()=>$('evidence').scrollIntoView({block:'center'}));
+  }else if(missing){
+    const intro=id==='R2'&&company==='A'?'换货约定能证明迟到后谁付费吗？对照原文，再试着补齐责任条款。':'检查引用能否证明这项要求，试着补齐缺少的信息。';
+    step('1 / 3　核对原文',intro,'试填补件 →',openEdit);
+  }else{
+    step('复核原文','核对模型引用的材料，再决定是否写入响应草稿。','查看原文 ↓',()=>$('sources').scrollIntoView({block:'center'}));
+  }
   $('all').replaceChildren(make('p','Dify 原始判断　'+decision+'　'+reason+(ref?'（引用 '+ref+'）':'')));
   for(const [key,raw] of Object.entries(data.docs[company])) $('all').append(make('p',key+'　'+raw));
   for(const [key,s] of Object.entries(session[company])) if(s.extra) $('all').append(make('p',key+' 补件　'+s.extra));
@@ -322,22 +403,32 @@ function openEdit(){
   $('edit').hidden=false;
   $('actions').hidden=true;
   $('input').value=entry().extra||checks[data.clauses[index][0]].example;
-  $('check').textContent='可直接核对示例，或尝试删去其中的关键信息。';
-  $('check').className='';
-  $('edit').scrollIntoView({block:'nearest'});
+  step('2 / 3　补充材料','编辑示例，观察哪些要点仍然缺失。','定位补件 ↓',()=>$('edit').scrollIntoView({block:'center'}));
+  preview();
+  $('edit').scrollIntoView({block:'center'});
 }
-$('input').oninput=()=>{$('check').textContent='';};
-$('fill').onclick=()=>{$('input').value=checks[data.clauses[index][0]].example;$('check').textContent='已填入本条示例';};
+function preview(){
+  const id=data.clauses[index][0],rule=checks[id];
+  const result=checkPassage(id,$('input').value.trim(),rule);
+  const pass=!result.gaps.length&&!result.uncertain;
+  $('signals').replaceChildren();
+  for(const [name] of rule.groups){
+    const missing=result.gaps.includes(name);
+    const state=missing?'缺少 ':result.uncertain?'待核 ':'✓ ';
+    $('signals').append(make('span',state+name,'status '+(missing||result.uncertain?'warn':'good')));
+  }
+  $('check').className=pass?'pass':'';
+  $('check').textContent=result.uncertain?'发现否定、不确定或责任冲突的表述，请核对原文。':pass?'已匹配本地规则。请核对承诺内容，再点击“核对补件”。':'还缺 '+result.gaps.length+' 项。请补充标出的信息，或点击“填入示例”。';
+  return pass;
+}
+$('input').oninput=preview;
+$('fill').onclick=()=>{$('input').value=checks[data.clauses[index][0]].example;preview();};
 $('apply').onclick=()=>{
   const value=$('input').value.trim();
-  const id=data.clauses[index][0];
-  const result=checkPassage(id,value,checks[id]);
-  if(result.uncertain||result.gaps.length){
-    $('check').textContent=result.uncertain?'发现否定或不确定表述，请核对承诺内容。':'请补充以下信息　'+result.gaps.join('、');
-    return;
-  }
+  if(!preview())return;
   Object.assign(entry(),{extra:value,requested:false});
   render();
+  $('actions').scrollIntoView({block:'nearest'});
 };
 $('cancel').onclick=render;
 $('next').onclick=()=>select((index+1)%6);
@@ -349,10 +440,13 @@ $('reset').onclick=()=>{
 function draft(){
   const count=Object.values(session[company]).filter(s=>s.confirmed).length;
   $('draftLabel').textContent=names[company]+'　/　已采用 '+count+' 项　/　模拟项目，仅供复核';
+  const current=entry().confirmed;
+  $('outcome').hidden=count===0;
+  $('achieved').textContent='已采用 '+count+' 项，剩余 '+(data.clauses.length-count)+' 项尚未采用。'+(current?'下方标出了刚查看的“'+data.clauses[index][1]+'”。':'')+'复盘可查看模型最初引用错了哪些材料。';
   $('draftBody').replaceChildren();
   data.clauses.forEach(([id,title,,req],i)=>{
     const s=session[company][id];
-    const sec=make('div','','section');
+    const sec=make('div','',i===index&&current?'section current':'section');
     const row=make('div','','row');
     row.append(make('h3',id+'　'+title));
     action(row,s?.confirmed?'回看证据':'去复核 →',()=>{index=i;view('review');},'quiet');
@@ -396,6 +490,7 @@ function results(){
 }
 for(const b of document.querySelectorAll('[data-view]')) b.onclick=()=>view(b.dataset.view);
 for(const b of document.querySelectorAll('[data-company]')) b.onclick=()=>{company=b.dataset.company;render();};
+$('seeResults').onclick=()=>view('results');
 $('back').onclick=()=>view('review');
 results();
 view('review');
