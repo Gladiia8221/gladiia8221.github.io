@@ -669,14 +669,14 @@ footer{border-color:var(--rule)}
    <div id="tip" role="status" aria-live="polite"></div>
   </div>
   <div class="strip">
-    <nav aria-label="精选项目" id="quick"><a href="./demo/storelens/"><span>01</span>StoreLens</a><a href="./demo/tenderpilot/#projects"><span>02</span>TenderPilot</a><a href="./demo/nutflow/#quick"><span>03</span>NutFlow</a><a href="./demo/studio/"><span>04</span>造型间</a></nav>
+    <nav aria-label="精选项目" id="quick"><a href="./demo/storelens/"><span>01</span>StoreLens</a><a href="./demo/tenderpilot/#team"><span>02</span>TenderPilot</a><a href="./demo/nutflow/#quick"><span>03</span>NutFlow</a><a href="./demo/studio/"><span>04</span>造型间</a></nav>
     <a class="down" aria-label="下滑至作品目录" href="#work"><span class="scrollmark"></span><span id="indexno">01 / 04</span></a>
   </div>
  </section></div>
  <section id="work" class="wrap page-section">
     <div class="work-copy"><div class="section-title"><span>SELECTED WORK</span><span>2026</span></div>
     <div class="headline"><h2>精选项目</h2><span>零售　/　投标　/　外贸　/　创作者平台</span></div>
-    <div id="catalog"><a class="work-row" href="./demo/storelens/"><span class="seq">01</span><b>StoreLens</b><span class="intro">AI 零售经营工作台</span></a><a class="work-row" href="./demo/tenderpilot/#projects"><span class="seq">02</span><b>TenderPilot</b><span class="intro">AI 投标审核工作台</span></a><a class="work-row" href="./demo/nutflow/#quick"><span class="seq">03</span><b>NutFlow</b><span class="intro">坚果外贸工作台</span></a><a class="work-row" href="./demo/studio/"><span class="seq">04</span><b>造型间</b><span class="intro">Cosplay 假发委托平台</span></a></div>
+    <div id="catalog"><a class="work-row" href="./demo/storelens/"><span class="seq">01</span><b>StoreLens</b><span class="intro">AI 零售经营工作台</span></a><a class="work-row" href="./demo/tenderpilot/#team"><span class="seq">02</span><b>TenderPilot</b><span class="intro">AI 投标审核工作台</span></a><a class="work-row" href="./demo/nutflow/#quick"><span class="seq">03</span><b>NutFlow</b><span class="intro">坚果外贸工作台</span></a><a class="work-row" href="./demo/studio/"><span class="seq">04</span><b>造型间</b><span class="intro">Cosplay 假发委托平台</span></a></div>
  </div>
     <div class="atlas" aria-label="作品轨道" role="group">
  <div class="atlas-map">
@@ -1129,11 +1129,11 @@ const projects=[
    ['渠道与促销','核对可用库存和活动预算','把订单预留、出库、签收与活动验收放进同一条业务链。经销商库存和门店陈列分别记录，防止将两个环节的数量混用。'],
    ['经营助手','每个结论都能回到原始记录','经营助手调用 8 个只读工具，从订单、活动和制度中找证据。业务指标由程序计算，发货和审批留给有权限的人操作。']
   ]},
- {slug:'tenderpilot',name:'TenderPilot',sector:'BID REVIEW',title:'AI 投标审核工作台',short:'多项目审核 · 整改版本与风险变化',url:'./demo/tenderpilot/#projects',button:'体验项目中心',
-  question:'改了两版标书，\n还剩哪些风险？',
-  text:'在模拟配送项目中，初审找出 4 项问题。第一版核对了补货时限和投标有效期，第二版补齐冷链预案。还有一项签章风险必须查验原件。点击条款，可以追溯每次修改和核验依据。',
+ {slug:'tenderpilot',name:'TenderPilot',sector:'BID REVIEW',title:'AI 投标审核工作台',short:'标书对比 · 团队整改与复核',url:'./demo/tenderpilot/#team',button:'体验团队协作',
+  question:'标书查出问题后，\n谁来改、谁复核？',
+  text:'设备采购项目有两项整改任务。质保期承诺需要修改，营业执照已提交复核。切换角色即可体验任务分配、提交和验收，操作日志记录每一步。项目中心还可对比整改前后的风险。',
   tech:'GLM-4.7-Flash · Cloudflare Workers AI · Dify',
-  setup:'选择「校园食材配送服务」，对比原始审核与两个整改版本，展开条款查看原文，也可以点击「继续整改」处理签章问题。',
+  setup:'免登录体验时，选择 zhou 开始整改，填写说明并提交。切换至 lin 验收或退回，再打开「操作日志」查看记录。',
   flow:[
    ['拆解条款','把整份标书拆成可复核的清单','导入扫描版 PDF，浏览器逐页识别文字。核对条款和出处，选定企业与基准日，排除失效材料。'],
    ['对比响应','找到偏差，也查出漏项','按条款匹配投标原文，核对时限、报价和资质。对含否决条件的差异优先提示，可再用云端模型复核单条。'],
