@@ -664,12 +664,14 @@ footer{border-color:var(--rule)}
  .headline>span{font-size:2.5vw}
 }
 </style>
-</head>
+<link rel="alternate" hreflang="en" href="https://gladiia8221.github.io/en/"><style>#locale{color:inherit;display:inline-flex;align-items:center;justify-content:center;min-height:32px;min-width:46px;padding:0 9px;border:1px solid currentColor;font:600 13px/1.1 "Segoe UI","Microsoft YaHei",sans-serif;border-radius:24px;letter-spacing:.01em;text-decoration:none;flex:none}#locale:hover,#locale:focus-visible{background:#194dee;color:white;border-color:#194dee}#locale:after{display:none}header #locale{margin-left:clamp(14px,2.4vw,40px)}header button.play{margin-left:clamp(11px,1.5vw,25px)}
+ @media(max-width:650px){header .github{display:none}header nav{gap:3vw;font-size:clamp(11px,3.2vw,14px)}header #locale{margin-left:3vw;min-width:39px;padding:0 6px;font-size:12px;min-height:30px}header button.play{margin-left:2vw;width:30px;height:30px}}
+ @media(max-width:360px){header .brand b{display:none}header nav{gap:2.5vw}}</style></head>
 <body>
 <header id="header" class="cover">
  <a class="brand" href="#home" aria-label="Yicheng Lu 首页"><b></b>YL</a>
  <nav aria-label="主导航"><a href="#work" aria-label="Work 作品">WORK</a><a href="#experiments" class="lab-link" aria-label="Lab 互动实验">LAB</a><a href="#about" aria-label="About 关于我">ABOUT</a><a class="github" target="_blank" rel="noopener" href="https://github.com/Gladiia8221">GITHUB </a></nav>
- <button class="play" aria-label="暂停动效" title="暂停动效" id="motion" type="button"><i></i></button>
+ <a id="locale" lang="en" hreflang="en" href="/en/" aria-label="Switch to English" title="Switch to English">EN</a><button class="play" aria-label="暂停动效" title="暂停动效" id="motion" type="button"><i></i></button>
 </header>
 <main id="home">
  <div class="chapter"><section class="top" aria-label="个人作品集">
@@ -1891,5 +1893,20 @@ function normalWave(y,t){return sin(y*31+sin(t+3*y))+cos(y*1.358+t)*.25}
 })();
 
 </script>
-</body>
+<script>(()=>{const toggle=document.getElementById('locale')
+ const target=()=>document.querySelector('#case:not([hidden]) h1')?location.hash:['about','experiments','work'].filter(id=>document.getElementById(id).getBoundingClientRect().top<=innerHeight*.35).map(id=>'#'+id)[0]||''
+ function sync(){toggle.href='/en/'+target()}
+ const current=selector=>Array.from(document.querySelectorAll(selector)).findIndex(el=>el.getAttribute('aria-pressed')==='true')
+ const pick=(sel,i)=>{if(Number.isInteger(i)&&i>=0)document.querySelectorAll(sel)[i]?.click()}
+ try{
+ const key='portfolio-language-state',st=JSON.parse(sessionStorage.getItem(key)||'null')
+ sessionStorage.removeItem(key)
+ if(st&&st.path===location.pathname+location.hash&&Date.now()-st.time<30000){
+ if(location.hash==='#experiments')pick('#tabs button',st.tab)
+ if(document.querySelector('#case:not([hidden])'))pick('.flow-steps button',st.step)
+ }
+ toggle.addEventListener('click',()=>{try{sessionStorage.setItem(key,JSON.stringify({time:Date.now(),path:'/en/'+target(),tab:current('#tabs button'),step:current('.flow-steps button')}))}catch{}})
+ }catch{}
+ toggle.addEventListener('focus',sync);toggle.addEventListener('pointerenter',sync);toggle.addEventListener('click',sync);window.addEventListener('hashchange',sync);window.addEventListener('scroll',sync,{passive:true});sync()
+ })()</script></body>
 </html>
