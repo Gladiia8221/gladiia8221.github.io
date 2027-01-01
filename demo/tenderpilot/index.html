@@ -74,7 +74,7 @@ footer{padding:23px 0 34px;text-align:center}
  .grid{display:flex;flex-direction:column;gap:12px}.grid>*{width:100%}aside{padding:11px 10px 7px}
  aside h3{font-size:14px}meter{margin:7px 9px 9px;height:4px}
  #items{display:flex;overflow-x:auto;scrollbar-width:thin;gap:6px}
- #items button{flex-shrink:0;width:auto;font-size:13px;background:#f5f7f6;padding:8px 10px;margin:0}
+ #items button{flex:0 0 auto;width:max-content;white-space:nowrap;font-size:13px;background:#f5f7f6;padding:8px 10px;margin:0}
  #items code{display:none}#items .status{font-size:11px;padding:1px 5px}
  aside .bottom{margin:5px 7px 0;padding:2px 0 0;border:0}article{padding:16px}.source,.callout{margin-top:13px;padding:13px}#evidence{font-size:15px}
  .action{margin-top:13px;padding-top:13px;gap:8px}.action .buttons{width:100%}.action .buttons button{flex:1;padding:10px 5px;white-space:nowrap}
@@ -246,7 +246,7 @@ function view(name){
 function status(id){
   const s=session[company][id];
   if(s?.confirmed) return ['已采用','good'];
-  if(s?.requested) return ['已催补','warn'];
+  if(s?.requested) return ['待补件','warn'];
   if(s?.extra) return ['待确认','good'];
   return data.runs[company][id][0]==='缺证'?['缺证','warn']:['待复核',''];
 }
