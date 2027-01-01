@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#123f3b">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self' blob: https://tenderpilot-review-lyc.pages.dev; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://tenderpilot-review-lyc.pages.dev/ocr13/; worker-src 'self' blob:; form-action 'none'; base-uri 'none'">
-<title>TenderPilot V1.5 · 标书审核与整改助手 | 卢怡丞</title>
+<title>TenderPilot V1.6 · 投标项目管理中心 | 卢怡丞</title>
 <meta name="description" content="对比招标要求与投标响应，定位漏项、承诺偏差及废标风险。卢怡丞的交互作品。">
 <style>
 *{box-sizing:border-box}
@@ -345,16 +345,106 @@ footer{padding:23px 0 34px;text-align:center}
 #aiResult15 .buttons{margin-bottom:10px}
 #aiResult15 .buttons button{font-size:13px;padding:6px 9px}
 #linked15 button,#aiResult15 .buttons button{overflow-wrap:anywhere;white-space:normal;text-align:left}
+
+#projects{scroll-margin-top:170px}
+#projects .intro{margin:25px 0 20px}
+#projects .row,#strip16{flex-wrap:wrap}
+#projects .buttons,#strip16 .buttons{gap:6px}
+#projects,#strip16,#dialog16{overflow-wrap:anywhere}
+#projects button,#strip16 button{font-size:14px}
+#projects input,#dialog16 input,#projects select{font:inherit;font-size:14px;color:var(--ink);border:1px solid #ccdcd6;background:#fff;border-radius:8px;padding:8px 10px;min-width:0;max-width:100%;width:auto;display:inline-block}
+#projects input[type=search],#dialog16 input{width:100%;margin:12px 0}
+#projects select{font-size:13px;padding:6px 7px}
+#projects button:focus-visible,#projects input:focus-visible,#dialog16 input:focus-visible{outline:2px solid #067a64;outline-offset:2px}
+.layout16{display:grid;grid-template-columns:minmax(228px,26%) minmax(0,1fr);gap:24px;align-items:start}
+#side16{padding:16px 12px 12px}
+#side16 .row{padding:0 5px}
+#cards16{max-height:650px;overflow:auto;scrollbar-width:thin}
+#cards16 button{display:block;width:100%;text-align:left;border:1px solid transparent;padding:13px}
+#cards16 button+button{margin-top:5px}
+#cards16 button[aria-pressed=true]{border-color:#a0c6b8;background:#e8f5ee}
+#cards16 strong{display:block;font-size:15px;white-space:normal;overflow-wrap:anywhere;margin-bottom:5px}
+#cards16 small{font-size:12px;display:block;line-height:1.9;font-weight:400}
+#cards16 .flag16{color:#9e3e2b}
+#head16{padding:4px 0 8px}
+#title16{font-size:22px;line-height:1.5;margin:4px 0}
+#manage16 .quiet{font-size:12px;color:#496b65;padding:2px 6px 2px 0}
+#pages16{display:flex;gap:20px;border-bottom:1px solid #d7e3de;margin-bottom:14px}
+#pages16 button{background:none;border:0;border-radius:0;padding:10px 3px;color:#526b67;border-bottom:3px solid transparent}
+#pages16 button[aria-pressed=true]{color:var(--green);border-color:var(--green)}
+#content16>article,#content16>details{padding:18px 20px;margin-bottom:12px}
+#content16 h3{font-size:17px}
+#content16 summary{cursor:pointer;line-height:1.8;font-size:14px}
+#content16 details p{font-size:14px;margin:8px 0;white-space:pre-wrap}
+#content16 details>details{border-top:1px solid var(--line);margin-top:10px;padding-top:10px}
+#content16 .change16{background:#f2f8f5;padding:12px 14px;border-radius:8px}
+#content16 .overview16{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:16px 0 18px;gap:12px}
+.overview16>div{border-left:1px solid var(--line);padding-left:18px}
+.overview16>div:first-child{border-left:none;padding:0}
+.overview16 strong{display:block;font:650 27px/1.5 "Segoe UI",sans-serif;color:var(--green)}
+.overview16 .danger16{color:#a03f2d}
+.overview16 i{font-size:19px;margin:0 6px;color:#829692;font-style:normal}
+#content16 .plot16{display:grid;grid-template-columns:78px 1fr 52px;align-items:center;gap:12px;padding:6px 0;font-size:13px}
+.plot16 div{display:grid;gap:4px}
+.plot16 span{display:block;background:#eaf0ee;border-radius:4px;overflow:hidden}
+.plot16 i{height:7px;display:block;border-radius:4px;background:#9bacb0}
+.plot16 span+span i{background:#16806c}
+.plot16 b{text-align:right;font-weight:500}
+#content16 .legend16{display:flex;gap:14px;align-items:center;font-size:12px;color:var(--soft)}
+.legend16 span:before{content:'';display:inline-block;width:10px;height:9px;border-radius:2px;background:#9bacb0;margin-right:6px}
+.legend16 span+span:before{background:#16806c}
+#content16 .pick16{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+#content16 .pick16 select{max-width:185px}
+#content16 .rule16{margin:14px 0 0;color:#516d67;font-size:13px}
+#content16 .diff16{margin-top:12px;padding-top:11px;border-top:1px solid var(--line)}
+#content16 .diff16 summary{list-style:none;display:flex;align-items:center;gap:9px}
+.diff16 summary::after{content:'＋';color:var(--green)}
+.diff16[open] summary::after{content:'−'}
+.diff16 summary span:nth-child(2){flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dialog16{border:0;border-radius:16px;width:min(445px,94vw);padding:24px;color:var(--ink);box-shadow:0 15px 80px #06261b33}
+#dialog16::backdrop{background:#102e2d75}
+#dialog16 .buttons{justify-content:flex-end;margin-top:12px}
+#dialog16 label{font-weight:600;font-size:14px}
+#dialog16 .muted{margin:8px 0 16px}
+#error16,#alert16:not(:empty){font-size:14px;padding:10px 14px;margin-bottom:12px;background:#fff2db;border-radius:8px;color:#753c0f}
+#error16:empty{display:none}
+#strip16{margin-top:14px;background:#e6f2ec;border:1px solid #c8ded4;padding:9px 13px;border-radius:10px;font-size:14px}
+#strip16 button{padding:6px 10px;font-size:13px}
+#label16{font-weight:600}
+#strip16+section .intro{margin-top:18px}
+@media(min-width:1111px){.tabs{gap:0}.tabs button{font-size:13px;padding-inline:6px}.brand{gap:12px}}
+@media(max-width:940px){.tabs{overflow-x:auto;flex-wrap:nowrap}.tabs button{flex:none;padding-inline:5px;font-size:13px}.layout16{gap:15px;grid-template-columns:213px minmax(0,1fr)}}
+@media(max-width:740px){.layout16{display:block}#cards16{display:flex;gap:5px;overflow:auto;max-height:185px}#cards16 button{flex:none;width:200px}#cards16 button+button{margin:0}#side16{margin-bottom:13px}#head16{gap:6px}#pages16{gap:9px;justify-content:space-between}#pages16 button{font-size:13px}#projects .intro{margin:15px 0}#content16>article,#content16>details{padding:15px}#content16 .overview16{gap:5px}.overview16>div{padding-left:8px}.overview16 strong{font-size:21px}.overview16 small{font-size:12px}.overview16 i{margin-inline:3px}#projects #actions16 button{padding:7px 10px}.diff16 summary .status{font-size:11px;padding:2px 4px}#strip16{gap:5px}#strip16 small{display:block;flex-basis:100%}#content16 .pick16 select{max-width:38vw}}
+@media(max-width:560px){.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0}.tabs button{font-size:12px;padding-inline:0;letter-spacing:-.5px;white-space:nowrap}}
+@media(max-width:366px){.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+#content16 .plot16>span{background:transparent;overflow:visible}#content16 .plot16 div>span{background:#e9efed}#projects .pick16 select{min-width:106px}#projects .diff16>summary span:nth-child(2){min-width:0}#right16{min-width:0}
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
 <div class="brand"><div class="logo"><i class="mark"></i>TenderPilot</div>
-<nav class="tabs" aria-label="工作区"><button data-view="compare">招投标对比</button><button data-view="fix">整改助手</button><button data-view="batch">整标审核</button><button data-view="proposal">投标响应</button><button data-view="rag">资质审核</button><button data-view="review">示例复核</button><button data-view="workspace">我的文件</button><button data-view="draft">示例草稿</button><button data-view="results">实测复盘</button></nav></div>
+<nav class="tabs" aria-label="工作区"><button data-view="projects">项目中心</button><button data-view="compare">招投标对比</button><button data-view="fix">整改助手</button><button data-view="batch">整标审核</button><button data-view="proposal">投标响应</button><button data-view="rag">资质审核</button><button data-view="review">示例复核</button><button data-view="workspace">我的文件</button><button data-view="draft">示例草稿</button><button data-view="results">实测复盘</button></nav></div>
 <a href="https://gladiia8221.github.io/#tenderpilot">返回项目介绍 ↗</a>
 </div></header>
-<main class="wrap"><section id="fix" hidden>
-<div class="row intro"><div><h1>标书整改助手 <small>V1.5</small></h1><p class="muted" id="project15"></p></div>
+<main class="wrap"><section id="projects" hidden>
+<div class="row intro"><div><h1>项目管理中心 <small>V1.6</small></h1><p id="privacy16" class="muted">项目正文与记录保存在当前浏览器，未加密。清除站点数据会同时清除项目。</p></div>
+<div class="buttons"><button id="scratch16">临时工作区</button><button class="primary" id="new16">＋ 新建项目</button></div></div>
+<p role="status" id="alert16"></p>
+<div class="layout16">
+<aside class="box" id="side16">
+<div class="row"><h3>我的项目</h3><select aria-label="项目状态" id="filter16"><option>进行中</option><option>已归档</option><option>全部项目</option></select></div>
+<input type="search" id="search16" placeholder="搜索项目名称" aria-label="搜索项目名称">
+<div id="cards16"></div></aside>
+<div id="right16"><div class="row" id="head16"><div><div id="badges16" class="buttons"></div><h2 id="title16"></h2><div class="buttons" id="manage16"></div></div><div class="buttons" id="actions16"></div></div>
+<nav id="pages16" aria-label="项目记录"></nav>
+<div id="content16"></div></div></div>
+</section>
+<div id="strip16" hidden class="row"><div><button id="back16" class="quiet">项目中心</button> <span id="label16"></span></div>
+<div class="buttons"><small id="sync16" role="status"></small><button id="store16">保存到新项目</button><button class="primary" id="save16">保存整改版本</button><button id="audit16">存入审核历史</button></div></div>
+<dialog id="dialog16"><form id="form16"><h2 id="dlgTitle16"></h2><p class="muted" id="dlgTip16"></p><label for="value16" id="dlgLabel16"></label><input id="value16" required maxlength="60" autocomplete="off"><p id="error16" role="alert"></p><div class="buttons"><button type="button" id="cancel16">取消</button><button class="primary" type="submit" id="accept16">确认</button></div></form></dialog>
+<section id="fix" hidden>
+<div class="row intro"><div><h1>标书整改助手 <small>V1.6</small></h1><p class="muted" id="project15"></p></div>
 <div class="buttons"><button id="go14">返回招投标对比</button><button class="primary" id="export15">导出 Word 整改清单</button></div></div>
 <div class="box" id="empty15" hidden></div>
 <div id="work15">
@@ -381,10 +471,10 @@ footer{padding:23px 0 34px;text-align:center}
 <div id="docs15"></div></article>
 </div>
 <p id="notice15" role="status"></p>
-<small>草稿与核实记录保存在当前页面。导出前请逐条确认，系统不会改写原始文件或代签。</small>
+<small>项目内自动保存草稿，临时工作区刷新后清空。系统不会改写原始文件或代签。</small>
 </section>
 <section id="compare" hidden>
-<div class="row intro"><div><h1>招投标对比 <small>V1.5</small></h1><p class="muted">按招标条款查找投标响应，优先核对可能导致否决的差异。</p></div>
+<div class="row intro"><div><h1>招投标对比 <small>V1.6</small></h1><p class="muted">按招标条款查找投标响应，优先核对可能导致否决的差异。</p></div>
 <div class="buttons"><button id="demo14">配送项目示例</button><button id="new14">新建对比</button><button id="word14">导出 Word 对比报告</button><button class="primary" id="fix14">整改助手</button></div></div>
 <article id="inputs14" class="box">
 <div class="pair14"><div class="file14"><div class="row"><div class="source14"><small>A　招标文件</small><strong id="name0x14"></strong></div><button id="pick0x14">选择招标文件</button></div>
@@ -411,7 +501,7 @@ footer{padding:23px 0 34px;text-align:center}
 <textarea rows="2" id="memo14" aria-label="对比复核备注" maxlength="500" placeholder="记录补件位置、修改意见或澄清事项，导出时保留。"></textarea>
 </article></div></div></section>
 <section id="batch" hidden>
-<div class="row intro"><div><h1>整标审核 <small>V1.5</small></h1><p class="muted" id="environment10"></p></div>
+<div class="row intro"><div><h1>整标审核 <small>V1.6</small></h1><p class="muted" id="environment10"></p></div>
 <div class="buttons"><button id="sample10">查看模拟项目</button><button id="scan13">试用扫描件</button><button class="primary" id="new10">导入标书</button></div></div>
 <article class="box" id="inputs10" hidden>
 <div class="row"><h2>建立审核任务</h2><button class="quiet" id="back10">返回报告</button></div>
@@ -435,11 +525,11 @@ footer{padding:23px 0 34px;text-align:center}
 <article class="box" id="detail10"><div id="facts10"></div>
 <div id="review10"><label>人工处理<select id="opinion10"><option>未复核</option><option>需补证</option><option>已核实</option><option>需澄清</option><option>不适用</option></select></label>
 <label>复核备注<textarea id="note10" rows="2" maxlength="800" placeholder="记录补件要求、负责人或需要澄清的问题"></textarea></label>
-<div class="row"><small>仅本页保留，切换项目前请下载报告。</small><button id="next10">下一条待复核 →</button></div></div>
+<div class="row"><small>可存入项目审核历史。切换项目前请下载所需报告。</small><button id="next10">下一条待复核 →</button></div></div>
 </article></div></div></section>
 <section id="review">
 <div class="row intro"><div><h1>校园食材配送项目</h1><p class="muted">AI 投标审核演示　/　两家模拟供应商，同一份招标要求</p></div>
-<div class="buttons"><button id="open9" class="primary">资质审核 V1.5</button><button id="enterLocal">导入文件 ↑</button><div class="switch" aria-label="选择模拟供应商"><button data-company="A">青禾配送</button><button data-company="B">山栀供应链</button></div></div></div>
+<div class="buttons"><button id="open9" class="primary">资质审核 V1.6</button><button id="enterLocal">导入文件 ↑</button><div class="switch" aria-label="选择模拟供应商"><button data-company="A">青禾配送</button><button data-company="B">山栀供应链</button></div></div></div>
 <div id="step"><strong id="stage"></strong><span id="hint" role="status"></span><button id="jump"></button></div>
 <div class="grid">
 <aside class="box"><div class="row"><h3>审核条款</h3><small id="progress"></small></div>
@@ -478,7 +568,7 @@ footer{padding:23px 0 34px;text-align:center}
 <details><summary>查看评测方法与范围</summary><p class="guide">两家模拟企业各审核 6 项，使用相同的技术要求。青禾配送用时 25.572 秒，山栀供应链用时 33.344 秒。状态按“符合”与“缺证”核对，引用按段落编号核对。指标只统计初始模型输出，体验中的编辑和复核不计入样本。此处只展示这两次运行的结果。</p></details>
 </article></section>
 <section id="workspace" hidden>
-<div class="row intro"><div><h1>我的文件 <small>V1.5</small></h1><p class="muted">本页提取和检索在浏览器内完成。转到整标或资质审核并启动云端审核时，会发送条款和候选片段。</p></div>
+<div class="row intro"><div><h1>我的文件 <small>V1.6</small></h1><p class="muted">本页提取和检索在浏览器内完成。转到整标或资质审核并启动云端审核时，会发送条款和候选片段。</p></div>
 <div class="buttons"><button class="quiet" id="clearLocal">清空本页材料</button><button id="loadExample">试用内置样例</button></div></div>
 <div id="intake"><button class="quiet" id="returnDesk" hidden>← 返回上次复核（保留上次材料快照）</button>
 <div class="pair">
@@ -526,7 +616,7 @@ footer{padding:23px 0 34px;text-align:center}
 <p class="guide">草稿根据当前审核结果在浏览器内生成。未核实的响应、报价、偏差及签章须由投标人确认。索引不包含附件原件，提交前请对照采购方指定格式核查。刷新前请下载。</p>
 </div></section>
 <section id="rag" hidden>
-<div class="row intro"><div><h1>企业资质审核 <small>V1.5</small></h1><p id="ragMode" class="muted"></p></div>
+<div class="row intro"><div><h1>企业资质审核 <small>V1.6</small></h1><p id="ragMode" class="muted"></p></div>
 <div class="buttons"><button id="examples9">演示案例</button><button id="personal9">我的资质库</button></div></div>
 <div class="ragLayout">
 <aside class="box">
@@ -716,6 +806,7 @@ function view(name){
   if(name==='batch')window.enterBatch?.();
   if(name==='proposal')window.enterProposal13?.();
   if(name==='draft') draft();
+  window.enterProjects16?.(name);
   window.scrollTo(0,0);
 }
 function status(id){
@@ -1539,7 +1630,7 @@ async function run9(infer=false){
    const hits=res.hits.map(h=>({...docs.find(d=>d.id===h.id),...h}));
    if(hits.some(h=>!h.text)||res.ref&&!hits.some(h=>h.id===res.ref))throw Error('引用与当前材料不一致，请重新审核。');
    out9={org,asof,q,hits,res,decision:'待复核',selected:null};
-   showResult9();
+   showResult9();if(infer)window.captureAudit16?.('资质审核',out9,true);
  }catch(e){if(ticket===revision)say(e.message)}
  finally{processing=false;$('ask9').disabled=false;$('ask9').textContent='云端审核此条'}
 }
@@ -1582,7 +1673,7 @@ $('use9').onclick=()=>{
 $('missing9').onclick=()=>{out9.decision='待补证';out9.selected=null;$('use9').disabled=true;for(const el of $('citations9').querySelectorAll('input'))el.checked=false;$('result9').textContent='已标记待补证。记录中不写入响应正文。'};
 $('save9').onclick=()=>{
  const {org,asof,q,res,hits,selected,decision}=out9;
- const items=['TenderPilot V1.5 · 企业资质复核记录',org+'　基准日 '+asof,'要求　'+q,(res.web?'实时推理':demoMode?'实测回放':'临时检索')+'　'+res.model,'初审　'+(res.original||res.status)+'　核验后　'+res.status,'说明　'+res.reason,'模型引用　'+(res.ref||'无'),...hits.map(h=>h.id+'　'+h.name+'　'+h.loc+'　到期日 '+(h.expires||'未填')),'人工复核　'+decision,'备注　'+($('memo9').value||'无')];
+ const items=['TenderPilot V1.6 · 企业资质复核记录',org+'　基准日 '+asof,'要求　'+q,(res.web?'实时推理':demoMode?'实测回放':'临时检索')+'　'+res.model,'初审　'+(res.original||res.status)+'　核验后　'+res.status,'说明　'+res.reason,'模型引用　'+(res.ref||'无'),...hits.map(h=>h.id+'　'+h.name+'　'+h.loc+'　到期日 '+(h.expires||'未填')),'人工复核　'+decision,'备注　'+($('memo9').value||'无')];
  if(decision==='已采用'&&selected)items.push('采用出处　'+selected.id+' '+selected.name+' '+selected.loc,'响应　'+selected.text);
  const a=make('a','');a.href=URL.createObjectURL(new Blob(['\ufeff'+items.join('\r\n')],{type:'text/plain;charset=utf-8'}));a.download='TenderPilot-资质复核.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
 };
@@ -1827,6 +1918,7 @@ function setResult10(i,result){
  job10.rows[i]=s;
 }
 function ready10(){
+ $('back10').hidden=false;
  $('inputs10').hidden=true;$('job10').hidden=false;
  active10=0;filter10='全部';exportCount10++;
  display10('docState10','');refresh10();details10();
@@ -1969,7 +2061,7 @@ async function process10(){
      if(i%8===0)await new Promise(resolve=>setTimeout(resolve,0));
    }
  }finally{
-   running10=false;stop10=false;if(Batch.stats(j).done===j.rows.length)createDraft13();refresh10();
+   running10=false;stop10=false;if(Batch.stats(j).done===j.rows.length){createDraft13();window.captureAudit16?.('整标审核',j,true)}refresh10();
    if(active10<0&&j.rows.some(r=>passes10(r,filter10))){active10=j.rows.findIndex(r=>passes10(r,filter10));refresh10();details10()}
    if(!$('proposal').hidden)enter13();
    if(Batch.stats(j).done===j.rows.length&&$('auto10').checked)await word10(true);
@@ -2099,7 +2191,7 @@ $('start10').onclick=async()=>{
 };
 function initBatch(){
  display10('environment10','识别扫描件、核对材料并生成投标响应书。可先试用模拟项目，无需登录。');
- if(!loaded10){loaded10=true;demoBatch()}
+ if(!loaded10){loaded10=true;if(window.managed16?.()){intake10();return}demoBatch()}
  if(!$('inputs10').hidden){sources10();plan10()}else if(job10&&!running10)refresh10();
 }
 
@@ -2155,6 +2247,7 @@ function createDraft13(){
  display10('bidMsg13','');
 }
 function enter13(force=false){
+ if(!job10&&window.managed16?.()){$('bidBody13').hidden=true;$('save13').disabled=true;display10('bidMeta13','');display10('bidMsg13','请先在整标审核中导入文件并运行审核。');return}
  if(!job10){demoBatch();loaded10=true}
  const j=job10;
  const buying=running10||!$('inputs10').hidden;
@@ -2470,9 +2563,147 @@ const Fix15=(()=>{
   }
   return v;
  }
- return {safeAI,propose,sync,verifyDraft,canClose,todo,drafted,verify,closed,needed};
+ return {requirement:trim,safeAI,propose,sync,verifyDraft,canClose,todo,drafted,verify,closed,needed};
 })();
 // End remediation logic
+// Project records and risk calculations
+const Projects16=(()=>{
+ const C=Compare14,F=Fix15;
+ const copy=v=>structuredClone(v);
+ const uid=()=>crypto.randomUUID();
+ const original='原始审核',work='当前草稿',kind='招投标对比';
+ function project(name){
+  return {id:uid(),name,rev:0,time:Date.now(),archived:false,history:[],versions:[],draft:null,batch:null};
+ }
+ function snapshot(fields,rows,plan,run,demo){
+  const passage=d=>d&&({id:d.id,text:d.text,loc:d.loc,hint:d.hint});
+  const base=rows.map(({progress,ref,others,...r})=>({...r,ref:passage(ref),others:others.map(passage)}));
+  const tasks=plan?.tasks.map(({r,progress,...t})=>({...t,id:r.id}))||[];
+  const docs=plan?[...plan.materials.values()]:[];
+  return copy({run,demo,fields,rows:base,tasks,docs});
+ }
+ function revive(s){
+  const {rows,fields,tasks,docs}=copy(s);
+  const byID=new Map(rows.map(r=>[r.id,r]));
+  const pool=new WeakMap();
+  for(const {id,...t} of tasks){
+   const r=byID.get(id);if(!r)throw Error('找不到关联的原始条款');
+   pool.set(r,{...t,r});
+  }
+  const plan=F.sync(rows,{pool,materials:new Map(docs.map(m=>[m.key,m]))});
+  return {rows,fields,plan};
+ }
+ function record(p,s,caption=kind){
+  if(!s.rows.length)throw Error('未完成对比');
+  const data=copy(s);data.run=uid();
+  p.history.unshift({id:data.run,kind,caption,time:Date.now(),data});
+  p.draft=copy(data);return data.run;
+ }
+ function version(p,label){
+  const s=p.draft;
+  if(!s?.rows.length||!p.history.some(a=>a.kind===kind&&a.id===s.run))throw Error('请先完成项目内的招投标对比。');
+  const v={id:uid(),no:p.versions.length+1,label:label.trim()||'整改快照',time:Date.now(),data:copy(s)};
+  p.versions.unshift(v);return v;
+ }
+ function restore(p,event){
+  if(!event?.data?.run||!p.history.some(a=>a.id===event.data.run))throw Error('版本不属于当前项目');
+  if(p.draft?.rows.length)version(p,'恢复前自动备份');
+  else if(p.draft?.fields.some(f=>f.body.trim()))throw Error('当前有未审核的文件，请先完成对比。');
+  p.draft=copy(event.data);
+ }
+ function assess(s,base=false){
+  const cells=new Map(s.tasks.map(t=>[t.id,t]));
+  return s.rows.map(r=>{
+    const t=cells.get(r.id);
+    const flag=r.label==='否决条款';
+    const issue=r.status!==C.hit;
+    let status=issue?r.status:'有响应',open=issue,reason=r.reason,method='';
+    if(!base){
+     const manual=['需补件','需修订','需澄清'].includes(r.review)||['缺证','矛盾','待复核'].includes(r.aiStatus);
+     if(manual&&!issue){open=true;status=C.check;reason='人工或云端复核提出疑问。'}
+     if(t){
+       const linked=s.docs.filter(m=>m.ids.includes(r.id));
+       const lacking=linked.some(m=>!m.done||!m.loc?.trim());
+       const error=F.verifyDraft({...t,r});
+       const [outcome,why]=C.compare(F.requirement(r.text),t.after);
+       if(t.status!==F.closed){
+         if(open)reason=error||'草稿尚未人工核实，保留原风险。';
+       }else if(error||lacking){
+         open=true;reason=error||'关联材料仍待核实。';
+         if(!issue)status=C.check;
+       }else if(outcome===C.hit||outcome===C.check&&linked.length>0){
+         open=false;status='已核实';method=outcome===C.hit?'复算通过':'人工核验';
+         reason=method==='复算通过'?why:'已记录人工核验依据，系统无法核实原件真伪。';
+       }else {
+         open=true;status=outcome;reason=why;
+       }
+     }
+     if(issue&&r.review==='不适用'){open=true;reason='标为不适用，仍保留原风险供核对。'}
+    }
+    return {id:r.id,r,t,open,high:flag&&open,status,reason,method};
+  });
+ }
+ function delta(a,b,base=false){
+  if(!a?.run||a.run!==b?.run||a.rows.length!==b.rows.length||a.rows.some((r,i)=>r.text!==b.rows[i].text||r.id!==b.rows[i].id))throw Error('只能比较同一轮审核的版本。');
+  const left=assess(a,base),right=assess(b);
+  const stats=list=>[list.filter(x=>x.open).length,list.filter(x=>x.high).length,...[C.diff,C.missing,C.check].map(s=>list.filter(x=>x.open&&x.status===s).length)];
+  const rows=left.map((x,i)=>({before:x,after:right[i],change:x.open&&!right[i].open?'已处理':!x.open&&right[i].open?'新增风险':right[i].open?'仍待处理':'无待办'}));
+  return {before:stats(left),after:stats(right),rows,cleared:rows.filter(x=>x.change==='已处理').length,added:rows.filter(x=>x.change==='新增风险').length};
+ }
+ function examples(){
+  const seed=(id,title,files,input,offset)=>{
+    const p=project(title);p.id=id;p.sample=true;
+    const rows=C.run(...input),plan=F.sync(rows);
+    const fields=files.map((name,i)=>({name,body:input[i],note:'模拟材料'}));
+    record(p,snapshot(fields,rows,plan,'',true),'模拟对比审核');
+    p.time=p.history[0].time=Date.now()-offset;
+    return p;
+  };
+  const a=seed('demo-food','校园食材配送服务',['校园食材配送采购要求（示例）','青禾配送投标响应（示例）'],C.example,3600000);
+  const finish=(id,after,notes)=>{
+    const t=a.draft.tasks.find(x=>x.id===id);t.after=after;t.notes=notes;t.status=F.closed;
+  };
+  finish('R1','我方将在接到紧急补货通知后24小时内完成配送。','模拟复核，已核对紧急排班及备用车辆。');
+  finish('R4','我方投标有效期为90天。','模拟复核，已核对投标函与响应表。');
+  version(a,'校正配送时限和有效期').time=a.time+1200000;
+  const m=a.draft.docs.find(m=>m.ids.includes('R3'));m.done=true;m.loc='模拟附件二，第 16 页';
+  finish('R3','冷链运输应急预案见附件二第16页。','模拟复核，已定位附件。');
+  version(a,'补齐冷链运输应急预案').time=a.time+2400000;
+  a.time+=2400000;
+  const b=seed('demo-it','校园网络设备采购',['设备采购需求（示例）','技术投标响应（示例）'],[
+   '第2页｜质保期不得少于3年，否则投标无效。\n第3页｜须提供营业执照。\n第5页｜交货期不得超过30天。',
+   '第4页｜我方提供2年质保。\n第6页｜我方交货期为20天。'],7200000);
+  return [a,b];
+ }
+ return {copy,uid,original,work,kind,project,snapshot,revive,record,version,restore,assess,delta,examples};
+})();
+// End project records
+// Local project store. Reject writes from stale tabs.
+function openStore16(){
+ return new Promise((resolve,reject)=>{
+  const req=indexedDB.open('TenderPilot-Projects',1);
+  req.onupgradeneeded=()=>req.result.createObjectStore('projects',{keyPath:'id'});
+  req.onerror=()=>reject(req.error);
+  req.onblocked=()=>reject(Error('本机项目库正在升级'));
+  req.onsuccess=()=>{
+   const db=req.result;db.onversionchange=()=>db.close();
+   const all=db.transaction('projects').objectStore('projects').getAll();
+   all.onerror=()=>reject(all.error);
+   all.onsuccess=()=>resolve({all:all.result,write:(obj,remove=false)=>new Promise((ok,bad)=>{
+    const tx=db.transaction('projects','readwrite'),store=tx.objectStore('projects');
+    let conflict=false;
+    tx.oncomplete=()=>ok();
+    tx.onabort=()=>bad(Error(conflict?'其他标签页已更改该项目。请先导出本页内容，再刷新页面。':'本机写入失败，请检查浏览器可用空间并及时导出。'));
+    const read=store.get(obj.id);
+    read.onsuccess=()=>{
+     if((read.result?.rev||0)!==obj.rev-1){conflict=true;tx.abort();return}
+     if(remove)store.delete(obj.id);else store.put(obj);
+    };
+   })});
+  };
+ });
+}
+// End local project store
 function report15(plan,files,D){
  const {title,p,sub,table,finish}=reportParts14(D),tasks=plan.tasks,docs=[...plan.materials.values()];
  const items=[title('投标文件整改清单',0),sub('招标文件　'+files[0]),sub('投标文件　'+files[1]),
@@ -2524,12 +2755,12 @@ function install14(){
  const inputs=['pick0x14','pick1x14','body0x14','body1x14','new14','demo14','run14','mode14'];
  function lock(b){
   inputs.forEach(id=>$(id).disabled=b);$('stop14').hidden=!reading;
-  $('word14').disabled=b||!rows.length;
+  $('word14').disabled=b||!rows.length;$('save16').disabled=b||!rows.length;
  }
  function invalidate(){
-  discard15();
-  rows=[];active=null;edited=false;$('result14').hidden=true;$('word14').disabled=true;
-  state('请核对两侧原文，再开始本地对比。修改后需重新运行，刷新前请导出结果。');
+  beforeReplace16();discard15();changed16();
+  rows=[];active=null;edited=false;$('save16').disabled=true;$('result14').hidden=true;$('word14').disabled=true;
+  state('请核对两侧原文，再开始本地对比。修改后需重新运行，临时工作区刷新前请保存或导出。');
  }
  function init(sample){
   example=sample;invalidate();
@@ -2551,8 +2782,8 @@ function install14(){
    rows=C.run(raw,answer);scope='全部';active=rows.find(r=>r.risk)||rows[0];
    $('result14').hidden=false;
    open(0).open=open(1).open=false;
-   state((example?'当前为模拟项目。':'')+'已在浏览器内对比 '+rows.length+' 条要求。仅点击单条云端复核时发送文本，刷新前请导出。');
-   render();updatePlan();
+   state((example?'当前为模拟项目。':'')+'已在浏览器内对比 '+rows.length+' 条要求。仅点击单条云端复核时发送文本，临时工作区刷新前请保存或导出。');
+   render();updatePlan();compared16();
   }catch(e){state(e.message,true)}
   finally{lock(false)}
  }
@@ -2608,8 +2839,8 @@ function install14(){
   $('ai14').disabled=waiting||(!r.ref&&!r.others.length);
   display10('aiMsg14',r.cloud||r.progress||(!r.ref&&!r.others.length?'无可发送的候选片段，请先核对原件。':''));
  }
- $('review14').onchange=()=>{active.review=$('review14').value;edited=true;render();updatePlan()};
- $('memo14').oninput=()=>{active.memo=$('memo14').value;edited=true};
+ $('review14').onchange=()=>{active.review=$('review14').value;reopen16(active);edited=true;changed16();render();updatePlan()};
+ $('memo14').oninput=()=>{active.memo=$('memo14').value;edited=true;changed16()};
  $('next14').onclick=()=>{
   const i=rows.indexOf(active);
   const n=rows.slice(i+1).concat(rows.slice(0,i)).find(r=>r.review==='未复核'&&visible(r));
@@ -2625,7 +2856,7 @@ function install14(){
     const match=docs.find(d=>d.id===a.ref);
     r.aiStatus=a.status;
     r.cloud='GLM-4.7-Flash　'+a.status+'　'+a.reason+(match?'　引文（'+match.loc+'）'+match.text:'')+'　保留本地初筛结果。';
-    edited=true;
+    auditSingle16(r);reopen16(r);edited=true;changed16();
    }catch(e){r.progress=e.message}
    finally{waiting=false;lock(false);details();updatePlan()}
  };
@@ -2645,7 +2876,7 @@ function install14(){
  $('stop14').onclick=()=>reading?.abort();
  for(let i=0;i<2;i++){
    const file=$('file'+i+'x14');
-   body(i).onbeforeinput=e=>{if(edited&&!confirm('修改原文会清除本次对比、整改及人工意见，是否继续？'))e.preventDefault()};
+   body(i).onbeforeinput=e=>{flush();if(edited&&!confirm('修改原文会清除本次对比、整改及人工意见，是否继续？'))e.preventDefault()};
    body(i).oninput=()=>{
     example=false;invalidate();name(i).textContent=body(i).value.trim()?(i?'投标':'招标')+'正文（手工编辑）':'尚未导入';
    };
@@ -2734,7 +2965,7 @@ function install14(){
    $('status15').value=t.status;
  }
  function dirty15(t){
-   edited=true;t.status=F.drafted;
+   edited=true;changed16();t.status=F.drafted;
    display10('notice15','');
    count15();drawList();check15();
  }
@@ -2754,7 +2985,7 @@ function install14(){
      inp.setAttribute('aria-label',m.name+'核验记录');
      ck.type='checkbox';ck.checked=m.done;label.append(ck,' 已核实');
      function mark(v){
-       m.done=v;ck.checked=v;edited=true;
+       m.done=v;ck.checked=v;edited=true;changed16();
        if(!v)for(const t of plan.tasks)if(m.ids.includes(t.r.id)&&t.status===F.closed)t.status=F.verify;
        count15();
      }
@@ -2774,7 +3005,7 @@ function install14(){
    if(chosen.docs.some(d=>d.name===n)){display10('check15','该材料已关联。');return}
    if(chosen.docs.length>=24){display10('check15','本条已达 24 项，请先核实清单。');return}
    chosen.docs.push({name:n,kind:'补交材料',manual:true});
-   chosen.status=F.verify;edited=true;plan=F.sync(rows,plan);count15();draw15();
+   chosen.status=F.verify;edited=true;changed16();plan=F.sync(rows,plan);count15();draw15();
    display10('check15','已将“'+n+'”加入本条清单。');
  }
  $('attachBtn15').onclick=()=>addMaterial($('attach15').value);
@@ -2816,7 +3047,7 @@ function install14(){
     if(!response.ok)throw Error(response.status===429?'额度或频率受限，请稍后重试。':'暂时无法获取 AI 建议，请重试。');
     const v=await response.json();
     if(v.model!=='@cf/zai-org/glm-4.7-flash'||typeof v.advice!=='string'||typeof v.draft!=='string'||!v.draft.trim()||!Array.isArray(v.materials)||!v.materials.every(m=>typeof m==='string'&&m.trim()))throw Error('AI 格式异常，请重试。');
-    if(epoch===gen){t.ai=F.safeAI(t,v);t.progress='';edited=true}
+    if(epoch===gen){t.ai=F.safeAI(t,v);t.progress='';edited=true;changed16()}
    }catch(e){t.progress=(e.name==='Error'?e.message:'云端未响应，请检查网络并重试。')+' 本地草稿已保留。'}
    finally{clearTimeout(timer);inFlight=false;if(chosen&&plan?.tasks.includes(chosen))aiPanel()}
  }
@@ -2839,16 +3070,16 @@ function install14(){
   for(const m of plan.materials.values())if(m.ids.includes(r.id))action(links,(m.done?'已核实':m.kind)+' · '+m.name+' ↗',()=>tab15(true));
   for(const v of t.docs.filter(d=>d.manual))action(links,'移除关联 · '+v.name,()=>{
     if(!confirm('移除此条与“'+v.name+'”的关联？没有其他关联时也将移除该材料的核验记录。'))return;
-    t.docs=t.docs.filter(d=>d!==v);edited=true;t.status=F.verify;plan=F.sync(rows,plan);count15();draw15();
+    t.docs=t.docs.filter(d=>d!==v);edited=true;changed16();t.status=F.verify;plan=F.sync(rows,plan);count15();draw15();
   },'quiet');
   check15();$('cloud15').open=!!(t.ai||t.progress);aiPanel();
  }
  $('after15').oninput=()=>{chosen.after=$('after15').value;dirty15(chosen)};
- $('notes15').oninput=()=>{chosen.notes=$('notes15').value;edited=true};
+ $('notes15').oninput=()=>{chosen.notes=$('notes15').value;edited=true;changed16()};
  $('status15').onchange=()=>{
    const v=$('status15').value,issue=F.canClose(chosen,plan);
    if(v===F.closed&&issue){$('status15').value=chosen.status;display10('check15','暂不能标记已核实。'+issue);$('check15').scrollIntoView({block:'nearest'});return}
-   chosen.status=v;edited=true;drawList();check15();count15();
+   chosen.status=v;edited=true;changed16();drawList();check15();count15();
  };
  $('next15').onclick=()=>{
    const all=plan.tasks,i=all.indexOf(chosen);
@@ -2880,13 +3111,465 @@ function install14(){
  };
  window.enterFix15=()=>open15();
 // End remediation UI
- init(true);
+// Project workspace bridge
+ const P=Projects16,dict=new Map();
+ let live=null,picked=null,tab='风险变化',db16=null,ready=false,persistError='',currentRun='',temporaryTouched=false,restoring=false;
+ let timer=0,leftID='base',rightID='working',expanded='',formAction=null,pending16=new Map();
+ const moment=t=>new Date(t).toLocaleString('zh-CN',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
+ const txt=(id,s)=>display10(id+'16',s);
+ const info=s=>txt('alert',s);
+ const where=()=>picked&&dict.get(picked.id);
+ const currentView=()=>document.querySelector('[data-view][aria-pressed=true]')?.dataset.view;
+ const isBusy=()=>waiting||reading||inFlight||running10||reading13||processing;
+ const stamp=()=>Date.now();
+ const journalKey='tp16-write';
+ // Finish the latest queued writes after a fast reload in this tab.
+ function checkpoint16(){
+  flush();
+  try{
+   if(!pending16.size){sessionStorage.removeItem(journalKey);return}
+   const patches=[];
+   for(const [id,x] of pending16){
+    if(x.remove||x.p.error)continue;
+    const s=JSON.stringify(x.p);
+    if(s.length<1400000)patches.push({id,old:x.old,chain:x.chain,p:x.p});
+    else if(x.p.draft?.run)patches.push({id,old:x.old,chain:x.chain,draft:x.p.draft});
+   }
+   sessionStorage.setItem(journalKey,JSON.stringify(patches));
+  }catch{}
+ }
+ function replay16(){
+   let patches=[];
+   try{patches=JSON.parse(sessionStorage.getItem(journalKey)||'[]');sessionStorage.removeItem(journalKey)}catch{}
+   if(!Array.isArray(patches))return;
+   for(const x of patches){
+    const dbp=dict.get(x.id),n=dbp?.rev||0;
+    if(!Array.isArray(x.chain)||x.chain.at(-1)===dbp?.token)continue;
+    if(!dbp&&x.old>0||n!==x.old&&!x.chain.includes(dbp?.token))continue;
+    const p=x.p||dbp;
+    if(!p||p.id!==x.id)continue;
+    if(x.draft){
+      if(dbp?.draft?.run!==x.draft.run)continue;
+      p.draft=x.draft;
+    }
+    p.rev=n;dict.set(x.id,p);persist(p);
+   }
+ }
+ function remember(p){try{if(p)localStorage.setItem('tp16-last',p.id);else localStorage.removeItem('tp16-last')}catch{}}
+ function last(){try{return dict.get(localStorage.getItem('tp16-last'))}catch{return null}}
+ const fail16=(p,s)=>{p.error=s;info(s);if(p===live)txt('sync',s)};
+ function persist(p,remove=false){
+   p.time=stamp();
+   if(!db16){if(p===live)txt('sync','仅本页可用，请及时导出');return}
+   if(p.error)return fail16(p,p.error);
+   const pending=pending16.get(p.id)||{old:p.rev,p,chain:[]};
+   p.token=P.uid();pending.chain.push(p.token);pending.remove=remove;pending16.set(p.id,pending);
+   const value={...p,rev:++p.rev};
+   if(p===live)txt('sync','正在保存…');
+   db16.write(value,remove).then(()=>{
+     if(!p.error&&p.rev===value.rev){
+       pending16.delete(p.id);
+       if(!pending16.size)try{sessionStorage.removeItem(journalKey)}catch{}
+       if(p===live)txt('sync',timer?'正在保存…':currentView()==='fix'||currentView()==='compare'?'已保存到本机':'审核记录已保存到本机');
+       if(currentView()==='projects'&&p===picked&&$('storeStatus16'))txt('storeStatus','已保存到本机');
+     }
+   }).catch(e=>fail16(p,e.message));
+ }
+ function controls(){
+   const page=currentView(),dual=page==='compare'||page==='fix';
+   $('strip16').hidden=!dual&&!['rag','batch','proposal'].includes(page);
+   $('store16').hidden=!!live||!dual;
+   $('save16').hidden=!live||!dual;
+   $('save16').disabled=!rows.length;
+   $('audit16').hidden=!live||!['rag','batch','proposal'].includes(page);
+   txt('label',live?live.name+(live.sample?'（模拟）':''):'临时工作区');
+   txt('sync',live?(live.error||(!db16?'仅本页可用':timer?'正在保存…':dual?'本机自动保存':'可另存本页审核记录')):dual?'刷新前请保存项目':'请在项目中心打开项目后保存记录');
+ }
+ function capture(){
+  const fields=[0,1].map(i=>({name:name(i).textContent,body:body(i).value,note:note(i).textContent}));
+  return P.snapshot(fields,rows,plan,currentRun,example);
+ }
+ function flush(){
+   if(!timer)return;
+   clearTimeout(timer);timer=0;
+   if(!live||restoring)return;
+   live.draft=capture();persist(live);
+ }
+ function changed16(){
+   if(restoring||!ready)return;
+   if(!live){temporaryTouched=true;return}
+   if(timer)clearTimeout(timer);
+   timer=setTimeout(flush,100);txt('sync','正在保存…');
+ }
+ function beforeReplace16(){
+   if(restoring||!live)return;
+   flush();
+   const d=live.draft;
+   if(d?.run&&d.rows.length){
+     const snapshot=live.versions.find(v=>v.data.run===d.run)?.data||live.history.find(e=>e.id===d.run)?.data;
+     if(snapshot&&JSON.stringify(d)!==JSON.stringify(snapshot)){
+       P.version(live,'重新对比前自动备份');persist(live);
+     }
+   }
+   currentRun='';
+ }
+ function compared16(){
+   if(restoring||!ready)return;
+   if(!live){temporaryTouched=true;return}
+   clearTimeout(timer);timer=0;
+   currentRun=P.record(live,capture(),example?'模拟项目':name(0).textContent);
+   controls();persist(live);
+ }
+ function auditSingle16(r){
+   if(!live||!r.cloud)return;
+   const record={id:P.uid(),time:stamp(),kind:'单条复核',caption:r.id+'　'+name(1).textContent,data:{rows:[{id:r.id,text:r.text,loc:r.loc,status:r.aiStatus,reason:r.cloud,review:r.review,memo:r.memo}]}};
+   live.history.unshift(record);persist(live);
+ }
+ function reopen16(r){
+   const t=plan?.tasks.find(t=>t.r===r);
+   if(t&&t.status===F.closed&&(['需补件','需修订','需澄清'].includes(r.review)||['缺证','矛盾','待复核'].includes(r.aiStatus)))t.status=F.verify;
+ }
+ function resetOther16(){
+   loaded10=false;job10=null;owner13=null;edited13=false;bid13=null;
+   $('raw10').value=$('clauses10').value='';$('project10').value=live?.name||'';
+   $('prepare10').hidden=true;$('job10').hidden=true;$('inputs10').hidden=false;
+   $('date10').value=today9();$('days10').value='30';$('source10').value='none';note10='';
+   display10('read10','单份不超过 15 MB。请核对页码及否决条件。');
+   inputError10('');$('back10').hidden=true;
+   reset9();$('question9').value='';
+ }
+ function loadDraft16(p){
+   restoring=true;
+   try{
+    currentRun='';init(false);
+    const d=p?.draft;
+    if(!d)return;
+    currentRun=d.run||'';example=d.demo;
+    const read=P.revive(d);
+    for(let i=0;i<2;i++){
+      const f=read.fields[i];body(i).value=f.body;name(i).textContent=f.name;note(i).textContent=f.note;open(i).open=!d.rows.length;
+    }
+    if(!read.rows.length)return;
+    rows=read.rows;plan=read.plan;scope='全部';active=rows.find(r=>r.risk)||rows[0];
+    chosen=plan.tasks.find(t=>t.status!==F.closed)||plan.tasks[0];
+    $('result14').hidden=false;lock(false);render();updatePlan();edited=false;
+    state('已载入 '+rows.length+' 条对比结果。整改进度和审核历史可在项目中心查看。');
+   }finally{restoring=false;temporaryTouched=false}
+ }
+ function activate(p){
+   if(p===live)return true;
+   if(live?.error){info(live.error);return false}
+   if(isBusy()){info('正在读取文件或审核，请任务结束后切换。');return false}
+   if(!live&&temporaryTouched&&!confirm('当前临时对比尚未保存。切换后将替换它，是否继续？'))return false;
+   if((edited13||job10&&!job10.sample||$('raw10').value.trim())&&!confirm('切换将清空独立整标工作区和响应书草稿。请先保存审核记录及下载响应书，确定切换？'))return false;
+   flush();live=p;remember(p);resetOther16();loadDraft16(p);controls();return true;
+ }
+ function addAudit16(type,obj,automatic=false){
+   if(!live||!obj)return;
+   const p=live;
+   if(automatic&&obj.sample&&!obj.web)return;
+   const record={id:P.uid(),time:stamp(),kind:type,caption:type==='整标审核'?obj.title:obj.org,data:P.copy(obj)};
+   if(type==='资质审核')record.data.memo=$('memo9').value;
+   p.history.unshift(record);persist(p);
+   if(!p.error)txt('sync',db16?'已加入项目审核历史':'仅本页可用，已加入审核历史');
+   if(!$('projects').hidden&&picked===p)paint16();
+ }
+ window.captureAudit16=addAudit16;
+ window.managed16=()=>!!live;
+ $('audit16').onclick=()=>{
+   const rag=currentView()==='rag',obj=rag?out9:job10;
+   if(isBusy()||!obj){txt('sync','请先完成审核。');return}
+   addAudit16(rag?'资质审核':'整标审核',obj);
+ };
+ function modal(title,tip,label,value,accept,fn){
+   txt('dlgTitle',title);txt('dlgTip',tip);txt('dlgLabel',label);txt('accept',accept);txt('error','');
+   $('value16').value=value;$('value16').disabled=!label;$('value16').hidden=!label;
+   formAction=fn;$('dialog16').showModal();if(label)$('value16').select();
+ }
+ $('cancel16').onclick=()=>$('dialog16').close();
+ $('form16').onsubmit=e=>{
+   e.preventDefault();const s=$('value16').value.trim();
+   if(!$('value16').disabled&&!s){txt('error','请输入名称。');return}
+   try{if(formAction(s)!==false)$('dialog16').close()}catch(err){txt('error',err.message)}
+ };
+ function unique(s,ignore){
+   if([...dict.values()].some(p=>p!==ignore&&p.name.toLowerCase()===s.toLowerCase()))throw Error('项目名已存在，请换一个名称。');
+ }
+ function pick(p,page='风险变化'){
+   picked=p;tab=page;leftID='base';rightID='working';expanded='';
+   info(p?.error||persistError);paint16();
+ }
+ function create16(include){
+   if(!ready||isBusy()){info('请等当前任务完成后再新建。');return}
+   modal(include?'保存当前对比为新项目':'新建项目','招标、投标正文及复核记录会保存在当前浏览器，未加密。请仅在个人设备上保存已脱敏材料。','项目名称','',include?'保存项目':'创建并导入',s=>{
+     unique(s);const p=P.project(s);
+     if(include){
+      const snap=capture();if(rows.length)P.record(p,snap,'首次对比');else p.draft=snap;
+      temporaryTouched=false;
+     }
+     if(!activate(p))return false;
+     dict.set(p.id,p);persist(p);$('filter16').value='进行中';$('search16').value='';pick(p);
+     view(include?'projects':'compare');
+   });
+ }
+ function saveVersion(p){
+   if(!p||p.archived||isBusy())return info('请先打开可编辑的项目并等待当前任务完成。');
+   flush();
+   if(!p.draft?.run)return info('请先运行招投标对比。');
+   modal('保存整改版本','将条款、修改稿、核验状态和材料记录保存为独立快照。','版本说明','第 '+(p.versions.length+1)+' 次整改','保存版本',s=>{
+    flush();const v=P.version(p,s);persist(p);
+    if(currentView()==='projects'){pick(p,'整改版本');expanded=v.id;paint16()}
+    else txt('sync','已创建 V'+v.no+' · '+s);
+   });
+ }
+ $('new16').onclick=()=>create16(false);$('store16').onclick=()=>create16(true);
+ $('save16').onclick=()=>saveVersion(live);$('back16').onclick=()=>view('projects');
+ $('scratch16').onclick=()=>{if(activate(null))view('compare')};
+ $('search16').oninput=()=>cards16();$('filter16').onchange=()=>cards16();
+ function go16(p,route){
+   if(p.archived)return info('请先取消归档。');
+   if(!activate(p))return;
+   if(route==='fix'){chosen=plan?.tasks.find(t=>t.status!==F.closed)||plan?.tasks[0];showDocs=false}
+   view(route);
+ }
+
+ function cards16(){
+   const list=$('cards16');list.replaceChildren();
+   const q=$('search16').value.toLowerCase().trim(),f=$('filter16').value;
+   const all=[...dict.values()].filter(p=>p.name.toLowerCase().includes(q)&&(f==='全部项目'||p.archived===(f==='已归档'))).sort((a,b)=>b.time-a.time);
+   for(const p of all){
+     const b=action(list,'',()=>{if(p.archived||activate(p))pick(p)});
+     b.setAttribute('aria-pressed',String(picked===p));
+     b.append(make('strong',p.name),make('small',(p.sample?'示例　':'')+(p.archived?'已归档　':'')+p.history.length+' 次审核　'+p.versions.length+' 个版本'));
+     const d=p.draft;
+     if(d?.run){
+       const counts=P.assess(d),risk=counts.filter(x=>x.high).length;
+       b.append(make('small',counts.filter(x=>x.open).length+' 项待处理　'+risk+' 项废标风险',risk?'flag16':''));
+     }else b.append(make('small',d?.fields.some(f=>f.body.trim())?'待运行对比':'待导入对比文件'));
+   }
+   if(!all.length)list.append(make('small','未找到匹配的项目。'));
+ }
+ function actionRow16(parent){
+   const b=make('div','','buttons');parent.append(b);return b;
+ }
+ function heading16(host,title,note){
+   const box=make('article','','box');host.append(box);
+   box.append(make('h3',title));if(note)box.append(make('p',note,'rule16'));return box;
+ }
+ function archive16(p){
+   if(p===live&&isBusy())return info('当前项目正在运行，请完成后再归档。');
+   if(!p.archived&&live===p&&!activate(null))return;
+   p.archived=!p.archived;persist(p);
+   $('filter16').value=p.archived?'已归档':'进行中';pick(p);
+ }
+ function remove16(p){
+  modal('删除本机项目','将删除“'+p.name+'”及其历史记录和整改版本。此操作无法撤销。请先导出所需文件。','输入完整项目名确认','','删除项目',s=>{
+    if(s!==p.name)throw Error('项目名称不匹配。');
+    if(p===live&&!activate(null))return false;
+    if(p.error)throw Error('本机存储状态异常，请刷新后再处理。');
+    dict.delete(p.id);persist(p,true);pick([...dict.values()].find(x=>!x.archived)||null);
+  });
+ }
+ function paint16(){
+   if(!ready)return;
+   cards16();
+   const p=where(),host=$('content16'),menu=$('pages16'),badges=$('badges16'),buttons=$('actions16'),manage=$('manage16');
+   for(const el of [host,menu,badges,buttons,manage])el.replaceChildren();
+   if(!p){txt('title','选择一个项目或新建项目');return}
+   txt('title',p.name);
+   badges.append(make('span',p.archived?'已归档':p.sample?'模拟项目':live===p?'当前项目':'进行中','status '+(p.archived?'gray10':'good')),make('small','更新于 '+moment(p.time)));
+   const sync=make('small',p.error?'未保存':!db16?'仅本页可用':pending16.has(p.id)?'保存中':p.rev?'本机保存':'示例数据');sync.id='storeStatus16';badges.append(sync);
+   if(!p.archived){
+     action(manage,'重命名',()=>modal('重命名项目','历史记录和版本会保留。','项目名称',p.name,'保存',s=>{unique(s,p);p.name=s;persist(p);paint16();controls()}),'quiet');
+   }
+   action(manage,p.archived?'取消归档':'归档',()=>archive16(p),'quiet');
+   if(p.archived&&!p.sample)action(manage,'删除项目',()=>remove16(p),'quiet');
+   if(!p.archived){
+     const tasks=p.draft?.tasks.length;
+     action(buttons,p.draft?.run?'查看对比':'导入标书',()=>go16(p,'compare'),tasks?'':'primary');
+     if(tasks)action(buttons,'继续整改 →',()=>go16(p,'fix'),'primary');
+   }
+   for(const [key,n] of [['风险变化',''],['审核历史',p.history.length],['整改版本',p.versions.length]]){
+     const b=action(menu,key+(n!==''?' '+n:''),()=>{tab=key;expanded='';paint16()});
+     b.setAttribute('aria-pressed',String(tab===key));
+   }
+   if(tab==='风险变化')riskPage(p,host);
+   else if(tab==='审核历史')historyPage(p,host);
+   else versionPage(p,host);
+ }
+ function event16(p,id){
+  if(id==='working')return {data:p.draft,label:'当前草稿'};
+  return p.versions.find(v=>v.id===id)||p.history.find(v=>v.id===id);
+ }
+ function titleOf16(v){return v.no?'V'+v.no+'　'+v.label:v.label||v.caption}
+ function changedLine16(box,x){
+   const b=x.before,a=x.after,r=a.r,d=make('details','','diff16'),sm=make('summary','');
+   sm.append(make('b',r.id),make('span',r.text),make('span',x.change,'status '+(a.high?'red10':a.open?'warn':x.change==='已处理'?'good':'')));
+   d.append(sm,make('p','招标'+r.loc+'　'+r.text),make('p','原响应'+(r.ref?'（'+r.ref.loc+'）　'+r.ref.text:'　未定位到对应段落。')));
+   if(b.t&&b.t.after!==a.t?.after)d.append(make('p','起始版本　'+b.t.after));
+   if(a.t)d.append(make('p','所选修改稿　'+(a.t.after||'空白')+'　（'+a.t.status+'）','change16'));
+   d.append(make('p',b.status+' → '+a.status+'　'+(a.method?a.method+'。':'')+a.reason));
+   if(a.t?.notes)d.append(make('p','整改记录　'+a.t.notes,'muted'));
+   if(a.t?.docs?.length)d.append(make('p','关联材料　'+a.t.docs.map(m=>m.name).join('、'),'muted'));
+   box.append(d);
+ }
+ function riskPage(p,host){
+   let target=event16(p,rightID);
+   if(!target?.data?.run){
+     heading16(host,'暂无可比较的审核结果',p.archived?'取消归档后可以继续处理。':'导入招标文件和投标文件并运行对比，即可按同一轮条款跟踪整改。旧快照可在审核历史或整改版本查看。');return;
+   }
+   const current=target.data,origin=p.history.find(a=>a.id===current.run);
+   const same=p.versions.filter(v=>v.data.run===current.run);
+   if(!origin){heading16(host,'找不到对应的原始审核');return}
+   if(!same.some(v=>v.id===leftID)||leftID===rightID)leftID='base';
+   const from=leftID==='base'?origin:event16(p,leftID);
+   const d=P.delta(from.data,current,leftID==='base');
+   const a=make('article','','box');host.append(a);
+   const top=make('div','','row'),ctrl=make('div','','pick16');
+   const start=make('select',''),end=make('select','');
+   start.setAttribute('aria-label','整改前版本');end.setAttribute('aria-label','整改后版本');
+   start.add(new Option('原始审核','base'));
+   for(const v of same)if(rightID==='working'||v.no<target.no)start.add(new Option(titleOf16(v),v.id));
+   if(p.draft?.run===current.run)end.add(new Option('当前草稿','working'));
+   for(const v of same)end.add(new Option(titleOf16(v),v.id));
+   start.value=leftID;end.value=rightID;
+   start.onchange=()=>{leftID=start.value;paint16()};
+   end.onchange=()=>{rightID=end.value;leftID='base';paint16()};
+   ctrl.append(start,make('span','→'),end);top.append(make('h3','整改前后对比'),ctrl);a.append(top);
+   const summary=make('div','','overview16');
+   for(const [i,key] of ['待处理问题','其中废标风险','本次已处理'].entries()){
+    const card=make('div',''),num=make('strong','',i===1&&d.after[1]?'danger16':'');
+    if(i===2)num.textContent=d.cleared+' 项';else num.append(String(d.before[i]),make('i','→'),String(d.after[i]));
+    card.append(make('small',key),num);summary.append(card);
+   }
+   const legend=make('div','','legend16');legend.append(make('span',leftID==='base'?'原始审核':'V'+from.no),make('span',rightID==='working'?'当前草稿':'V'+target.no));
+   a.append(summary,legend);
+   const max=Math.max(1,...d.before.slice(2),...d.after.slice(2));
+   for(const [i,key] of ['响应偏差','疑似漏项','待核实'].entries()){
+    const line=make('div','','plot16'),bars=make('div','');
+    for(const n of [d.before[i+2],d.after[i+2]]){
+      const track=make('span',''),fill=make('i','');fill.style.width=100*n/max+'%';track.append(fill);bars.append(track);
+    }
+    line.append(make('span',key),bars,make('b',d.before[i+2]+' → '+d.after[i+2]));a.append(line);
+   }
+   a.append(make('p','同轮 '+d.rows.length+' 条要求，新增风险 '+d.added+' 项。仅计入已人工核实且通过复算或材料核验的整改。废标风险与问题分类有重叠。','rule16'));
+   const linebox=make('article','','box');host.append(linebox);
+   const row=make('div','','row');row.append(make('h3','条款变化明细'),make('small','展开查看依据和修改稿'));linebox.append(row);
+   const changes=d.rows.filter(x=>x.before.open||x.after.open||x.before.t||x.after.t).sort((x,y)=>Number(y.after.open)-Number(x.after.open));
+   if(!changes.length)linebox.append(make('p','没有发现待处理的条款，请核对原件。','rule16'));
+   for(const x of changes)changedLine16(linebox,x);
+ }
+ function recover16(p,item){
+   modal('恢复为当前草稿','将载入“'+titleOf16(item)+'”。现有已审核草稿会先保存为新版本，历史快照保持不变。','','','恢复草稿',()=>{
+     if(!activate(p))return false;
+     flush();P.restore(p,item);loadDraft16(p);persist(p);pick(p);info('已恢复草稿，可以继续整改。');
+   });
+ }
+ function historyPage(p,host){
+  if(!p.history.length)heading16(host,'尚无审核记录','项目内完成一次招投标对比后，系统会保存该轮原始审核。');
+  for(const e of p.history){
+   const card=make('details','','box'),sm=make('summary',''),d=e.data;
+   const count=e.kind==='资质审核'?d.res.status:d.rows.length+' 条';
+   sm.append(make('span',e.kind,'status good'),'　',make('b',e.caption),'　'+count,make('small','　'+moment(e.time)));
+   card.append(sm);host.append(card);
+   card.ontoggle=()=>{
+    if(!card.open||card.children.length>1)return;
+    if(e.kind===P.kind){
+      const orig=P.assess(d,true);
+      card.append(make('p',d.fields.map(f=>f.name).join('　与　')),make('p',orig.filter(x=>x.open).length+' 项待处理，含 '+orig.filter(x=>x.high).length+' 项废标风险。'));
+      if(!p.archived)action(card,'恢复本次对比',()=>recover16(p,e));
+      const files=make('details','');files.append(make('summary','查看该轮两份文件的提取原文'));
+      files.ontoggle=()=>{if(files.open&&files.children.length===1)for(const f of d.fields)files.append(make('b',f.name),make('p',f.body))};card.append(files);
+    }else if(e.kind==='资质审核'){
+      card.append(make('p',d.q),make('p',d.res.status+'　'+d.res.reason),make('p',d.decision+'　'+(d.memo||'')));
+      for(const h of d.hits)card.append(make('p',h.loc+'　'+h.text,'muted'));return;
+    }else if(e.kind==='整标审核')card.append(make('p',d.company+'　'+d.mode+'　基准日 '+d.date));
+    for(const r of d.rows){
+      const sub=make('details','');sub.append(make('summary',r.id+'　'+(r.status||r.res?.status||'未处理')+'　'+r.loc+'　'+r.text));
+      if(r.reason||r.res?.reason)sub.append(make('p',r.reason||r.res.reason));
+      const ref=r.ref||r.evidence;
+      if(ref)sub.append(make('p',ref.loc+'　'+ref.text,'change16'));
+      if(r.cloud)sub.append(make('p',r.cloud));
+      sub.append(make('p',r.review+'　'+r.memo,'muted'));card.append(sub);
+    }
+   };
+  }
+ }
+ function versionPage(p,host){
+   if(!p.archived&&p.draft?.run){
+    const row=make('div','','row');row.style.marginBottom='12px';
+    row.append(make('small','草稿会自动保存。命名版本可独立查看和恢复。'));
+    action(row,'保存整改版本',()=>saveVersion(p),'primary');host.append(row);
+   }
+   if(!p.versions.length)heading16(host,'暂无整改版本','在整改助手中编辑内容，再保存第一个命名版本。');
+   for(const v of p.versions){
+    const d=v.data,card=make('details','','box'),sm=make('summary','');
+    sm.append(make('b',titleOf16(v)),make('small','　'+moment(v.time)+'　'+d.tasks.filter(t=>t.status===F.closed).length+' / '+d.tasks.length+' 已核实'));
+    card.append(sm);host.append(card);
+    card.ontoggle=()=>{
+     if(!card.open||card.children.length>1)return;
+     card.append(make('p',d.fields.map(f=>f.name).join('　与　'),'muted'));
+     const b=actionRow16(card);
+     action(b,'查看风险变化',()=>{tab='风险变化';leftID='base';rightID=v.id;paint16()});
+     if(!p.archived)action(b,'恢复此版本',()=>recover16(p,v));
+     if(d.tasks.length)action(b,'导出该版 Word',async()=>{
+       try{
+        const doc=report15(P.revive(d).plan,d.fields.map(f=>f.name),docx);
+        const u=URL.createObjectURL(await docx.Packer.toBlob(doc)),link=make('a','');link.href=u;
+        link.download='TenderPilot-整改清单-V'+v.no+'.docx';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);
+       }catch{info('下载失败，请检查页面资源后重试。')}
+     });
+     for(const t of d.tasks){
+       const sub=make('details',''),r=d.rows.find(r=>r.id===t.id);
+       sub.append(make('summary',t.id+'　'+t.title+'　'+t.status),make('p','要求　'+r.text),make('p','原文　'+(r.ref?.text||'未定位')),make('p','修改稿　'+t.after,'change16'));
+       if(t.notes)sub.append(make('p',t.notes));card.append(sub);
+     }
+     for(const m of d.docs)card.append(make('p',m.name+'　'+(m.done?'已核实':'待处理')+'　'+m.loc,'muted'));
+    };
+    if(expanded===v.id)card.open=true;
+   }
+ }
+
+ function enter16(page){
+  flush();controls();
+  if(page!=='projects')return;
+  if(!ready){info('正在打开本机项目库…');return}
+  const selected=live||last()||[...dict.values()].find(x=>!x.archived)||[...dict.values()][0];
+  if(!live&&selected&&!selected.archived&&!temporaryTouched&&!isBusy()&&!job10&&!$('raw10').value.trim()&&!out9?.res?.web)activate(selected);
+  $('filter16').value=selected?.archived?'已归档':'进行中';$('search16').value='';
+  pick(selected);
+  if(!live&&temporaryTouched){
+    info('当前对比还在临时工作区。');
+    action($('alert16'),'保存当前对比为新项目',()=>create16(true),'quiet');
+  }
+ }
+ async function startProjects16(){
+  const samples=P.examples();
+  for(const p of samples)dict.set(p.id,p);
+  try{
+    db16=await openStore16();
+    for(const p of db16.all)dict.set(p.id,p);
+    replay16();
+  }catch{
+    persistError='本机数据库不可用，本次操作仅在当前页面保留。请导出所需文件。';
+    txt('privacy',persistError);
+  }
+  ready=true;
+  if(currentView()==='projects')enter16('projects');
+  else controls();
+ }
+ window.enterProjects16=enter16;
+ window.addEventListener('pagehide',checkpoint16);
+ for(const root of [$('fix'),$('compare')])root.addEventListener('change',flush);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)checkpoint16()});
+ init(true);startProjects16();
+// End project workspace bridge
 }
 
 window.enterProposal13=enter13;window.enterBatch=initBatch;
 if(typeof document.createDocumentFragment==='function'){
   install14();
-  view(location.hash==='#fix'?'fix':location.hash==='#compare'?'compare':location.hash==='#rag'?'rag':location.hash==='#review'?'review':'batch');
+  view(!location.hash||location.hash==='#projects'?'projects':location.hash==='#fix'?'fix':location.hash==='#compare'?'compare':location.hash==='#rag'?'rag':location.hash==='#review'?'review':'batch');
 }
 
 })();
