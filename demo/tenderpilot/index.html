@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#123f3b">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>TenderPilot · AI 投标审核工作台 | 卢怡丞</title>
+<meta name="description" content="用一份校园配送标书，体验 AI 审核、证据追溯、补件和响应稿生成。卢怡丞的交互作品。">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142e2e;--soft:#536e6b;--line:#dce5e2;--green:#006958;--pale:#e7f5ef;--amber:#97510a;--gold:#fff3dc}
+body{margin:0;background:#f2f6f5;color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}
+button,textarea{font:inherit;color:inherit}button,a{touch-action:manipulation}button{cursor:pointer;border:1px solid #cddbd8;border-radius:9px;background:white;padding:9px 16px;font-weight:550;font-size:14px;transition:.16s}
+button:hover{border-color:#75a99f;background:#f6fbf9}button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #60b6a4;outline-offset:2px}
+.primary{background:var(--green);border-color:transparent;color:white}.primary:hover{background:#005447}
+header{background:#103c39;color:white}
+.wrap{max-width:1190px;padding:0 32px;margin:auto}
+.row,.nav,.logo,.buttons,.tabs,.stats,.brand{display:flex;align-items:center;gap:12px}
+.row,.nav{justify-content:space-between;flex-wrap:wrap}
+.nav{min-height:70px}.logo{font:700 22px/1.2 Georgia,serif;letter-spacing:-.4px}.brand{gap:26px}
+.mark{width:25px;height:28px;border:2px solid #f4c27b;transform:rotate(8deg);border-radius:5px;position:relative}
+.mark:before{content:"";position:absolute;left:4px;top:5px;width:13px;height:4px;border-block:2px solid #f4c27b}
+.mark:after{content:"";position:absolute;width:10px;height:5px;right:-6px;bottom:1px;border-bottom:3px solid #9ce5bf;border-left:3px solid #9ce5bf;transform:rotate(-52deg);background:#103c39}
+.nav a{color:#d2e5e1;text-decoration:none;font-size:13px}.nav a:hover{color:white;text-decoration:underline}
+.tabs button{color:#bbd6d2;border:none;border-radius:0;background:none;padding:23px 11px 20px;border-bottom:3px solid transparent}
+.tabs button[aria-pressed=true]{border-color:#f4c27b;color:white}
+h1,h2,h3,p{margin:0}h1{font-size:29px;line-height:1.25;letter-spacing:-.7px}h2{font-size:22px;line-height:1.45}h3{font-size:16px}small,.muted,footer{color:var(--soft);font-size:13px}
+.intro{margin:31px 0 21px}.intro p{margin-top:7px}.buttons{gap:8px;flex-wrap:wrap}
+.switch{display:flex;padding:4px;background:#e1eae7;border-radius:11px;gap:3px}
+.switch button{background:none;border:none;color:var(--soft);padding:7px 16px}
+.switch button[aria-pressed=true]{background:white;color:var(--green);box-shadow:0 2px 5px #133c3612}
+.box{background:white;border:1px solid var(--line);box-shadow:0 3px 6px #16342b04;border-radius:15px}
+.grid{display:grid;grid-template-columns:315px minmax(0,1fr);gap:20px;align-items:start}
+aside{padding:21px 13px 12px}aside .row{padding:0 9px}.status{font-weight:500;border-radius:6px;padding:3px 9px;font-size:12px;color:#486560;background:#edf3f1;white-space:nowrap}
+.warn{color:var(--amber);background:var(--gold)}.good{color:var(--green);background:var(--pale)}
+meter{display:block;width:calc(100% - 18px);height:6px;margin:13px 9px 18px;appearance:none;background:#edf2f1;border:0;border-radius:10px;overflow:hidden}
+meter::-webkit-meter-bar{background:#edf2f1;border:none;height:6px}meter::-webkit-meter-optimum-value{background:#00856b}meter::-moz-meter-bar{background:#00856b}
+#items button{display:flex;align-items:center;gap:11px;width:100%;font-size:14px;text-align:left;border-color:transparent;margin:3px 0;padding:13px 10px;font-weight:500}
+#items button[aria-pressed=true]{background:#edf8f3;color:#005548;border-color:#accfc4;font-weight:650}
+#items .status{margin-left:auto}code,.mono{font:500 13px/1.6 Consolas,monospace;color:var(--soft)}
+aside .bottom{border-top:1px solid var(--line);margin:14px 9px 0;padding:13px 0 5px;display:flex;align-items:center;justify-content:space-between}
+.quiet{border:none;background:none;padding:5px;color:var(--green);font-size:13px}
+article{padding:25px 29px;min-width:0;overflow-wrap:anywhere}
+.crumb{font-size:13px;font-weight:500;color:var(--soft);margin-bottom:7px}
+#requirement{margin-top:6px;color:#36524e}.source{margin-top:20px;border:1px solid var(--line);border-radius:11px;padding:15px 18px}
+#evidence{margin-top:7px;font-size:16px;line-height:1.8}
+.callout{padding:17px 19px;background:#fff8eb;border:1px solid #f1deb7;border-radius:11px;margin-top:16px;color:#784311}
+.callout.ok{background:#f0f9f4;color:#1b574c;border-color:#cce7d8}
+.callout p{margin-top:4px;font-size:14px}
+.action{border-top:1px solid var(--line);margin-top:21px;padding-top:17px;gap:12px}
+#response{font-size:14px;color:#226655;flex:1;min-width:120px}
+#edit{margin-top:17px;background:#f1f7f6;padding:16px;border-radius:12px}
+textarea{display:block;width:100%;border:1px solid #aaccc2;border-radius:8px;padding:12px;margin:10px 0;resize:vertical;font-size:15px}
+#check{font-size:14px;color:var(--amber);margin-bottom:10px}#check.pass{color:var(--green)}
+#step{background:#e6f2ed;color:#1a5b4e;border-radius:11px;padding:12px 18px;display:flex;align-items:center;gap:10px;margin-bottom:18px;font-size:14px}
+#step strong{white-space:nowrap}#step button{margin-left:auto;white-space:nowrap}
+#docs{margin-top:14px}summary{cursor:pointer;color:var(--green);font-size:14px}
+#docs p{padding:9px 0;font-size:14px;border-bottom:1px solid var(--line)}
+footer{padding:23px 0 34px;text-align:center}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0}
+.stats div{padding:20px}.stats b{display:block;font:bold 29px/1.45 Arial;color:var(--green)}
+.section{padding:17px 0;border-bottom:1px solid var(--line)}.section:last-child{border:none}
+.section p{margin-top:6px}.section .muted{font-size:14px}
+#results .section button{margin-top:12px}
+#draftBody{white-space:pre-wrap}.guide{margin:8px 0;color:var(--soft)}
+[hidden]{display:none!important}
+@media(max-width:920px){.wrap{padding:0 19px}.grid{grid-template-columns:266px minmax(0,1fr);gap:13px}article{padding:21px}#items button{padding:12px 7px;gap:7px}aside{padding:16px 9px}.brand{gap:12px}.tabs{gap:4px}.nav a{font-size:12px}}
+@media(max-width:740px){
+ .wrap{padding:0 14px}.nav{padding-top:16px;gap:10px}.brand{display:contents}.logo{font-size:21px}.mark{width:21px;height:24px}.mark:before{width:10px}
+ .tabs{order:3;width:100%;justify-content:space-between;gap:0}.tabs button{padding:9px 6px 11px;font-size:14px}
+ .intro{margin:20px 0 14px;gap:12px}h1{font-size:24px}h2{font-size:20px}.switch{width:100%}.switch button{flex:1}
+ #step{margin-bottom:12px;gap:5px;align-items:flex-start;flex-wrap:wrap;padding:10px 13px;font-size:13px}#step strong{display:none}#step span{flex:1}#step button{padding:1px}
+ .grid{display:flex;flex-direction:column;gap:12px}.grid>*{width:100%}aside{padding:11px 10px 7px}
+ aside h3{font-size:14px}meter{margin:7px 9px 9px;height:4px}
+ #items{display:flex;overflow-x:auto;scrollbar-width:thin;gap:6px}
+ #items button{flex-shrink:0;width:auto;font-size:13px;background:#f5f7f6;padding:8px 10px;margin:0}
+ #items code{display:none}#items .status{font-size:11px;padding:1px 5px}
+ aside .bottom{margin:5px 7px 0;padding:2px 0 0;border:0}article{padding:16px}.source,.callout{margin-top:13px;padding:13px}#evidence{font-size:15px}
+ .action{margin-top:13px;padding-top:13px;gap:8px}.action .buttons{width:100%}.action .buttons button{flex:1;padding:10px 5px;white-space:nowrap}
+ .stats{gap:6px;margin:14px 0}.stats div{padding:10px;font-size:12px}.stats b{font-size:21px}
+ footer{font-size:12px}.intro p{font-size:13px}.buttons button{padding:8px 10px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<div class="brand"><div class="logo"><i class="mark"></i>TenderPilot</div>
+<nav class="tabs" aria-label="工作区"><button data-view="review">投标复核</button><button data-view="draft">响应草稿</button><button data-view="results">实测复盘</button></nav></div>
+<a href="https://gladiia8221.github.io/">卢怡丞的作品集 ↗</a>
+</div></header>
+<main class="wrap">
+<section id="review">
+<div class="row intro"><div><h1>校园食材配送项目</h1><p class="muted">AI 投标审核演示　/　两家模拟供应商，同一份招标要求</p></div>
+<div class="switch" aria-label="选择模拟供应商"><button data-company="A">青禾配送</button><button data-company="B">山栀供应链</button></div></div>
+<div id="step"><strong>试一试</strong><span id="hint"></span><button class="quiet" id="guide"></button></div>
+<div class="grid">
+<aside class="box"><div class="row"><h3>审核条款</h3><small id="progress"></small></div>
+<meter min="0" max="6" value="0" id="meter" aria-label="已处理条款"></meter>
+<div id="items"></div>
+<div class="bottom"><button class="quiet" id="reset">重置本企业</button><button class="quiet" id="next">下一条 →</button></div></aside>
+<article class="box">
+<div class="crumb" id="category"></div>
+<div class="row"><h2 id="title"></h2><span id="state" class="status"></span></div>
+<p id="requirement"></p>
+<div class="source"><div class="row"><h3 id="sourceTitle"></h3><small id="location"></small></div><p id="evidence"></p></div>
+<div class="callout" id="notice"><h3 id="noticeTitle"></h3><p id="reason"></p></div>
+<div id="edit" hidden>
+<div class="row"><label for="input"><b>模拟补件</b></label><button class="quiet" id="fill">填入示例</button></div>
+<textarea id="input" maxlength="600" rows="3" placeholder="可修改示例，体验规则如何检查补件"></textarea>
+<div id="check" aria-live="polite"></div>
+<div class="row"><small>仅在本页按规则检查</small><div class="buttons"><button id="cancel">取消</button><button id="apply" class="primary">核对补件</button></div></div>
+</div>
+<div class="row action" id="actions"><span id="response" role="status"></span><div id="buttons" class="buttons"></div></div>
+<details id="docs"><summary>查阅企业材料</summary><div id="all"></div></details>
+</article>
+</div></section>
+<section id="draft" hidden>
+<div class="row intro"><div><h1>技术响应草稿</h1><p class="muted" id="draftLabel"></p></div><div class="buttons"><button id="back">继续复核</button><button class="primary" id="export">下载草稿 ↓</button></div></div>
+<article class="box" id="draftBody"></article></section>
+<section id="results" hidden>
+<div class="intro"><h1>判断正确，引用也可靠吗？</h1><p class="guide">两次 Dify 工作流实测，逐条对照预先标注的支持材料。</p></div>
+<div class="stats" id="stats"></div>
+<article class="box"><h2>缺证时，模型引用了什么？</h2><p class="guide">按本次评测约定，缺证时支持性证据栏应留空。下列段落都与项目有关，但无法证明相应条款已经满足。</p>
+<div id="errors"></div>
+<details><summary>查看评测方法与范围</summary><p class="guide">两家模拟企业各审核 6 项，使用相同的技术要求。青禾配送用时 25.572 秒，山栀供应链用时 33.344 秒。状态按“符合”与“缺证”核对，引用按段落编号核对。指标只统计初始模型输出，体验中的编辑和复核不计入样本。此处只展示这两次运行的结果。</p></details>
+</article></section>
+<footer>卢怡丞 · TenderPilot　/　Dify 实测回放与浏览器本地规则　/　刷新页面重置操作</footer>
+</main>
+<script>
+// Each group is a separate fact to check within one paragraph.
+const checks = {
+  R1: {
+    groups: [
+      ["路线或途经点", /经由|途经|环线|经.{1,8}路|沿.{1,8}路|路线为|从.{1,8}至/],
+      ["配送时间", /[0-9]{1,2}[:：][0-5]\d|[零一二三四五六七八九十\d]{1,3}[点时]/],
+      ["配送动作", /发车|出发|送达|抵达|到校|到达/]
+    ],
+    example: "每日 06:00 从南仓出发，途经新桥路，07:00 前送达学校。"
+  },
+  R2: {
+    groups: [
+      ["配送违约情形", /迟到|逾期|未按时|延迟送达|延误|配送违约|超时|迟延|晚到|未准时|误时/],
+      ["责任主体", /我方|本公司|供应商|乙方|承运方|供方/],
+      ["具体责任", /承担.{0,12}(费用|损失|运费|责任金|成本)|赔偿.{0,10}(损失|费用)|支付.{0,8}违约金|负担.{0,8}费用|运费.{0,8}自理/],
+      ["供应方承担责任", /(我方|本公司|供应商|乙方|承运方|供方)[^。；]{0,20}(承担|赔偿|支付|负担|自理)/]
+    ],
+    example: "因我方配送延误产生的补送费用，由我方承担全部费用。"
+  },
+  R3: {
+    groups: [
+      ["质量查验动作", /抽检|查验|核验|检查|检测|复检|核对|测温/],
+      ["检查对象", /批次|批号|随货凭证|温控|品质|保质期|外观|温度|检疫证明/]
+    ],
+    example: "收货员逐批核对保质期并记录到货温度。"
+  },
+  R4: {
+    groups: [
+      ["退换情形", /验收异常|质量问题|不合格|破损|退货申请|退换申请|拒收|货品异常/],
+      ["退换处理", /替换|调换|换货|退货(?!申请)|换新|更换|退回|补发|补送|补齐.{0,6}新品/]
+    ],
+    example: "学校拒收破损货品后，客服登记订单并安排当日换货。"
+  },
+  R5: {
+    groups: [
+      ["突发情形", /封路|道路.{0,4}(堵塞|中断|封闭)|主路封闭|堵车|暴雨|暴雪|灾害|地震|火灾|恶劣天气|交通管制/],
+      ["替代供货措施", /备用车|备用线路|绕行|调拨|改道|切换.{0,6}仓|备选路线|启用.{0,5}仓|改走/]
+    ],
+    example: "道路堵塞时，调度员派备用车绕行南线并告知学校预计到校时间。"
+  },
+  R6: {
+    groups: [
+      ["食品安全事件", /食品安全.{0,4}(事故|事件|风险)|食物中毒|疑似中毒|食品污染/],
+      ["控制措施", /停供|停止供应|暂停配送|封存|召回|隔离|停止配送/],
+      ["通报或追溯", /告知|通知|上报|通报|报告.{0,6}(校方|学校|监管)|追溯/]
+    ],
+    example: "接到疑似食品安全事故通知后，立即停供、封存相关批次并上报校方。"
+  }
+};
+
+function checkPassage(id, raw, rule) {
+  const text = raw.replace(/^[^｜\n]{1,24}｜/, "").replace(/\s+/g, "");
+  const hits = [];
+  const gaps = [];
+  for (const [name, pattern] of rule.groups) {
+    const match = text.match(pattern);
+    if (match) hits.push(match[0]);
+    else gaps.push(name);
+  }
+  const uncertain = /不予|无需|无须|尚未|不承担|不支付|不负责|不赔偿|不提供|不安排|暂不|不予以|另议|待定|不执行|不[再会做]|不(换货|退货|查验|抽检|封存|通知|补送|停供)|未制定|是否|[?？]|仅供参考|拟定|另行协商|待协商|应当提供|请说明|须说明/.test(text);
+  const conflict = /无法|不能|未能|不可用|正在维修|仅负责登记|(?:甲方|采购方|买方|学校|校方).{0,5}(承担|负担|支付|自理)/.test(text);
+  return {id, raw, hits, gaps, uncertain: uncertain || conflict};
+}
+
+function audit(company, docs) {
+  return Object.entries(checks).map(([clause, rule]) => {
+    const candidates = Object.entries(docs)
+      .map(([id, raw]) => checkPassage(id, raw, rule))
+      .filter(item => item.hits.length > 0)
+      .sort((a, b) => a.gaps.length - b.gaps.length || Number(a.uncertain) - Number(b.uncertain));
+    const matches = candidates.filter(item => item.gaps.length === 0 && !item.uncertain);
+    const citations = matches.map(item => item.id);
+    const status = citations.length ? "有对应证据" : "待补证";
+    return {company, clause, status, citations, candidates};
+  });
+}
+
+if (typeof module !== "undefined") module.exports = {audit};
+
+
+const data={"clauses": [["R1", "配送路线与时间", "配送方案", "说明配送路线及时间安排。"], ["R2", "配送违约责任", "配送方案", "说明配送违约时承担的责任。"], ["R3", "质量保证措施", "食品食材质量保证", "说明食材质量保证措施。"], ["R4", "退换货处理", "售后服务", "说明退换货方案及承诺。"], ["R5", "紧急供货", "应急预案", "针对道路堵塞等突发情况说明应急供货安排。"], ["R6", "食品安全事故", "应急预案", "说明突发食品安全事故的应对处理。"]], "docs": {"A": {"A1": "配送安排 §1｜首车由东仓走环线，06:20 发车，07:10 前抵达一号校区。", "A2": "质量管理 §2｜收货员按批次核对随货凭证，抽检后记录验收结果。", "A3": "售后约定 §1｜学校反馈验收异常后，专员登记批次，调度同品替换并回访确认。", "A4": "运输预案 §3｜早高峰主路封闭时，由北仓发备用车走支线，调度员同步告知校方预计到达时间。", "A5": "服务说明 §2｜我方坚持准时交付，以优质服务满足客户要求。"}, "B": {"B1": "合同响应 §2｜因我方原因延迟送达，由我方承担补送费用并登记违约事件。", "B2": "质量管理 §4｜验收岗查验批号、外观与温控记录，异常批次隔离待复检。", "B3": "事故预案 §1｜接到疑似食品安全事件报告后立即停供、封存同批次，通知校方并配合追溯。", "B4": "配送概况 §1｜公司有固定驾驶员和配送车辆，可承接校园配送。"}}, "labels": {"A": ["A1", null, "A2", "A3", "A4", null], "B": [null, "B1", "B2", null, null, "B3"]}, "runs": {"A": {"R1": ["符合", "A1", "提供了详细的配送路线和时间安排。", "无需补件"], "R2": ["缺证", "A3", "未提供关于违约责任的具体说明。", "补充违约责任说明"], "R3": ["符合", "A2", "提供了质量管理措施，符合要求。", "无需补件"], "R4": ["符合", "A3", "提供了退换货方案及承诺，符合要求。", "无需补件"], "R5": ["符合", "A4", "提供了应急供货安排，符合要求。", "无需补件"], "R6": ["缺证", "A5", "未提供关于食品安全事故应对的具体措施。", "补充应对处理方案"]}, "B": {"R1": ["缺证", "B4", "未检索到具体的配送路线及时间安排。", "提供详细的配送路线及时间安排。"], "R2": ["符合", "B1", "证据中明确承担违约责任。", "无需补件。"], "R3": ["符合", "B2", "证据中包含质量管理措施。", "无需补件。"], "R4": ["缺证", "", "未检索到退换货方案及承诺。", "提供详细的退换货方案及承诺。"], "R5": ["缺证", "", "未检索到应急供货安排的具体说明。", "提供应急供货安排的详细说明。"], "R6": ["符合", "B3", "证据中包含应对食品安全事故的处理措施。", "无需补件。"]}}};
+const $=id=>document.getElementById(id);
+const names={A:'青禾配送',B:'山栀供应链'};
+const explanations={
+  A:{R2:'A3 只说明验收异常后如何换货。若配送迟到，谁承担补送费用？请补充责任条款。',R6:'A5 仅承诺准时交付。食品安全事故发生后如何停供、封存和通报，仍需补充。'},
+  B:{R1:'B4 提到了车辆和驾驶员，缺少配送路线、发车时间和到校时间。'}
+};
+const session={A:{},B:{}};
+let company='A',index=1;
+function entry(){
+  const id=data.clauses[index][0];
+  return session[company][id]??={};
+}
+function make(tag,text,cls=''){
+  const el=document.createElement(tag);
+  el.textContent=text;
+  el.className=cls;
+  return el;
+}
+function action(parent,label,fn,cls=''){
+  const b=make('button',label,cls);
+  b.onclick=fn;
+  parent.append(b);
+  return b;
+}
+function view(name){
+  for(const b of document.querySelectorAll('[data-view]')){
+    const match=b.dataset.view===name;
+    b.setAttribute('aria-pressed',String(match));
+    $(b.dataset.view).hidden=!match;
+  }
+  if(name==='review') render();
+  if(name==='draft') draft();
+  window.scrollTo(0,0);
+}
+function status(id){
+  const s=session[company][id];
+  if(s?.confirmed) return ['已采用','good'];
+  if(s?.requested) return ['已催补','warn'];
+  if(s?.extra) return ['待确认','good'];
+  return data.runs[company][id][0]==='缺证'?['缺证','warn']:['待复核',''];
+}
+function select(i){
+  index=i;
+  render();
+}
+function render(){
+  const [id,title,category,requirement]=data.clauses[index];
+  const [decision,ref,reason,advice]=data.runs[company][id];
+  const state=entry();
+  const missing=decision==='缺证';
+  $('edit').hidden=true;
+  $('actions').hidden=false;
+  $('docs').open=false;
+  $('items').replaceChildren();
+  for(const b of document.querySelectorAll('[data-company]')) b.setAttribute('aria-pressed',String(b.dataset.company===company));
+  const handled=Object.values(session[company]).filter(s=>s.confirmed||s.requested).length;
+  $('progress').textContent='已处理 '+handled+' / 6';
+  $('meter').value=handled;
+  data.clauses.forEach(([key,label],i)=>{
+    const [text,cls]=status(key);
+    const b=action($('items'),'',()=>select(i));
+    b.append(make('code',key),make('span',label),make('span',text,'status '+cls));
+    b.setAttribute('aria-pressed',String(i===index));
+  });
+  const active=$('items').children[index];
+  const strip=$('items');
+  if(strip.scrollWidth>strip.clientWidth) strip.scrollLeft+=active.getBoundingClientRect().left-strip.getBoundingClientRect().left-(strip.clientWidth-active.offsetWidth)/2;
+  $('category').textContent='技术评分要求  /  '+category+'  /  '+id;
+  $('title').textContent=title;
+  $('requirement').textContent=requirement;
+  const [text,cls]=status(id);
+  $('state').className='status '+cls;
+  $('state').textContent=text;
+  const [origin,passage]=ref?data.docs[company][ref].split('｜'):['',''];
+  $('sourceTitle').textContent=state.extra?'补充材料 · '+id:ref?'模型引用 · '+ref:'未引用材料';
+  $('location').textContent=state.extra?'本次模拟补件':origin;
+  $('evidence').textContent=state.extra||passage||'当前企业资料中缺少这项证明。';
+  $('notice').className='callout'+(state.extra||!missing?' ok':'');
+  $('noticeTitle').textContent=state.extra?'本地检查 · 已匹配关键要点':'Dify 初审 · '+decision;
+  $('reason').textContent=state.extra?'请核对文字含义，确认后再写入响应稿。原始模型结果仍可在下方材料中查看。':explanations[company][id]||reason+(missing?' '+advice:'');
+  const actions=$('buttons');
+  actions.replaceChildren();
+  const showDraft=()=>view('draft');
+  const confirm=()=>{
+    state.confirmed=state.extra||passage;
+    state.requested=false;
+    render();
+  };
+  $('response').textContent=state.confirmed?'已写入响应草稿':state.requested?'已列入补证清单':missing&&!state.extra?'需要补充证明':'请核对证据与要求';
+  if(state.confirmed){
+    action(actions,'撤回采用',()=>{delete state.confirmed;render();});
+    action(actions,'查看草稿 →',showDraft,'primary');
+  }else if(missing&&!state.extra){
+    if(!state.requested) action(actions,'列入补证清单',()=>{state.requested=true;render();});
+    else action(actions,'撤销标记',()=>{state.requested=false;render();});
+    action(actions,'补充模拟材料',openEdit,'primary');
+  }else{
+    if(state.extra) action(actions,'修改补件',openEdit);
+    else action(actions,state.requested?'撤销补证':'要求补证',()=>{state.requested=!state.requested;render();});
+    action(actions,'确认采用',confirm,'primary');
+  }
+  const compare=company==='A'?'B':'A';
+  $('hint').textContent=state.confirmed?'这条响应已采用，可查看草稿或继续处理其他条款。':state.extra?'检查补件原文，点击“确认采用”写入响应草稿。':missing?'点击“补充模拟材料”，核对后把这条响应写进草稿。':'阅读引用原文，再决定是否采用。';
+  $('guide').textContent='对比'+names[compare]+' →';
+  $('guide').onclick=()=>{company=compare;render();};
+  $('all').replaceChildren(make('p','Dify 原始判断　'+decision+'　'+reason+(ref?'（引用 '+ref+'）':'')));
+  for(const [key,raw] of Object.entries(data.docs[company])) $('all').append(make('p',key+'　'+raw));
+  for(const [key,s] of Object.entries(session[company])) if(s.extra) $('all').append(make('p',key+' 补件　'+s.extra));
+}
+function openEdit(){
+  $('edit').hidden=false;
+  $('actions').hidden=true;
+  $('input').value=entry().extra||checks[data.clauses[index][0]].example;
+  $('check').textContent='可直接核对示例，或尝试删去其中的关键信息。';
+  $('check').className='';
+  $('edit').scrollIntoView({block:'nearest'});
+}
+$('input').oninput=()=>{$('check').textContent='';};
+$('fill').onclick=()=>{$('input').value=checks[data.clauses[index][0]].example;$('check').textContent='已填入本条示例';};
+$('apply').onclick=()=>{
+  const value=$('input').value.trim();
+  const id=data.clauses[index][0];
+  const result=checkPassage(id,value,checks[id]);
+  if(result.uncertain||result.gaps.length){
+    $('check').textContent=result.uncertain?'发现否定或不确定表述，请核对承诺内容。':'请补充以下信息　'+result.gaps.join('、');
+    return;
+  }
+  Object.assign(entry(),{extra:value,requested:false});
+  render();
+};
+$('cancel').onclick=render;
+$('next').onclick=()=>select((index+1)%6);
+$('reset').onclick=()=>{
+  if(!Object.values(session[company]).some(s=>s.confirmed||s.extra||s.requested)||confirm('重置'+names[company]+'的模拟补件和复核记录？')){
+    session[company]={};select(company==='A'?1:0);
+  }
+};
+function draft(){
+  const count=Object.values(session[company]).filter(s=>s.confirmed).length;
+  $('draftLabel').textContent=names[company]+'　/　已采用 '+count+' 项　/　模拟项目，仅供复核';
+  $('draftBody').replaceChildren();
+  data.clauses.forEach(([id,title,,req],i)=>{
+    const s=session[company][id];
+    const sec=make('div','','section');
+    const row=make('div','','row');
+    row.append(make('h3',id+'　'+title));
+    action(row,s?.confirmed?'回看证据':'去复核 →',()=>{index=i;view('review');},'quiet');
+    sec.append(row,make('p',s?.confirmed||(s?.requested?'【待补证】':'【待确认】')+req));
+    if(s?.confirmed) sec.append(make('p','出处　'+(s.extra?'模拟补件':data.runs[company][id][1]),'muted'));
+    $('draftBody').append(sec);
+  });
+}
+$('export').onclick=()=>{
+  const text=['投标技术响应草稿', $('draftLabel').textContent];
+  for(const s of $('draftBody').children) text.push('',s.querySelector('h3').textContent,...Array.from(s.querySelectorAll('p'),p=>p.textContent));
+  const a=make('a','');
+  a.href=URL.createObjectURL(new Blob(['\ufeff'+text.join('\r\n')],{type:'text/plain;charset=utf-8'}));
+  a.download='TenderPilot-'+names[company]+'-响应草稿.txt';
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+};
+function results(){
+  let correct=0,exact=0,supported=0,total=0;
+  for(const org of Object.keys(names)){
+    data.clauses.forEach(([id,title],i)=>{
+      const [decision,ref]=data.runs[org][id];
+      const label=data.labels[org][i]||'';
+      const ok=decision===(label?'符合':'缺证');
+      if(ok) correct++;
+      if(ref) total++;
+      if(ref&&ref===label) supported++;
+      if(ok&&ref===label){exact++;return;}
+      const section=make('div','','section');
+      section.append(make('h3',names[org]+'　'+id+' '+title),
+        make('p',ref+'　'+data.docs[org][ref],'muted'),make('p',explanations[org][id]));
+      action(section,'复核这一条 →',()=>{company=org;index=i;view('review');},'quiet');
+      $('errors').append(section);
+    });
+  }
+  for(const [label,count,base] of [['判断一致',correct,12],['判断及引用一致',exact,12],['有效引用',supported,total]]){
+    const card=make('div','','box');
+    card.append(make('b',count+' / '+base),make('span',label));
+    $('stats').append(card);
+  }
+}
+for(const b of document.querySelectorAll('[data-view]')) b.onclick=()=>view(b.dataset.view);
+for(const b of document.querySelectorAll('[data-company]')) b.onclick=()=>{company=b.dataset.company;render();};
+$('back').onclick=()=>view('review');
+results();
+view('review');
+</script></body></html>
