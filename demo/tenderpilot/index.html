@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#123f3b">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; worker-src 'self'; form-action 'none'; base-uri 'none'">
 <title>TenderPilot · AI 投标审核工作台 | 卢怡丞</title>
 <meta name="description" content="用一份校园配送标书，体验 AI 审核、证据追溯、补件和响应稿生成。卢怡丞的交互作品。">
 <style>
@@ -112,18 +112,55 @@ footer{padding:23px 0 34px;text-align:center}
  #sources .source{padding:12px}
  #signals .status{padding:3px 6px}
 }
+#workspace .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#workspace .tools,#preview{margin-top:14px}
+#workspace textarea,#lookup{font-size:14px;line-height:1.65}
+#workspace h1 small{font:600 13px/1.5 monospace;color:var(--green)}
+#workspace textarea:disabled,#workspace button:disabled{opacity:.55;cursor:not-allowed}
+.localAlert{color:var(--amber);font-size:14px;margin:12px 0}
+.localAlert:empty{margin:0}
+#preview .muted{margin:9px 0}
+#customList{max-height:58vh;overflow:auto}
+#customList button{display:flex;width:100%;justify-content:space-between;gap:8px;align-items:center;border-color:transparent;text-align:left;margin:4px 0;padding:10px}
+#customList button span:first-child{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#customList button[aria-pressed=true]{background:#edf8f3;color:#005548;border-color:#accfc4}
+.ribbon{padding:15px 20px;margin-bottom:14px;overflow-wrap:anywhere}
+.ribbon>div:first-child{min-width:0;flex:1 1 240px}
+#lookup{width:100%;border:1px solid #cddbd8;border-radius:9px;padding:10px 12px;margin:10px 0}
+#candidates{max-height:365px;overflow:auto;margin-bottom:16px}
+#candidates label{display:block;border:1px solid var(--line);border-radius:9px;padding:11px 15px;margin:0 0 8px;cursor:pointer}
+#candidates label:has(:checked){border-color:var(--green);background:#f1faf7}
+#candidates input{accent-color:var(--green);margin-right:9px}
+#candidates p{margin-top:5px}
+#decision{font-size:14px;color:#256357;margin-top:12px}
+#outputText{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
+#enterLocal{border:1px solid #94bdb2;background:#fff;color:var(--green)}
+@media(max-width:930px){.brand{gap:8px}.tabs{gap:1px}.tabs button{padding-inline:6px}.nav{gap:4px}}
+@media(max-width:740px){
+ #workspace .pair{grid-template-columns:1fr;gap:12px}
+ #customList{max-height:155px}
+ #workspace textarea{font-size:16px}
+ #workspace .intro{margin-top:16px}
+ .tabs button{font-size:13px;padding-inline:2px}
+ #enterLocal{width:100%;padding:6px}
+ #review .intro .buttons{width:100%}
+ #workspace .ribbon{padding:12px}
+ #workspace .buttons{gap:6px}
+ #workspace h3{font-size:15px}
+}
+#candidates .diffNote{background:#fff3dc;color:#804509;padding:6px 9px;border-radius:6px;font-size:13px}
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
 <div class="brand"><div class="logo"><i class="mark"></i>TenderPilot</div>
-<nav class="tabs" aria-label="工作区"><button data-view="review">投标复核</button><button data-view="draft">响应草稿</button><button data-view="results">实测复盘</button></nav></div>
+<nav class="tabs" aria-label="工作区"><button data-view="review">示例复核</button><button data-view="workspace">我的文件</button><button data-view="draft">示例草稿</button><button data-view="results">实测复盘</button></nav></div>
 <a href="https://gladiia8221.github.io/#tenderpilot">返回项目介绍 ↗</a>
 </div></header>
 <main class="wrap">
 <section id="review">
 <div class="row intro"><div><h1>校园食材配送项目</h1><p class="muted">AI 投标审核演示　/　两家模拟供应商，同一份招标要求</p></div>
-<div class="switch" aria-label="选择模拟供应商"><button data-company="A">青禾配送</button><button data-company="B">山栀供应链</button></div></div>
+<div class="buttons"><button id="enterLocal">导入自己的文件 ↑</button><div class="switch" aria-label="选择模拟供应商"><button data-company="A">青禾配送</button><button data-company="B">山栀供应链</button></div></div></div>
 <div id="step"><strong id="stage"></strong><span id="hint" role="status"></span><button id="jump"></button></div>
 <div class="grid">
 <aside class="box"><div class="row"><h3>审核条款</h3><small id="progress"></small></div>
@@ -161,6 +198,41 @@ footer{padding:23px 0 34px;text-align:center}
 <div id="errors"></div>
 <details><summary>查看评测方法与范围</summary><p class="guide">两家模拟企业各审核 6 项，使用相同的技术要求。青禾配送用时 25.572 秒，山栀供应链用时 33.344 秒。状态按“符合”与“缺证”核对，引用按段落编号核对。指标只统计初始模型输出，体验中的编辑和复核不计入样本。此处只展示这两次运行的结果。</p></details>
 </article></section>
+<section id="workspace" hidden>
+<div class="row intro"><div><h1>我的文件 <small>V0.8</small></h1><p class="muted">文件只在当前浏览器内处理，不上传、不调用云端模型。刷新会清空，请及时导出。</p></div>
+<div class="buttons"><button class="quiet" id="clearLocal">清空本页材料</button><button id="loadExample">试用内置样例</button></div></div>
+<div id="intake"><button class="quiet" id="returnDesk" hidden>← 返回上次复核（保留上次材料快照）</button>
+<div class="pair">
+<article class="box"><div class="row"><h3>01　招标要求</h3><button class="quiet" id="pickT">导入文件 ↑</button></div>
+<input id="fileT" type="file" accept=".pdf,.docx,.txt,.md" hidden>
+<textarea id="rawT" rows="7" aria-label="招标原文" placeholder="导入招标文件，或粘贴一段采购要求。"></textarea>
+<small id="infoT" role="status">支持文字型 PDF、DOCX、TXT、MD，最大 15 MB。</small>
+<div class="buttons tools"><button id="extractT">提取候选条款</button><button class="quiet" id="allT">按行全部保留</button></div></article>
+<article class="box"><div class="row"><h3>02　企业材料</h3><button class="quiet" id="pickE">导入文件 ↑</button></div>
+<input id="fileE" type="file" accept=".pdf,.docx,.txt,.md" hidden>
+<textarea id="rawE" rows="7" aria-label="企业材料" placeholder="粘贴资质、交付方案或服务承诺，每段一行。也可以只导入招标文件，生成待核清单。"></textarea>
+<small id="infoE" role="status">检索以段落为单位。请合并被换行拆开的句子，最多 3,000 段。</small>
+<p class="muted tools">系统按相同词组检索，最多推荐 3 段。相似不代表符合，请核对数字、主体和否定表述。</p></article>
+</div>
+<article id="preview" class="box" hidden>
+<div class="row"><h3>03　核对条款 <small id="linesCount"></small></h3><button class="primary" id="match">开始复核 →</button></div>
+<p class="muted">每行一条，最多 120 条。提取可能遗漏要求，请对照原文增删。保留“第几页｜”等位置标记便于追溯。</p>
+<textarea id="requirements" rows="6" aria-label="待核对的条款"></textarea>
+</article></div>
+<p class="localAlert" id="localMsg" role="alert"></p>
+<div id="desk" hidden>
+<div class="row box ribbon"><div><b id="totals"></b><p class="muted" id="filesUsed"></p></div><div class="buttons"><button id="revise">修改材料</button><button id="report" class="primary">预览与导出 →</button></div></div>
+<div class="grid"><aside class="box"><div class="row"><h3>复核清单</h3><button class="quiet" id="pending">下一条待核 →</button></div><div id="customList"></div></aside>
+<article class="box">
+<div class="crumb" id="reqRef"></div><h3 id="reqText"></h3>
+<div class="row tools"><b>候选证据</b><small id="found"></small></div>
+<input type="search" id="lookup" placeholder="输入关键词，在全部企业材料中查找" aria-label="检索企业材料">
+<div id="candidates"></div><label for="comment"><b>复核备注</b></label>
+<textarea rows="2" maxlength="1000" id="comment" placeholder="例如，需要补充有效期或盖章证明。"></textarea>
+<div class="buttons" id="verdicts"><button id="accept" class="primary">采用所选段落</button><button id="lack">标记待补证</button><button id="undo" class="quiet">撤回复核</button></div>
+<p id="decision" role="status"></p></article></div></div>
+<article class="box" id="outLocal" hidden><div class="row"><h2>复核报告与响应草稿</h2><div class="buttons"><button id="resume">继续复核</button><button id="saveReport" class="primary">下载报告 ↓</button></div></div><p class="guide">报告仅引用人工采用的段落，分别列明待补证和未复核的要求。请核对原件后再使用。</p><pre id="outputText"></pre></article>
+</section>
 <footer>卢怡丞 · TenderPilot　/　Dify 实测回放与浏览器本地规则　/　刷新页面重置操作</footer>
 </main>
 <script>
@@ -494,4 +566,327 @@ $('seeResults').onclick=()=>view('results');
 $('back').onclick=()=>view('review');
 results();
 view('review');
+$('enterLocal').onclick=()=>view('workspace');
+;(()=>{
+// Local-only loaders. DOCX reads only word/document.xml, never references external relationships.
+const LIMIT=450000;
+const fail=msg=>{throw Error(msg)};
+const decode=bytes=>new TextDecoder('utf-8',{fatal:true}).decode(bytes);
+async function documentXML(buf){
+  const v=new DataView(buf), u16=n=>v.getUint16(n,true),u32=n=>v.getUint32(n,true);
+  let end=buf.byteLength-22;
+  while(end>=Math.max(0,buf.byteLength-65557)&&u32(end)!==0x06054b50)end--;
+  if(end<Math.max(0,buf.byteLength-65557))fail('无法读取 DOCX，请检查文件格式或另存为标准 DOCX。');
+  let off=u32(end+16);
+  for(let i=0;i<u16(end+10)&&i<5000;i++){
+    if(u32(off)!==0x02014b50)break;
+    const name=new Uint8Array(buf,off+46,u16(off+28));
+    if(new TextDecoder().decode(name)==='word/document.xml'){
+      const ptr=u32(off+42),size=u32(off+20),method=u16(off+10);
+      if((u16(off+8)&1)||u32(ptr)!==0x04034b50)fail('无法打开加密文档，请先解除保护。');
+      const bytes=new Uint8Array(buf,ptr+30+u16(ptr+26)+u16(ptr+28),size);
+      const cap=12*1024*1024;
+      if(u32(off+24)>cap)fail('文档正文过大，请分章节导入。');
+      if(method===0&&size<=cap)return decode(bytes);
+      if(method!==8||!window.DecompressionStream)fail('当前浏览器无法解压此文档，请粘贴正文。');
+      const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+      const reader=stream.getReader(),chunks=[];
+      let count=0;
+      for(;;){
+        const {value,done}=await reader.read();
+        if(done)break;
+        count+=value.length;
+        if(count>cap){await reader.cancel();fail('文档正文过大，请分章节导入。')}
+        chunks.push(value);
+      }
+      if(count!==u32(off+24))fail('文件不完整，请重新另存。');
+      return decode(await new Blob(chunks).arrayBuffer());
+    }
+    off+=46+u16(off+28)+u16(off+30)+u16(off+32);
+  }
+  fail('未找到 Word 正文，请另存为 DOCX。');
+}
+function wordLines(xml){
+  if(/<!DOCTYPE|<!ENTITY/i.test(xml))fail('不支持含外部声明的文档。');
+  const d=new DOMParser().parseFromString(xml,'application/xml');
+  const body=d.getElementsByTagNameNS('*','body')[0];
+  if(!body||d.getElementsByTagName('parsererror').length)fail('Word 正文格式异常。');
+  let table=0,p=0;
+  const lines=[];
+  function content(node){
+    return Array.from(node.getElementsByTagNameNS('*','t'),t=>t.textContent).join('').trim().replace(/\s+/g,' ');
+  }
+  function emit(node){
+    if(node.localName==='p'){
+      p++;const s=content(node);if(s)lines.push('段落'+p+'｜'+s);
+    }else if(node.localName==='tbl'){
+      table++;let row=0;
+      for(const tr of node.children)if(tr.localName==='tr'){
+        row++;const s=[...tr.children].filter(n=>n.localName==='tc').map(content).filter(Boolean).join(' / ');
+        if(s)lines.push('表'+table+'行'+row+'｜'+s);
+      }
+    }else if(['body','sdt','sdtContent','customXml'].includes(node.localName))for(const child of node.children)emit(child);
+  }
+  emit(body);
+  return lines.join('\n');
+}
+async function pdfLines(bytes,progress){
+  const pdf=await import('./pdfjs/pdf.min.mjs');
+  pdf.GlobalWorkerOptions.workerSrc=new URL('./pdfjs/pdf.worker.min.mjs',location.href).href;
+  const task=pdf.getDocument({data:bytes,isEvalSupported:false,useWasm:false,disableFontFace:true,useSystemFonts:false,stopAtErrors:false});
+  task.onPassword=respond=>respond(new Error('加密 PDF 请解除保护后导入。'));
+  const lines=[],empty=[];
+  let count=0;
+  try{
+    const doc=await task.promise;
+    if(doc.numPages>200)fail('最多读取 200 页，请拆分文档。');
+    for(let i=1;i<=doc.numPages;i++){
+      progress('正在读取第 '+i+' / '+doc.numPages+' 页');
+      const page=await doc.getPage(i);
+      const {items}=await page.getTextContent();
+      let row='',y=null;
+      const start=lines.length;
+      const flush=()=>{if(row.trim())lines.push('第'+i+'页｜'+row.trim());row=''};
+      for(const item of items){
+        if(typeof item.str!=='string')continue;
+        if(y!==null&&Math.abs(item.transform[5]-y)>Math.max(3,item.height*.55))flush();
+        row+=item.str;y=item.transform[5];
+        count+=item.str.length;
+        if(count>LIMIT)fail('文字超过 45 万字，请分章节导入。');
+        if(item.hasEOL)flush();
+      }
+      flush();page.cleanup();
+      if(lines.length===start)empty.push(i);
+    }
+    return {text:lines.join('\n'),note:empty.length?'有 '+empty.length+' 页未读到文字，请检查扫描页。':'请核对换行和跨页内容。'};
+  }finally{await task.destroy().catch(()=>{})}
+}
+async function readFile(file,progress){
+  if(file.size>15*1024*1024)fail('单份文件上限 15 MB，请分章节导入。');
+  const ext=file.name.split('.').pop().toLowerCase();
+  const buf=await file.arrayBuffer();
+  if(ext==='pdf')return pdfLines(new Uint8Array(buf),progress);
+  if(ext==='docx')return {text:wordLines(await documentXML(buf)),note:'已读取正文与表格，请核对合并单元格。'};
+  if(!['txt','md'].includes(ext))fail('请选择 PDF、DOCX、TXT 或 MD。');
+  return {text:decode(buf),note:''};
+}
+// Keep the text of a requirement and its source together.
+function extract(text) {
+  const rows = [];
+  for (const [i, line] of text.split(/\r?\n/).entries()) {
+    const part = line.match(/^(第\d+页|段落\d+|表\d+行\d+)｜(.*)$/);
+    const body = (part ? part[2] : line).trim();
+    if (!body) continue;
+    const pieces = body.split(/(?<=[。；])\s*(?=(?:[RQ]?\d+[、.．）\s]|[（(]\d+[）)]|[^。；]{0,16}(?:必须|应当|须提供|不得)))/);
+    for (const piece of pieces) {
+      if (piece.length < 4 || !/^(?:[RQ]\d+|[（(]?[一二三四五六七八九十\d]+[、.．)）])|应当|须|不得|需在|需具备|应于|应提交|应明确|应按|应有|有效期|严禁|不允许|截至|截止|至少|必须|应为|应保证|应负责|应包括|应满足|应符合|需提交|应取得|需具有|应提供|需提供|要求提供|说明|承诺|应具备|应在|应具有|不接受|不少于|不低于|不超过/.test(piece)) continue;
+      rows.push((part ? part[1]+'｜' : '') + piece.replace(/^[RQ]\d+[.、:\s：]+/,''));
+    }
+  }
+  return rows;
+}
+
+function tokens(value) {
+  const s = value.toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]/g,'');
+  const result = new Set();
+  for (let i=1; i<s.length; i++) result.add(s.slice(i-1,i+1));
+  return result;
+}
+
+function indexDocs(docs) {
+  const counts = new Map();
+  const entries = Object.entries(docs).map(([id,text]) => {
+    const words = tokens(text);
+    for (const word of words) counts.set(word, (counts.get(word)||0)+1);
+    return {id,text,words};
+  });
+  return query => {
+    const terms = [...tokens(query)];
+    const score = item => terms.filter(t=>item.words.has(t)).reduce(
+      (sum,t)=>sum+Math.log(1+entries.length/counts.get(t)),0) / Math.sqrt(item.words.size+10);
+    return entries.map(e=>({id:e.id, score:score(e)})).filter(e=>e.score>0)
+      .sort((a,b)=>b.score-a.score).slice(0,3).map(e=>e.id);
+  };
+}
+
+
+function differences(a,b){
+  const parse=s=>[...s.matchAll(/(\d+(?:\.\d+)?)\s*(小时|分钟|工作日|个月|天|年|万元|元|%|％|公里|千克|吨)/g)].map(m=>[+m[1],m[2].replace('％','%')]);
+  const hits=parse(b);
+  return parse(a).filter(([n,u])=>hits.some(e=>e[1]===u)&&!hits.some(e=>e[1]===u&&e[0]===n)).map(([n,u])=>'要求 '+n+u+'，材料提到 '+hits.filter(e=>e[1]===u).map(e=>e[0]+u).join('、')).slice(0,3);
+}
+
+const local={files:{T:'',E:''},jobs:[],docs:{},at:0,loading:0};
+const lines=s=>s.split(/\r?\n/).map(t=>t.trim()).filter(Boolean);
+const separate=s=>s.match(/^(第\d+页|段落\d+|表\d+行\d+)｜(.+)$/)?.slice(1)||['',s];
+const msg=s=>{$('localMsg').textContent=s};
+function panel(id){
+  for(const key of ['intake','desk','outLocal'])$(key).hidden=key!==id;
+  $('loadExample').hidden=id!=='intake';msg('');window.scrollTo(0,0);
+}
+function busy(delta){
+  local.loading+=delta;
+  for(const id of ['loadExample','clearLocal','match','extractT','allT','pickT','pickE'])$(id).disabled=!!local.loading;
+}
+const original={};
+for(const k of ['T','E']){
+  const picker=$('file'+k),raw=$('raw'+k),info=$('info'+k);
+  original[k]=info.textContent;
+  $('pick'+k).onclick=()=>picker.click();
+  function changed(){
+    if(k==='T')$('preview').hidden=true;
+    msg('');
+  }
+  raw.oninput=()=>{
+    changed();
+    if(local.files[k])local.files[k]='';
+    info.textContent=raw.value?'手动编辑 · '+raw.value.length+' 字符':original[k];
+  };
+  picker.onchange=async()=>{
+    const file=picker.files[0];if(!file)return;
+    picker.value='';
+    if(raw.value.trim()&&!confirm('用新文件替换这一栏的正文？'))return;
+    raw.disabled=true;busy(1);info.textContent='正在本地解析…';
+    try{
+      const {text,note}=await readFile(file,s=>info.textContent=s);
+      if(!text.trim())fail('未提取到文字。扫描件请先做 OCR 或粘贴正文。');
+      if(text.length>LIMIT)fail('文字超过 45 万字，请按章节拆分。');
+      local.files[k]=file.name;raw.value=text;changed();
+      info.textContent=file.name+' · '+text.length+' 字符　'+note;
+    }catch(e){
+      info.textContent=(raw.value?'已保留原内容。':'')+(e.name==='Error'?e.message:'解析失败，请确认文件未加密，或粘贴正文。');
+    }finally{busy(-1);raw.disabled=false}
+  };
+}
+function clearData(){
+  $('returnDesk').hidden=true;local.jobs=[];local.docs={};local.at=0;local.files={T:'',E:''};
+  for(const k of ['T','E']){$('raw'+k).value='';$('info'+k).textContent=original[k]}
+  for(const id of ['comment','lookup','requirements'])$(id).value='';
+  for(const id of ['customList','outputText','filesUsed','reqRef','reqText','candidates','decision','totals','found','linesCount'])$(id).replaceChildren();
+  $('preview').hidden=true;panel('intake');
+}
+$('clearLocal').onclick=()=>{if(confirm('清空自有材料和复核结果？请先下载所需报告。'))clearData()};
+function countLines(){$('linesCount').textContent=lines($('requirements').value).length+' 条'}
+$('requirements').oninput=countLines;
+function prepare(all){
+  const text=$('rawT').value;
+  if(!text.trim()){msg('请先导入或粘贴招标原文。');$('rawT').focus();return}
+  if(text.length>LIMIT){msg('招标正文超过 45 万字，请拆分。');return}
+  if(!$('preview').hidden&&!confirm('重新提取会替换下方条款清单，是否继续？'))return;
+  const result=all?lines(text):extract(text);
+  $('requirements').value=result.join('\n');countLines();
+  $('preview').hidden=false;
+  msg(result.length?'':'未找到明显的要求，请点击“按行全部保留”或直接填写条款。');
+  $('preview').scrollIntoView({block:'nearest'});
+}
+$('loadExample').onclick=()=>{
+  if(($('rawT').value||$('rawE').value||local.jobs.length)&&!confirm('用内置样例替换当前材料和复核记录？'))return;
+  clearData();
+  $('rawT').value='校园设备采购项目\n1、供应商须提供设备的出厂检测报告。\n2、供应商应在报修后 24 小时内到场。\n3、须提供两年免费保修承诺。';
+  $('rawE').value='每台设备交付时附出厂检测报告及序列号清单。\n售后服务中心接到报修后 48 小时内到场。\n每年提供一次操作培训。';
+  $('infoT').textContent='模拟招标要求 · 注意到场时限';
+  $('infoE').textContent='模拟企业材料 · 请留意 24 小时和 48 小时的差异';
+  prepare(false);
+};
+$('extractT').onclick=()=>prepare(false);$('allT').onclick=()=>prepare(true);
+$('match').onclick=()=>{
+  const req=lines($('requirements').value),docs=lines($('rawE').value);
+  if(req.length<1||req.length>120)return msg('请保留 1 至 120 条要求，超出部分可分批复核。');
+  if(docs.length>3000||$('rawE').value.length>LIMIT)return msg('请将材料拆分为每批最多 3,000 段、45 万字。');
+  if(req.some(s=>s.length>700)||docs.some(s=>s.length>5000))return msg('存在过长段落。请换行拆分，单条要求最多 700 字，单段证据最多 5,000 字。');
+  if(local.jobs.length&&local.jobs.some(j=>j.status||j.note||j.selected)&&!confirm('重新检索会清除旧的复核结论和备注。继续吗？'))return;
+  local.docs=Object.fromEntries(docs.map((t,i)=>['E'+(i+1),separate(t)]));
+  const search=indexDocs(Object.fromEntries(Object.entries(local.docs).map(([k,v])=>[k,v[1]])));
+  local.jobs=req.map((s,i)=>{
+    const [ref,text]=separate(s);
+    return {id:'R'+(i+1),ref,text,refs:search(text),status:'',selected:'',note:''};
+  });
+  $('filesUsed').textContent=(local.files.T||'招标正文')+'　/　'+(local.files.E||'企业材料')+' · '+docs.length+' 段';
+  panel('desk');choose(0);
+};
+const current=()=>local.jobs[local.at];
+function tally(){
+  const accepted=local.jobs.filter(j=>j.status==='已采用').length,missing=local.jobs.filter(j=>j.status==='待补证').length;
+  return '已采用 '+accepted+'　待补证 '+missing+'　待复核 '+(local.jobs.length-accepted-missing);
+}
+function refreshList(){
+  $('totals').textContent=tally();
+  $('customList').replaceChildren();
+  local.jobs.forEach((j,i)=>{
+    const b=action($('customList'),'',()=>choose(i));
+    b.append(make('span',j.id+' '+j.text),make('span',j.status||'待复核','status '+(j.status==='已采用'?'good':j.status?'warn':'')));
+    b.setAttribute('aria-pressed',String(i===local.at));
+  });
+  const list=$('customList'),b=list.children[local.at];
+  list.scrollTop+=b.getBoundingClientRect().top-list.getBoundingClientRect().top-list.clientHeight/2+b.offsetHeight/2;
+}
+function choose(i){
+  local.at=i;
+  const j=current();refreshList();
+  $('reqRef').textContent=j.id+'　/　'+(j.ref||'条款清单第 '+(i+1)+' 行');
+  $('reqText').textContent=j.text;$('comment').value=j.note;$('lookup').value='';
+  candidates();updateAction();
+}
+function updateAction(){
+  const j=current();
+  $('accept').disabled=!j.selected||j.status==='已采用';
+  $('undo').hidden=!j.status;
+  $('decision').textContent=j.status==='已采用'?'已采用 '+j.selected+'，可在报告中追溯。':j.status==='待补证'?'已加入补证清单。':j.selected?'已选择 '+j.selected+'，请核对后点击采用。':'请核对原文，选择一段可作证明的材料，或标记待补证。';
+}
+function candidates(){
+  const j=current(),q=$('lookup').value.trim().toLowerCase();
+  const keys=q?Object.keys(local.docs).filter(k=>local.docs[k][1].toLowerCase().includes(q)):j.refs;
+  const shown=keys.slice(0,50);
+  if(!q&&j.selected&&!shown.includes(j.selected))shown.unshift(j.selected);
+  $('found').textContent=q?'找到 '+keys.length+' 段'+(keys.length>50?'，显示前 50 段':''):'按词组相似度推荐 '+keys.length+' 段';
+  const box=$('candidates');box.replaceChildren();box.scrollTop=0;
+  if(!shown.length)box.append(make('p',q?'没有匹配的段落。':'暂无候选。试试关键词查找，或先记录要补充的材料。','guide'));
+  for(const key of shown){
+    const [ref,text]=local.docs[key],label=make('label',''),opt=make('input','');
+    opt.type='radio';opt.name='evidencePick';opt.checked=j.selected===key;
+    opt.onchange=()=>{j.selected=key;j.status='';refreshList();updateAction()};
+    label.append(opt,make('b',key),make('small','　'+(ref||'企业材料第 '+key.slice(1)+' 行')),make('p',text));
+    for(const diff of differences(j.text,text))label.append(make('p','请核对数值 · '+diff,'diffNote'));
+    box.append(label);
+  }
+}
+$('lookup').oninput=candidates;
+$('comment').oninput=()=>current().note=$('comment').value.trim();
+function decide(status){
+  const j=current();if(status==='已采用'&&!j.selected)return;
+  j.status=status;
+  if(!status||status==='待补证'){j.selected='';$('lookup').value='';candidates()}
+  refreshList();updateAction();
+}
+$('accept').onclick=()=>decide('已采用');$('lack').onclick=()=>decide('待补证');$('undo').onclick=()=>decide('');
+$('pending').onclick=()=>{
+  for(let n=1;n<=local.jobs.length;n++){
+    const i=(n+local.at)%local.jobs.length;
+    if(!local.jobs[i].status){choose(i);return}
+  }
+  $('decision').textContent='所有条款已处理，可以预览并导出。';
+  $('report').focus();
+};
+function report(){
+  const out=['TenderPilot · 复核报告与响应草稿',$('filesUsed').textContent,tally(),'浏览器本地检索 · 采用段落由复核人选择，请核对原件。'];
+  for(const j of local.jobs){
+    out.push('',j.id+'　'+(j.status||'待复核')+(j.ref?'　'+j.ref:''),'要求　'+j.text);
+    if(j.status==='已采用'){
+      const [ref,text]=local.docs[j.selected];
+      out.push('响应　'+text,'出处　'+j.selected+(ref?'　'+ref:''));
+    }
+    if(j.note)out.push('备注　'+j.note);
+  }
+  $('outputText').textContent=out.join('\n');panel('outLocal');
+}
+$('report').onclick=report;
+$('resume').onclick=()=>{panel('desk');choose(local.at)};
+$('revise').onclick=()=>{panel('intake');$('returnDesk').hidden=false};
+$('returnDesk').onclick=()=>{panel('desk');choose(local.at)};
+$('saveReport').onclick=()=>{
+  const a=make('a','');
+  a.href=URL.createObjectURL(new Blob(['\ufeff'+$('outputText').textContent],{type:'text/plain;charset=utf-8'}));
+  a.download='TenderPilot-条款复核报告.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+};
+})();
 </script></body></html>
