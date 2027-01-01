@@ -2454,7 +2454,23 @@ const Fix15=(()=>{
  function canClose(t,plan){
    return verifyDraft(t)||([...plan.materials.values()].some(m=>m.ids.includes(t.r.id)&&!m.done)?'请先核对关联材料。':'');
  }
- return {propose,sync,verifyDraft,canClose,todo,drafted,verify,closed,needed};
+ function safeAI(t,v){
+  const raw=t.r.ref?.text||'',q=t.r.text;
+  // A generated draft must not imply that an unverified document exists.
+  const assertion=/(?:已(?:经|按要求|按规定|完成)?|现已|均已|现(?:持有|具备)|(?:本公司|我司|我方|投标人)(?:具备|拥有|持有|完全满足|完全符合))|(?:随附|详见附件|附后|符合全部|不存在偏差|无偏离|无偏差|满足招标要求|符合招标要求|保证满足)/;
+  const prose=(v.advice+' '+v.draft).replace(/\s+/g,'');
+  const unsupported=assertion.test(v.draft.replace(/\s+/g,''))||
+    !raw&&/(?:作为|已作为).{0,15}附件提交|我方(?:提供|提交|编制|出具|附具|附上)/.test(prose);
+  const amount=/报价|限价|预算|税率|金额|保证金|控制价/.test(q);
+  const introduced=/(?:\d|[零一二三四五六七八九十百])(?:[千万亿])?元|人民币|[¥￥]/.test(v.draft)&&amount;
+  const extra=C.numbers(v.draft).some(n=>!C.numbers(q).some(x=>n.kind===x.kind&&n.v===x.v));
+  if(unsupported||introduced||extra||amount||signed.test(q)){
+    const note=unsupported?'AI 文案含未经核实的完成或资质声明。':amount||signed.test(q)?'报价与签章须独立核实。':'AI 文案含本条要求未明确的数字。';
+    return {...v,advice:assertion.test(v.advice)?t.advice:v.advice,draft:t.initial,guard:note+'已保留本地待确认稿。'};
+  }
+  return v;
+ }
+ return {safeAI,propose,sync,verifyDraft,canClose,todo,drafted,verify,closed,needed};
 })();
 // End remediation logic
 function report15(plan,files,D){
@@ -2768,7 +2784,8 @@ function install14(){
    display10('ask15',ai?'重新生成 AI 建议':'生成 AI 建议');
    if(t.progress)d.append(make('p',t.progress));
    if(!ai)return;
-   d.append(make('b','GLM-4.7-Flash 建议，采用前请核实'),make('p',ai.advice),make('p',ai.draft));
+   d.append(make('b','GLM-4.7-Flash 建议，采用前请核实'),make('p',ai.advice));
+   if(ai.guard)d.append(make('p',ai.guard,'callout'));else d.append(make('p',ai.draft));
    if(ai.materials.length){
      d.append(make('p','模型建议核对以下材料，请以招标原文为准。'));
      const links=make('div','','buttons');
@@ -2778,6 +2795,7 @@ function install14(){
      }
      d.append(links);
    }
+   if(ai.guard)return;
    action(d,'采用为修改草稿',()=>{
      if(t.after!==t.initial&&!confirm('采用后将替换当前修改稿，确定继续？'))return;
      t.usingAI=true;
@@ -2798,7 +2816,7 @@ function install14(){
     if(!response.ok)throw Error(response.status===429?'额度或频率受限，请稍后重试。':'暂时无法获取 AI 建议，请重试。');
     const v=await response.json();
     if(v.model!=='@cf/zai-org/glm-4.7-flash'||typeof v.advice!=='string'||typeof v.draft!=='string'||!v.draft.trim()||!Array.isArray(v.materials)||!v.materials.every(m=>typeof m==='string'&&m.trim()))throw Error('AI 格式异常，请重试。');
-    if(epoch===gen){t.ai=v;t.progress='';edited=true}
+    if(epoch===gen){t.ai=F.safeAI(t,v);t.progress='';edited=true}
    }catch(e){t.progress=(e.name==='Error'?e.message:'云端未响应，请检查网络并重试。')+' 本地草稿已保留。'}
    finally{clearTimeout(timer);inFlight=false;if(chosen&&plan?.tasks.includes(chosen))aiPanel()}
  }
