@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BrandPilot · 小红书达人实测 | Yicheng Lu</title>
+<meta name="description" content="复核一次上海美妆达人的小红书检索。浏览 6 位公开达人、60 篇笔记，按主题与点赞表现调整询价名单。">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,follow">
+<style>
+*{box-sizing:border-box}body{font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;margin:0;color:#101d36;background:#f6f8fc;font-variant-numeric:tabular-nums;--blue:#1649de;--muted:#516481;--line:#dde4ef}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}button,input,select{font:inherit;color:inherit}button,select,input[type=range]{cursor:pointer;accent-color:var(--blue)}button{border:0;background:none}header{background:white;border-bottom:1px solid var(--line)}
+main,nav{width:min(1180px,93%);margin:auto}nav,.flex{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}nav{padding:17px 0}nav b{letter-spacing:-.7px;font-size:20px}small,.meta{font-size:13px;color:var(--muted)}h1,h2,h3,p{margin:0}h1{font-size:clamp(29px,3vw,44px);letter-spacing:-.045em;line-height:1.3;margin:7px 0 12px}h2{font-size:21px;letter-spacing:-.02em}p{color:var(--muted)}.eyebrow{color:var(--blue);font-size:12px;letter-spacing:1px;font-weight:700}.hero{padding:30px 0 23px;display:grid;grid-template-columns:1.35fr 1fr;gap:26px;align-items:center}
+.run{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;align-items:center}.run strong{display:block;font:600 clamp(23px,2.5vw,34px)/1.45 "Segoe UI",sans-serif;color:var(--blue)}.run small{display:block}
+.card{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden}.controls{display:grid;grid-template-columns:1.2fr 1fr 1fr 1.4fr;gap:24px;padding:18px 22px;align-items:center}
+label{font-size:14px;font-weight:600}label input[type=range]{display:block;width:100%;margin:12px 0 6px}select,input[type=number]{width:100%;display:block;border:1px solid #d3dbea;border-radius:8px;background:#fff;padding:7px 10px;margin-top:5px;font-weight:400}output{color:var(--blue)}.sum{border-left:1px solid var(--line);padding-left:20px}.sum strong{font-size:22px;line-height:1.5}.reset{color:var(--blue);font-size:13px}.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:16px;margin-top:16px;align-items:start}.pad{padding:18px 21px}.head{border-bottom:1px solid var(--line)}.grid{display:grid;grid-template-columns:minmax(0,1.5fr) 1fr .8fr .75fr;gap:12px;align-items:center;width:100%;text-align:left;padding:15px 19px}.grid>*{min-width:0}.cols{padding-block:11px;font-size:12px;color:var(--muted);background:#fafbfd}.entry{border-top:1px solid var(--line);border-left:3px solid transparent;padding-left:16px;font-weight:600;transition:background .18s}
+.entry[aria-pressed=true]{background:#edf3ff;border-left-color:var(--blue)}.entry:hover{background:#f0f5ff}.entry small{display:block;font-weight:400;font-size:12px}.entry .name{overflow-wrap:anywhere;line-height:1.35}.name small{margin-top:5px}.bar{height:5px;margin-top:5px;background:#dce4f0;border-radius:6px;overflow:hidden}.bar i{display:block;background:var(--blue);height:100%}.yes{color:#006f62}.no{color:#6c747f;font-weight:400}.summary{padding:16px 20px;background:#f7faff;border-top:1px solid var(--line);font-size:14px}.detail a{font-size:14px;font-weight:600}.detail .meta{margin:7px 0}.detail p{font-size:14px}.notes{padding:0 18px}.note{display:grid;grid-template-columns:20px 1fr 62px;gap:8px;align-items:center;border-bottom:1px solid #edf1f7;padding:11px 0;font-size:14px;overflow-wrap:anywhere}.note:last-child{border:0}.note span:last-child{text-align:right}.note b{font-weight:550}.note small{font-size:12px;display:block}.note .hit{color:var(--blue);font-weight:600}.note i{display:inline-block;font-size:11px;color:#3358a7;background:#eff4fc;font-style:normal;padding:1px 5px;border-radius:4px;margin-left:5px}.method{margin:16px 0 34px;padding:20px}.method p{margin-top:7px;font-size:14px}.method b{color:#152746}.mobile{display:none}button:focus-visible,a:focus-visible{outline:3px solid #ef9829;outline-offset:-3px}
+@media(max-width:960px){.hero{grid-template-columns:1fr;gap:10px}.controls{grid-template-columns:1fr 1fr;gap:15px}.workspace{grid-template-columns:1fr}.mobile{display:inline}.sum{padding-left:0;border:0}.run{margin:0 -8px}.entry{padding-block:12px}}
+@media(max-width:540px){body{font-size:14px}nav{padding:11px 0}nav b{font-size:17px}.hero{padding:20px 0 14px}.grid{gap:6px;grid-template-columns:1.4fr .85fr .82fr .8fr;padding-inline:10px;font-size:13px}.cols{font-size:11px}.entry{padding-left:7px}.controls,.pad,.summary,.method{padding:14px}.sum strong{font-size:17px}.sum small,.run small{font-size:11px}.notes{padding:0 12px}.note{grid-template-columns:16px 1fr 50px;font-size:13px}.controls{gap:12px}.controls label{font-size:13px}h2{font-size:18px}.detail{scroll-margin-top:10px}}
+</style></head><body>
+<header><nav><b>BrandPilot</b><a href="../../#brandpilot">← 返回卢怡丞的作品集</a></nav></header>
+<main>
+<section class="hero"><div><div class="eyebrow">小红书实测回放　/　2027.01.02　上海时间</div><h1>上海美妆，先向谁询价？</h1><p>目标 30 人，粉丝 2 万至 20 万，预算 10 万元。下方保留本次粉丝达标的 6 位达人，点选任意一位，复核当时的 10 篇笔记。</p></div><div class="run"><div><strong>117</strong><small>去重账号</small></div><div><strong>28</strong><small>核验主页</small></div><div><strong>278</strong><small>分析笔记</small></div><div><strong>5</strong><small>原拟询价</small></div></div></section>
+<section class="card controls" aria-label="调整询价条件">
+<label>美妆标题至少 <output id="minVal">1</output> / 10 篇<input id="min" type="range" min="1" max="10" value="1"></label>
+<label>最低点赞中位数<select id="likes"><option value="0">不限</option><option>50</option><option>100</option><option>200</option><option>500</option><option>1000</option></select></label>
+<label>总预算（元）<input id="budget" type="number" min="0" max="100000000" step="1" value="100000"></label>
+<div class="sum" aria-live="polite"><div class="flex"><small id="eligible"></small><button class="reset" id="reset">恢复原条件</button></div><strong id="cost"></strong><br><small id="cap"></small></div></section>
+<div class="workspace"><section class="card"><div class="pad flex"><h2>达人对比</h2><small>6 位达人 · 60 篇笔记</small></div>
+<div class="grid cols"><span>达人 / 粉丝</span><span>美妆标题</span><span>点赞中位</span><span>试算结果</span></div><div id="list"></div>
+<div class="summary"><b>为什么留出预算？</b><p id="balance"></p><p>名单仅供询价。所在地、实际报价和付费合作比例待核实，项目没有发生支出。</p></div></section>
+<section class="card detail" id="detail" tabindex="-1">
+<div class="pad head"><div class="flex"><h2 id="who"></h2><a id="profile" target="_blank" rel="noopener noreferrer">小红书主页 ↗</a></div><div id="stats" class="meta"></div><p id="finding"></p></div>
+<div class="notes" id="notes"></div><div class="summary"><small>按当时主页展示顺序排列，已跳过置顶。蓝色标题命中美妆主题，灰蓝标签是商品或品牌线索。主页内容和点赞会变化，小红书可能要求登录。</small> <button id="back" class="reset mobile">返回名单 ↑</button></div>
+</section></div>
+<section class="card method"><h2>如何复核这次结果</h2>
+<p><b>采集范围　</b>本地 Qwen3 解析需求，浏览器扩展依次检索「上海 美妆」「上海 底妆」「上海 彩妆」。合并已有候选后按账号去重，优先核验 28 个主页，27 人取满 10 篇，1 人取到 8 篇。278 篇中有 266 篇能读取点赞数。页面展示历史实测数据，调整条件只重算这 6 人。</p>
+<p><b>指标口径　</b>标题关键词和可见标识用于判断品类与内容形式。点赞中位数只统计有读数的笔记，单篇占比取最高点赞除以样本点赞总和。提到商品不代表付费推广，提到上海也无法确认常驻地。</p>
+<p><b>预算口径　</b>按原目标 30 人均分总预算，单人上限向下取整到分。下调预算只改变询价上限，未拿到报价前无法判断能否成交。</p></section></main>
+<script>
+const creators=[{"name":"亿琼","url":"https://www.xiaohongshu.com/user/profile/5d6087940000000001001b28","fans":"7.2万","focus":10,"median":548.5,"share":44,"phase":"拟询价","notes":[["貂蝉原皮➕西施织梦人眼妆",121,1,"其他",""],["萌妹妆教➕全妆（10分钟）",3630,1,"方法教学",""],["少年感眼妆➕眼妆妆教",630,1,"方法教学",""],["上扬狐狸眼➕眼妆妆教",253,1,"方法教学",""],["自然感成男眼妆➕妆教",490,1,"方法教学",""],["厚涂感万用眼妆➕妆教",333,1,"方法教学",""],["平行四边形成男眼妆➕妆教",1302,1,"方法教学",""],["新手萌妹眼妆➕眼妆妆教（无假双）",607,1,"方法教学",""],["自然万用男角色修容教程",217,1,"方法教学",""],["万用萌妹唇妆教程",675,1,"方法教学",""]]},{"name":"Roubao_","url":"https://www.xiaohongshu.com/user/profile/58b6c65082ec3960be1bdb2e","fans":"15.2万","focus":2,"median":696,"share":17.4,"phase":"拟询价","notes":[["为什么二奢敢卖假包呀？",511,0,"其他",""],["张元英世俗美妆容教程｜看完有手就会保姆级",817,1,"方法教学",""],["跟我一起拆箱Dior Cigale吧～",1186,0,"其他","Dior"],["腰围59 165/46kg 苹果原相机",1283,0,"其他",""],["大家觉得我是短发好还是长发好呢",542,0,"其他",""],["纯干货🇰🇷爱豆化妆师亲授超持妆水光肌画法",358,1,"方法教学",""],["火龙果事件后我再也没敢去上海了 结果这次",612,0,"其他",""],["闺蜜们 这两个月50张的报备图来了",818,0,"其他",""],["肉包姐你会不会对自己太好了点？",780,0,"其他",""],["攒了好久的！12月穿搭开箱 谁穿谁韩！",462,0,"好物分享","开箱"]]},{"name":"chennpu陈璞","url":"https://www.xiaohongshu.com/user/profile/5f51df91000000000100bc74","fans":"6.8万","focus":1,"median":179.5,"share":34,"phase":"拟询价","notes":[["2026♡平静过完",181,0,"其他",""],["冬日街头﹏",178,0,"其他",""],["上海逛街路线分享🚶‍♀️梧桐区逛吃第二篇",108,0,"场景体验",""],["冰天雪地里❄️☃️",161,0,"其他",""],["美丽有质感的首饰们💍",184,0,"其他",""],["6min拆快递｜沉浸式爽拆25个📦！",140,0,"场景体验",""],["上海化妆室！体验368的妆发造型🧐",781,1,"场景体验",""],["喜欢今天的慵懒卷发",214,0,"其他",""],["Vlog｜在沪独处日常𓌉◯𓇋 ︎ 认真生活中",207,0,"场景体验",""],["降温之后🥶",141,0,"其他",""]]},{"name":"柴油机发电厂（1月2月泉州大课","url":"https://www.xiaohongshu.com/user/profile/5a4483af4eacab7e85c90aa3","fans":"2.4万","focus":2,"median":236,"share":29.2,"phase":"拟询价","notes":[["上海cp33！45分钟无打底娘此质量！！",863,0,"其他",""],["上海cp33孩子准备好了",205,0,"其他",""],["第一次出cos求指点",102,0,"其他",""],["重生之cos妆娘在上海玫珂菲彩妆学院教化妆",215,1,"其他","玫珂菲"],["默剧艺人限定金",172,0,"其他",""],["是我们最厉害的卡齐娜肤色最还原的一集！！",274,0,"其他",""],["客妹说她绝对会赢:)",373,0,"其他",""],["小偶像和水光肌更配哦😋",257,1,"其他",""],["小狐狸眼里有星辰大海",138,0,"其他",""],["极速手艺人疯狂手搓",359,0,"其他",""]]},{"name":"漂亮衣服研究社","url":"https://www.xiaohongshu.com/user/profile/5f047c76000000000101efdf","fans":"3.2万","focus":0,"median":98.5,"share":48,"phase":"备选","notes":[["Zara 冬款好多毛绒短裤呀！",34,0,"其他","Zara"],["爱依服秋冬新款真不错",195,0,"其他","爱依服"],["Zara 新款看着不怎么样上身效果超绝",81,0,"其他","Zara"],["Zara秋款上新",27,0,"其他","Zara"],["Zara 秋装新款有点好看",116,0,"其他","Zara"],["Zara打折开始啦！",26,0,"其他","Zara"],["森马的衣服越来越像优衣库了",797,0,"其他","森马"],["Zara 夏日新款好看到爆！",167,0,"其他","Zara"],["UR 偶遇绝美连衣裙",57,0,"其他",""],["Zara 夏款上新了是真好看啊！",161,0,"其他","Zara"]]},{"name":"野生大勇","url":"https://www.xiaohongshu.com/user/profile/5c0d1c320000000007010751","fans":"2.2万","focus":5,"median":21,"share":80.5,"phase":"拟询价","notes":[["【干货】黄黑皮底妆💡提亮💡思路和方法",15,1,"方法教学",""],["今天的妆是焦糖味的",11,0,"其他",""],["黄黑皮化维纳斯妆，蓝紫色上脸就发黄",7,1,"其他",""],["冒雨骑了 20 分钟小电驴后的底妆",20,1,"其他",""],["上出贵气感！便宜粉底液不卡粉的用法分享！",67,1,"方法教学",""],["服帖又持久！超详细妆前步骤分享",40,1,"方法教学",""],["纯干货，给没意志力的淡人健身心得",11,0,"方法教学",""],["失业:没了旧身份的安全感后，这门课才开考",52,0,"其他",""],["去干！不干你就一直以为还有保底的退路",1014,0,"其他",""],["你有没有刷到那个用星座测算感情的app",22,0,"其他",""]]}];
+const $=id=>document.getElementById(id);
+const money=c=>'¥'+(c/100).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+let selected=0;
+function inspect(i,jump=false){
+ selected=i;
+ const d=creators[i], topical=d.notes.filter(n=>n[2]).map(n=>n[1]).sort((a,b)=>a-b),k=topical.length;
+ const med=k?(topical[k>>1]+topical[(k-1)>>1])/2:'—';
+ $('who').textContent=d.name;$('profile').href=d.url;
+ $('stats').textContent='美妆点赞中位数 '+med+'　·　最高单篇占比 '+d.share+'%　·　原结果 '+d.phase;
+ $('finding').textContent=['10 篇标题全部命中，9 篇为教学类。眼妆及角色妆占比较高，询价时可先索取同类产品案例。','整体点赞中位数在这 6 人里最高。两篇美妆笔记分别为 817 和 358 赞，建议单独评估美妆题材。','唯一命中的标题是上海妆发体验。单篇有 781 赞，样本偏少。','两篇相关笔记有 215 和 257 赞。若要投放日常妆产品，建议先核实内容风格。','10 篇中有 7 篇标题提及 Zara，未命中美妆。粉丝数达标，本次仍留作备选。','最高赞的一篇有 1,014 赞，标题未命中美妆。5 篇相关笔记的点赞中位数为 20。'][i];
+ $('notes').innerHTML=d.notes.map(([title,n,hit,form,brand],j)=>'<div class="note"><small>'+String(j+1).padStart(2,'0')+'</small><div><b class="'+(hit?'hit':'')+'">'+esc(title)+'</b>'+(brand?'<i>'+esc(brand)+'</i>':'')+'<small>'+(hit?'美妆 · ':'')+esc(form)+'</small></div><span>'+n.toLocaleString('zh-CN')+'<small>赞</small></span></div>').join('');
+ [...$('list').children].forEach((el,j)=>el.setAttribute('aria-pressed',j===i));
+ if(jump&&matchMedia('(max-width:960px)').matches){$('detail').focus({preventScroll:true});$('detail').scrollIntoView()}
+}
+function update(){
+ const min=+$('min').value,likes=+$('likes').value,budget=Math.round(Math.min(1e8,Math.max(0,+$('budget').value))*100),cap=Math.floor(budget/30);
+ $('minVal').textContent=min;
+ let total=0;
+ $('list').innerHTML=creators.map((d,i)=>{
+ const pass=d.focus>=min&&d.median>=likes;if(pass)total++;
+ return '<button class="grid entry" aria-controls="detail" aria-pressed="'+(i===selected)+'"><span class="name">'+esc(d.name)+'<small>'+d.fans+'</small></span><span>'+d.focus+'/10<span class="bar" style="display:block"><i style="width:'+d.focus*10+'%"></i></span></span><span>'+d.median+'</span><span class="'+(pass?'yes':'no')+'">'+(pass?'拟询价':'未入选')+'</span></button>'
+ }).join('');
+ [...$('list').children].forEach((el,i)=>el.onclick=()=>inspect(i,true));
+ $('cost').textContent=money(total*cap);$('cap').textContent='单人上限 '+money(cap);$('eligible').textContent=total+' 人合计上限';
+ $('balance').textContent='按 30 个名额分配，当前 '+total+' 人满足条件，剩余 '+money(budget-total*cap)+' 保留给后续候选。'
+}
+for(let id of ['min','likes','budget'])$(id).oninput=update;
+$('budget').onchange=()=>{$('budget').value=Math.round(Math.min(1e8,Math.max(0,+$('budget').value)));update()};
+$('reset').onclick=()=>{$('min').value=1;$('likes').value=0;$('budget').value=100000;update();inspect(0)};
+$('back').onclick=()=>{$('list').children[selected].focus();$('list').scrollIntoView({block:'center'})};
+update();inspect(0)
+</script></body></html>

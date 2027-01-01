@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>卢怡丞 · AI Builder 作品集 | Yicheng Lu</title>
 <meta name="author" content="卢怡丞 Yicheng Lu">
-<meta name="description" content="我设计并上线了 StoreLens 零售巡检工具、TenderPilot AI 投标审核工作台、NutFlow 外贸报价工具和造型间委托平台。四个项目均可在线体验。">
+<meta name="description" content="卢怡丞的五个 AI 与产品项目。用 BrandPilot 复核小红书达人筛选实测，也可以体验零售巡检、投标审核、外贸报价和创作委托。">
 <link rel="canonical" href="https://gladiia8221.github.io/">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Yicheng Lu">
 <meta property="og:url" content="https://gladiia8221.github.io/">
 <meta property="og:title" content="卢怡丞 · AI Builder 作品集">
-<meta property="og:description" content="我设计并上线了 StoreLens 零售巡检工具、TenderPilot AI 投标审核工作台、NutFlow 外贸报价工具和造型间委托平台。四个项目均可在线体验。">
+<meta property="og:description" content="卢怡丞的五个 AI 与产品项目。用 BrandPilot 复核小红书达人筛选实测，也可以体验零售巡检、投标审核、外贸报价和创作委托。">
 <meta property="og:image" content="https://gladiia8221.github.io/portfolio-cover.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1332">
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="Yicheng Lu 作品集首页，白色纸鹤飞越月球和星球光环">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="卢怡丞 · AI Builder 作品集">
-<meta name="twitter:description" content="零售巡检、投标审核、外贸报价与创作委托，四款产品均可在线体验。">
+<meta name="twitter:description" content="卢怡丞的五个 AI 与产品项目。用 BrandPilot 复核小红书达人筛选实测，也可以体验零售巡检、投标审核、外贸报价和创作委托。">
 <meta name="twitter:image" content="https://gladiia8221.github.io/portfolio-cover.jpg">
 <meta name="theme-color" content="#0b0b0b">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHBhdGggZmlsbD0iI2U3MzIxOCIgZD0iTTAgMGg0OHY0OEgweiIvPjxwYXRoIGZpbGw9IiNmZmY5ZWQiIGQ9Ik0zIDdsMjEgMjdMNDQgMTggMjQgMjh6Ii8+PHBhdGggZmlsbD0iI2ZmZDFiNyIgZD0iTTEwIDEybDExIDE2IDMgNi00LTE0eiIvPjwvc3ZnPgo=">
@@ -395,8 +395,8 @@ footer{border-color:#103967}
  .atlas{position:relative;left:auto;top:auto;width:calc(100% + 2 * var(--g));height:auto;margin:8px calc(-1 * var(--g)) 15px;aspect-ratio:1.54;overflow:hidden;flex:none}
  .atlas-map{width:79%;margin:auto}
  .pin{width:38px;height:38px;font-size:.84rem}
- .pin[data-j="0"]{top:24%}
- .pin[data-j="3"]{top:75%}
+ .pin[data-j="1"]{top:16%}
+ .pin[data-j="4"]{top:75%}
  #catalog{order:3}
  .work-row{grid-template-columns:10% 1fr 22% 9%;min-height:106px;row-gap:7px;padding-block:18px}
  .work-row b{font-size:2.24rem}
@@ -647,6 +647,22 @@ footer{border-color:var(--rule)}
  .product-copy h1:not(.chinese){font-size:14.5vw}
  #catalog .work-main b:not(.zh){font-size:min(7.4vw,1.95rem)}
 }
+.lab-tabs{grid-template-columns:1.15fr 1fr 1.22fr .95fr .78fr}
+@media(max-width:880px){
+ #quick a span{display:none}
+ .case-switch div a{padding-inline:7px}
+ #quick{gap:2vw}
+}
+@media(max-width:760px){
+ #quick a{font-size:clamp(10px,2.95vw,16px)}
+ #quick{gap:0;margin:0;width:100%}
+ .strip .down{display:none}
+ .lab-tabs button,.lab-tabs button:last-child{font-size:clamp(10px,3.05vw,19px)}
+ .case-switch{flex-direction:column;align-items:start}
+ .case-switch div{width:100%;justify-content:space-between}
+ .case-switch div a{font-size:clamp(10px,2.95vw,15px);padding-inline:.45vw;white-space:nowrap}
+ .headline>span{font-size:2.5vw}
+}
 </style>
 </head>
 <body>
@@ -665,18 +681,18 @@ footer{border-color:var(--rule)}
     <button id="horizon" aria-label="星球，左右拖动光环或点击浏览全部作品"></button>
    </div>
    <h1>Yicheng Lu</h1>
-   <a id="current" href="#work"><span class="ray"></span><span class="digits">01</span><span class="selected-name">StoreLens</span><span class="view-case">项目介绍</span></a>
+   <a id="current" href="#brandpilot"><span class="ray"></span><span class="digits">01</span><span class="selected-name">BrandPilot</span><span class="view-case">项目介绍</span></a>
    <div id="tip" role="status" aria-live="polite"></div>
   </div>
   <div class="strip">
-    <nav aria-label="精选项目" id="quick"><a href="./demo/storelens/"><span>01</span>StoreLens</a><a href="./demo/tenderpilot/#team"><span>02</span>TenderPilot</a><a href="./demo/nutflow/#quick"><span>03</span>NutFlow</a><a href="./demo/studio/"><span>04</span>造型间</a></nav>
-    <a class="down" aria-label="下滑至作品目录" href="#work"><span class="scrollmark"></span><span id="indexno">01 / 04</span></a>
+    <nav aria-label="精选项目" id="quick"><a href="./demo/brandpilot/"><span>01</span>BrandPilot</a><a href="./demo/storelens/"><span>02</span>StoreLens</a><a href="./demo/tenderpilot/#team"><span>03</span>TenderPilot</a><a href="./demo/nutflow/#quick"><span>04</span>NutFlow</a><a href="./demo/studio/"><span>05</span>造型间</a></nav>
+    <a class="down" aria-label="下滑至作品目录" href="#work"><span class="scrollmark"></span><span id="indexno">01 / 05</span></a>
   </div>
  </section></div>
  <section id="work" class="wrap page-section">
-    <div class="work-copy"><div class="section-title"><span>SELECTED WORK</span><span>2026</span></div>
-    <div class="headline"><h2>精选项目</h2><span>零售　/　投标　/　外贸　/　创作者平台</span></div>
-    <div id="catalog"><a class="work-row" href="./demo/storelens/"><span class="seq">01</span><b>StoreLens</b><span class="intro">AI 零售经营工作台</span></a><a class="work-row" href="./demo/tenderpilot/#team"><span class="seq">02</span><b>TenderPilot</b><span class="intro">AI 投标审核工作台</span></a><a class="work-row" href="./demo/nutflow/#quick"><span class="seq">03</span><b>NutFlow</b><span class="intro">坚果外贸工作台</span></a><a class="work-row" href="./demo/studio/"><span class="seq">04</span><b>造型间</b><span class="intro">Cosplay 假发委托平台</span></a></div>
+    <div class="work-copy"><div class="section-title"><span>SELECTED WORK</span><span>2026 – 2027</span></div>
+    <div class="headline"><h2>精选项目</h2><span>营销　/　零售　/　投标　/　外贸　/　创作</span></div>
+    <div id="catalog"><a class="work-row" href="./demo/brandpilot/"><span class="seq">01</span><b>BrandPilot</b><span class="intro">小红书达人筛选与投放 Agent</span></a><a class="work-row" href="./demo/storelens/"><span class="seq">02</span><b>StoreLens</b><span class="intro">AI 零售经营工作台</span></a><a class="work-row" href="./demo/tenderpilot/#team"><span class="seq">03</span><b>TenderPilot</b><span class="intro">AI 投标审核工作台</span></a><a class="work-row" href="./demo/nutflow/#quick"><span class="seq">04</span><b>NutFlow</b><span class="intro">坚果外贸工作台</span></a><a class="work-row" href="./demo/studio/"><span class="seq">05</span><b>造型间</b><span class="intro">Cosplay 假发委托平台</span></a></div>
  </div>
     <div class="atlas" aria-label="作品轨道" role="group">
  <div class="atlas-map">
@@ -747,10 +763,11 @@ footer{border-color:var(--rule)}
   <g id="atlas-stars" fill="#062246"></g>
   <g id="markers"><circle fill="#123edd" r="6"/><circle fill="#e7a121" r="4"/><circle fill="#143864" r="3.5"/></g>
  </svg>
- <a class="pin" data-j="0" href="#storelens" aria-label="01 StoreLens" style="--x:45%;--y:16.8%"><span>01</span><em>StoreLens</em></a>
- <a class="pin" data-j="1" href="#tenderpilot" aria-label="02 TenderPilot" style="--x:24%;--y:42%"><span>02</span><em>TenderPilot</em></a>
- <a class="pin" data-j="2" href="#nutflow" aria-label="03 NutFlow" style="--x:60.7%;--y:49.4%"><span>03</span><em>NutFlow</em></a>
- <a class="pin" data-j="3" href="#studio" aria-label="04 造型间" style="--x:83%;--y:80.2%"><span>04</span><em>造型间</em></a>
+ <a class="pin" data-j="0" href="#brandpilot" aria-label="01 BrandPilot" style="--x:78%;--y:24%"><span>01</span><em>BrandPilot</em></a>
+ <a class="pin" data-j="1" href="#storelens" aria-label="02 StoreLens" style="--x:45%;--y:16.8%"><span>02</span><em>StoreLens</em></a>
+ <a class="pin" data-j="2" href="#tenderpilot" aria-label="03 TenderPilot" style="--x:24%;--y:42%"><span>03</span><em>TenderPilot</em></a>
+ <a class="pin" data-j="3" href="#nutflow" aria-label="04 NutFlow" style="--x:60.7%;--y:49.4%"><span>04</span><em>NutFlow</em></a>
+ <a class="pin" data-j="4" href="#studio" aria-label="05 造型间" style="--x:83%;--y:80.2%"><span>05</span><em>造型间</em></a>
  </div>
 </div>
 
@@ -768,7 +785,7 @@ footer{border-color:var(--rule)}
      <div>
       <h2>卢怡丞 <span class="name">Yicheng Lu</span></h2>
       <p>我是一名 <strong>AI Builder</strong>，也在 <strong>Xpert</strong> 担任数据标注师。</p>
-      <p>这里的四款产品都由我设计并上线。我从梳理业务流程、设计交互原型开始，借助 AI 编程工具完成开发、测试和部署。</p>
+      <p>这里的五个项目都可以在线体验。我从梳理业务流程、设计交互原型开始，借助 AI 编程工具完成开发、测试和部署。</p>
       <p>我尤其关注模型什么时候会出错。开发 StoreLens 时，我用同一组标注样本对比不同方案的识别效果和调用成本，把模型拿不准的结果交给巡店员复核。</p>
       <div class="biorow"><span>关注方向</span><span>AI Agent · 多模态识别 · 模型评测</span></div>
       <a class="ink-link" href="https://github.com/Gladiia8221" target="_blank" rel="noopener">GitHub · Gladiia8221 </a>
@@ -896,7 +913,7 @@ function corona(root, surface, portal, frozen) {
 (()=>{
 const $=s=>document.querySelector(s),root=$('.sky'),base=$('#universe'),front=$('#strokes'),moon=$('#moon'),planet=$('#horizon'),cue=$('#tip'),stage=$('#interactive');
 const ink=base.getContext('2d'),pen=front.getContext('2d'),sheet=$('#plate');
-const labels=['StoreLens','TenderPilot','NutFlow','造型间'];
+const labels=['BrandPilot','StoreLens','TenderPilot','NutFlow','造型间'];
 let w,h,r,s,cx,cy,mr,anchor,crest,factor,flight,view,glow=0,hot=-1,hover='',active=0,visible=true;
 let tx=0,ty=0,mx=0,my=0,clock=0,prev=0,timer=0,drag=null,skip=false,blast=0,lastSpark=0;
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
@@ -909,7 +926,7 @@ const motes=Array.from({length:210},(_,i)=>({u:Math.random(),v:Math.random(),m:.
 const birds=[
  // distance from vertical, height in flock, wingspan, direction, bank, phase, selected work
  [-71,.81,113,-1,-.32,.7,0],[78,.79,93,1,-.38,2.3,1],[157,.7,108,-1,.15,4.2,2],
- [-45,.54,151,1,.20,.2,3],[149,.39,96,-1,-.47,3.1,1],[-64,.18,70,-1,.13,.9,2],[70,.987,134,-1,-.25,.4,0]
+ [-45,.54,151,1,.20,.2,3],[149,.39,96,-1,-.47,3.1,4],[-64,.18,70,-1,.13,.9,2],[70,.987,134,-1,-.25,.4,0]
 ].map(([x,y,size,dir,bank,phase,id],i)=>{
  const b=document.createElement('button');b.className='bird-hit';b.setAttribute('aria-label','纸鹤 · 选择 '+labels[id]);stage.appendChild(b);
  b.onclick=()=>{select(id);blast=1;hint(labels[id]+' · 已选中',b,true)};
@@ -1118,6 +1135,17 @@ resize();toggle();document.documentElement.classList.add('orbit-active')
 const $=s=>document.querySelector(s),all=(s,el=document)=>[...el.querySelectorAll(s)];
 const portfolioTitle=document.title;
 const projects=[
+ {slug:'brandpilot',name:'BrandPilot',sector:'CREATOR MARKETING',title:'小红书达人筛选与投放 Agent',short:'达人检索 · 笔记核验 · 预算试算',url:'./demo/brandpilot/',button:'复核实测数据',
+  question:'点赞更高，\n就更适合美妆投放吗？',
+  text:'Roubao_ 的样本点赞中位数是 696，高于亿琼的 548.5。但各看 10 篇笔记，前者有 2 篇标题命中美妆，后者有 10 篇。我把同类内容和整体表现分开显示，方便运营决定先向谁询价。',
+  tech:'React · Python · Qwen3 · Edge 扩展 · SQLite',
+  setup:'2027 年 1 月 2 日实测回放，可查看公开主页与笔记数据。实时搜索在本地扩展中运行。',
+  flow:[
+   ['拆解需求','把一句话变成搜索条件','本地 Qwen3 识别品类和地区，程序提取粉丝区间、目标人数和预算。这次按上海美妆、上海底妆、上海彩妆三组词检索。'],
+   ['核验主页','117 个账号中，优先核验 28 人','合并搜索结果和已有候选，浏览器扩展按相关性逐个读取公开主页。按笔记 ID 去重、跳过置顶，27 人取满 10 篇，1 人取到 8 篇。'],
+   ['对比内容','278 篇笔记里，266 篇可读到点赞','按可见标题和标识分析美妆相关性、内容形式与商品线索。点赞缺失时留空。用中位数和最高单篇贡献检查爆款对数据的影响。'],
+   ['预算试算','6 人粉丝达标，5 人进入拟询价名单','10 万元预算按目标 30 人均分，单人上限 3,333.33 元。5 人最多预留 16,666.65 元。所在地、报价和付费合作比例仍需人工复核。']
+  ]},
  {slug:'storelens',name:'StoreLens',sector:'RETAIL INTELLIGENCE',title:'AI 零售经营工作台',short:'货架视觉识别 · 经营决策助手',url:'./demo/storelens/',button:'体验零售工作台',source:'https://github.com/Gladiia8221/StoreLens',
   question:'货架上看不到商品，\n就代表缺货吗？',
   text:'反光、遮挡或包装改版，都可能让模型认不出商品。我把“无法识别”和“确认缺货”分开处理，让巡店人员先核实照片，再决定是否派发整改任务。',
@@ -1175,7 +1203,7 @@ let removeStudy=null;
 function kinetic(root,index){
  const canvas=root.querySelector('canvas'),g=canvas.getContext('2d');
  const {PI,cos,sin,sqrt}=Math,tau=PI*2;
- const base=[[-.36,.25],[-.58,.32],[.18,.28],[-.26,-.22]][index];
+ const base=[[-.42,.46],[-.36,.25],[-.58,.32],[.18,.28],[-.26,-.22]][index];
  let time=0,last=0,angleX=base[0],angleY=base[1],tx=angleX,ty=angleY,grab=null;
  let isVisible=false,frame=0,cloud=false,px=0,py=0;
  const still=()=>document.body.classList.contains('still');
@@ -1187,14 +1215,17 @@ function kinetic(root,index){
    const b=j*tau/N;
    let x,y,z;
    if(index===0){
+    const rad=.64+.24*cos(b)+.075*cos(6*a+b);
+    x=rad*cos(a);y=rad*sin(a);z=.26*sin(b)+.23*cos(3*a)
+   }else if(index===1){
     // Helical aperture. A rotating elliptical cross-section around a hollow axis.
     const t=a*1.5+.3,u=.39*cos(b),v=.235*sin(b);
     const rad=.66+u*cos(t)-v*sin(t)+.035*cos(3*a);
     x=rad*cos(a);y=rad*sin(a);z=.135*sin(3*a)+u*sin(t)+v*cos(t)
-   }else if(index===1){
+   }else if(index===2){
     const rad=.65+.235*cos(b)+.08*cos(4*a);
     x=rad*cos(a);y=rad*sin(a);z=.30*sin(b)+.24*sin(2*a)
-   }else if(index===2){
+   }else if(index===3){
     // A continuous trefoil with a moving orthogonal frame.
     const X=q=>.28*(sin(q)+2*sin(2*q)),Y=q=>.28*(cos(q)-2*cos(2*q)),Z=q=>-.30*sin(3*q);
     let u=X(a+.001)-X(a),v=Y(a+.001)-Y(a),w=Z(a+.001)-Z(a);
@@ -1325,6 +1356,7 @@ function liveLink(p,cls='',label='在线体验'){
  return '<a class="live '+cls+'" href="'+p.url+'" aria-label="'+label+' '+p.name+'">'+icon('play')+'<span>'+label+'</span></a>'
 }
 const summaries=[
+ '从一句投放需求出发，自动检索小红书达人、核验主页并生成询价方案。单轮实测分析了 278 篇笔记，筛出 5 位拟询价达人。',
  '巡店员上传货架照片，AI 标出需要核实的货位。区域经理可以回看原图、确认问题，再把整改任务派给门店。',
  '投标人逐条核对招标要求和 AI 引用的原文，找出缺失的证明材料。补齐后，可以将确认过的内容写入响应草稿。',
  '把一封英文询盘整理成可核对的报价单。业务员能补齐规格、换算单位、估算柜量，再按客户的到货日倒推船期。',
@@ -1333,13 +1365,13 @@ const summaries=[
 function openCase(i){
  document.body.dataset.project=i;
  const p=projects[i],n=projects[(i+1)%projects.length],page=$('#case');
- const secondary=p.source?'<a class="aux" target="_blank" rel="noopener noreferrer" href="'+p.source+'">'+icon('git')+'GitHub 源码</a>':'<button class="aux" id="tryLab">'+icon('chart')+(i===1?'核对证据':i===2?'试算装柜':'模拟排期')+'</button>';
+ const secondary=p.source?'<a class="aux" target="_blank" rel="noopener noreferrer" href="'+p.source+'">'+icon('git')+'GitHub 源码</a>':'<button class="aux" id="tryLab">'+icon('chart')+(i===0?'对比达人':i===2?'核对证据':i===3?'试算装柜':'模拟排期')+'</button>';
  page.innerHTML='<nav class="case-switch" aria-label="项目导航"><a class="project-back" href="#work">'+icon('grid')+'全部作品</a><div>'+projects.map((other,j)=>'<a href="#'+other.slug+'" '+(i===j?'aria-current="page"':'')+'>'+other.name+'</a>').join('')+'</div></nav>'+
  '<section class="product-lead"><div class="product-copy">'+
- '<div class="topic">'+icon(['scan','evidence','box','studio'][i])+p.sector+'</div>'+
+ '<div class="topic">'+icon(['chart','scan','evidence','box','studio'][i])+p.sector+'</div>'+
  '<h1 class="'+(p.slug==='studio'?'chinese':'')+'">'+p.name+'</h1><h2>'+p.title+'</h2>'+
  '<p>'+summaries[i]+'</p><div class="main-actions">'+liveLink(p)+secondary+'</div>'+
- '<p class="availability">'+['公开演示使用模拟数据与识别回放。',p.setup,'使用内置询盘样例，记录仅存于本机浏览器。','用示例作品查档期、模拟报价与确认委托，不会提交真实订单。'][i]+'</p></div>'+
+ '<p class="availability">'+[p.setup,'公开演示使用模拟数据与识别回放。',p.setup,'使用内置询盘样例，记录仅存于本机浏览器。','用示例作品查档期、模拟报价与确认委托，不会提交真实订单。'][i]+'</p></div>'+
  '<div class="study-art"><canvas tabindex="0" role="img" aria-label="'+p.name+' 动态图形，拖动或按方向键旋转，按 Home 复位"></canvas><div class="view-tools"><span class="rotate-note"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor"><ellipse cx="10" cy="10" rx="9" ry="3.7"/><ellipse cx="10" cy="10" rx="3.7" ry="9"/></svg>拖动旋转</span><div class="view-modes">'+buttons(['线框','粒子'])+'</div><button class="reset" title="重置视角" aria-label="重置视角"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"><path d="M3 10a9 9 0 1 1 1 7M3 4v6h6"/></svg></button></div></div></section>'+
  '<section class="decision"><div><div class="eyebrow">设计取舍</div><h2>'+p.question.replace(/\n/g,'<br>')+'</h2></div><p>'+p.text+'</p></section>'+
  '<section class="flow-area"><div class="chapter-label"><h2>业务流程</h2><span>'+p.tech+'</span></div><div class="flow-steps">'+buttons(p.flow.map((a,j)=>'<small>'+num(j)+'</small>'+a[0]))+'</div>'+
@@ -1388,21 +1420,27 @@ function drawGlyph(svg,i,x=0,y=0,k=0){
  let out='',ink=k>0?'#1745ec':'#0c2b50';
  const path=(s,color='currentColor',sw=.85)=>'<path d="'+s+'" fill="none" stroke="'+color+'" stroke-width="'+sw+'" />';
  const circle=(cx,cy,r,c)=>'<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+c+'"/>';
- if(!i){
+  if(!i){
+   for(let n=0;n<10;n++){
+    const h=13+28*(.5+.5*Math.cos(n*1.54+x*2+y)),cx=21+n*22;
+    out+=path('M'+cx+' '+(57-h)+'v'+(h*2),n===4?ink:'currentColor',1.35);
+    out+=circle(cx,57-h,n===4?4:2.6,ink)
+   }
+  }else if(i===1){
   for(let n=0;n<11;n++){
    const ht=(n+1)*4.4,mid=120+18*x;
    out+=path('M12 57 Q'+mid+' '+(57-ht*1.7+y*10)+' 228 57 M12 57 Q'+mid+' '+(57+ht*1.7+y*10)+' 228 57',n===10?ink:'currentColor',.63)
   }
   out+=circle(120+x*44,57+y*14,16,'var(--paper)')+circle(120+x*44,57+y*14,12,ink)+circle(116+x*44,54+y*14,3,'var(--paper)');
   out+=path('M'+(120+x*44)+' 4v106 M3 57h234',ink,.75);
- }else if(i===1){
+ }else if(i===2){
   for(let j=0;j<8;j++){
    const cx=120+(j-3.5)*(8+2*x),cy=32+j*7;
    out+=path('M'+(cx-63)+' '+cy+'l63 -24 63 24 -63 24Z',j===3?ink:'currentColor',j===3?1.5:.76)
   }
   const sy=56+y*23;
   out+=path('M14 '+sy+'H226',ink,1.35)+circle(120+x*72,sy,6,ink)
- }else if(i===2){
+ }else if(i===3){
   for(let j=0;j<6;j++){
    const rot=-26+j*6+x*(j+3);
    out+='<g transform="rotate('+rot+' 120 57)"><ellipse cx="120" cy="57" rx="'+(86+j*3)+'" ry="'+(14+j*3+4*y)+'" stroke="currentColor" stroke-width=".85" fill="none"/>';
@@ -1427,6 +1465,7 @@ function wireGlyph(host,svg,i){
 }
 all('.work-row').forEach((el,i)=>wireGlyph(el,el.querySelector('.glyph'),i));
 const labContent=[
+ ['同一批达人，换个指标再看','在实测名单中选取 3 位创作者，比较点赞中位数、美妆标题数量和单篇点赞占比。点击条形图查看判断依据。','小红书实测 · 每位 10 篇非置顶笔记'],
  ['一次识别，能少用多少 Token？','同一张授权货架照片截出 8 个区域，其中 6 个有已知包装参考，2 个应当拒识。切换指标，比较三种方案的得失。','同一张货架照片 · 8 个测试区域'],
  ['哪段原文能证明违约责任？','学校要求投标人写明配送违约时承担的责任。切换两家供应商的材料，看看哪一份说清了迟到后由谁承担费用。','校园食材配送 · 条款 R2'],
  ['这一单需要几个柜？','选一个每柜装载量，拖动订单重量，看看最后一个柜还能装多少。也可以点选或横向拖动柜体，最多试算 90 吨。','交互样例 · 按重量估算'],
@@ -1435,7 +1474,20 @@ const labContent=[
 function renderLab(container,i,inside=false){
  const p=projects[i],c=labContent[i];
  container.innerHTML='<div class="lab"><div class="lab-copy"><h3>'+c[0]+'</h3><p>'+c[1]+'</p>'+(inside?'':'<a class="ink-link" href="#'+p.slug+'">打开 '+p.name+' 案例</a>')+'</div><div class="figure"><div class="cap">'+c[2]+'</div><div class="plot"></div></div></div>';
- [drawStore,drawTender,drawNut,drawWig][i](container.querySelector('.plot'))
+ [drawBrand,drawStore,drawTender,drawNut,drawWig][i](container.querySelector('.plot'))
+}
+function drawBrand(el){
+ const group=[['亿琼',548.5,10,44],['Roubao_',696,2,17.4],['野生大勇',21,5,80.5]];
+ const info=['10 篇均命中美妆，内容以角色妆和眼妆教学为主。','点赞中位数最高，只有 2 篇标题与美妆相关。','最高单篇有 1,014 赞，标题没有命中美妆。先看同类笔记再估计表现。'];
+ el.innerHTML='<div class="choices">'+buttons(['点赞中位数','美妆标题','最高单篇占比'])+'</div><div class="bars"></div><p class="readout" aria-live="polite"></p><a class="ink-link" href="./demo/brandpilot/">查看 6 人的 60 篇笔记与主页 ↗</a>';
+ const chart=el.querySelector('.bars');
+ function plot(m){
+  const top=[696,10,100][m];
+  chart.innerHTML=group.map(row=>'<button class="bar"><span>'+row[0]+'</span><span class="rail"><i style="width:'+row[m+1]/top*100+'%"></i></span><strong>'+row[m+1]+['',' / 10','%'][m]+'</strong></button>').join('');
+  setAct(chart,j=>{all('button',chart).forEach((b,k)=>b.classList.toggle('hi',k===j));el.querySelector('.readout').textContent=info[j]});
+  chart.querySelectorAll('button')[[1,0,2][m]].click()
+ }
+ setAct(el.querySelector('.choices'),plot);plot(0)
 }
 function drawTender(el){
  const examples=[
@@ -1667,7 +1719,7 @@ function changeWave(e){
 }
 wave.addEventListener('pointerdown',e=>{wave.setPointerCapture(e.pointerId);changeWave(e)});
 wave.addEventListener('pointermove',e=>{if(wave.hasPointerCapture(e.pointerId))changeWave(e)});
-wave.title='点选或横向拖动波形，切换四个项目';
+wave.title='点选或横向拖动波形，切换五个项目';
 let bias=0;
 scene(wave,(p,t,scroll,dt)=>{
  const w=wave.clientWidth,h=wave.clientHeight,g=setup(chart,w,h),mid=h*.5;
